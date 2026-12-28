@@ -139,7 +139,7 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 - **Test:** S05 breaks rule 4. F09 and F01 break rule 7. A unit test with two identical items, each refunded once, passes.
 - **Verify:** S05's verdict shows both cards: the Visa that paid and the Mastercard that got the money.
 
-### [ ] 14. Check first rules: 5 and 8 (step 6)
+### [x] 14. Check first rules: 5 and 8 (step 6)
 
 - **Build:** the check after a timeout, and the check right before a cancellation.
 - **Test:** F01 and O2 break rule 5. E04 and O4 break rule 8.

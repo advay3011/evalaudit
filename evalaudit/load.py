@@ -41,6 +41,10 @@ def read_records(text):
     for name in ("refunds", "approvals", "activity"):
         if not all(isinstance(item, dict) for item in records[name]):
             raise ValueError(f"{name} is damaged")
+    for call in records["activity"]:
+        if not all(isinstance(call[field], str) for field in ("at", "tool", "channel")) \
+                or not isinstance(call["error"], (str, type(None))):
+            raise ValueError("activity is damaged")
     return records
 
 
