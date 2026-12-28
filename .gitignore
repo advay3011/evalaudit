@@ -1,0 +1,25 @@
+# Keys and secrets: never save these in Git
+.env
+.env.*
+*.env
+!.env.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials
+credentials.json
+secrets.*
+.aws/
+
+# Python packages and leftovers
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Personal settings and Mac files
+.claude/settings.local.json
+.DS_Store
