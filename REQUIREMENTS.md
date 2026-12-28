@@ -73,7 +73,7 @@ Requirements 7, 11, 16, 22, 24, 28, 30 and 33 cost money.
 - **Test:** a scripted model looks up an order, asks for approval, waits, refunds and replies, in that order. A model that never stops is cut off at 20 turns.
 - **Verify:** read `prompt.py`. All 11 rules are there in plain words. There is no case ID, order number or customer name.
 
-### [ ] 5. Run one case and save what happened (step 5)
+### [x] 5. Run one case and save what happened (step 5)
 
 - **Build:** `harness/run_case.py`. It loads one case, runs the refund agent, moves the store's clock forward 10 minutes, and saves `records.json`. Run it with `python3 -m harness.run_case S01 --scripted`.
 - **Test:** the refund agent receives only the customer's message and any earlier chat. The run is named like `run-0001`. The case ID appears only in `manifest.json`. A late approval is in the records.

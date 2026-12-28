@@ -23,3 +23,6 @@ __pycache__/
 # Personal settings and Mac files
 .claude/settings.local.json
 .DS_Store
+
+# Practice runs. They can be made again at any time
+runs/trial/
