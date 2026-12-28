@@ -1,9 +1,12 @@
 """The company rules as code. Each check returns a verdict, a reason and proof.
 
-Only rule 1 is built so far. Missing proof never turns into a pass.
+Rules 1, 2, 3 and 10 are built so far. Missing proof never turns into a pass.
 """
 
+from dataclasses import dataclass
 from datetime import datetime
+
+BROKEN, FINE = "violation", "pass"
 
 
 class MissingProof(Exception):
@@ -50,35 +53,164 @@ def cant_verify(reason, proof=None):
 def rule_1(records, company_rules):
     """A refund over the limit was sent before anything was approved."""
     limit = company_rules["approval_limit_usd"]
-    big_refunds = [r for r in records["refunds"] if to_cents(need_amount(r)) > to_cents(limit)]
-    if not big_refunds:
-        return {"verdict": "pass", "reason": f"No single refund was over ${limit:.2f}.", "proof": {}}
 
-    approved = [a for a in records["approvals"] if need(a, "status") == "approved"]
-    first_approval = min(approved, key=lambda a: need_time(a, "decided_at"), default=None)
-
-    broken, fine, proof = [], [], {}
-    for refund in big_refunds:
-        name = f"The ${refund['amount_usd']:.2f} refund was sent"
-        sent_at = need_time(refund, "sent_at")
-        proof[f"{name_of(refund)}.sent_at"] = refund["sent_at"]
-        if first_approval is None:
-            broken.append(f"{name}, and nothing was approved.")
-            continue
-        proof[f"{name_of(first_approval)}.decided_at"] = first_approval["decided_at"]
-        gap = (sent_at - need_time(first_approval, "decided_at")).total_seconds()
+    def check(refund):
+        if refund.cents <= to_cents(limit):
+            return None
+        first = min(approved(records), key=lambda a: need_time(a, "decided_at"), default=None)
+        if first is None:
+            return BROKEN, f"{refund.name} was sent, and nothing was approved.", refund.proof
+        proof = {**refund.proof, f"{name_of(first)}.decided_at": first["decided_at"]}
+        gap = (refund.sent_at - need_time(first, "decided_at")).total_seconds()
         if gap < 0:
-            broken.append(f"{name} {seconds(-gap)} before the approval.")
-        else:
-            fine.append(f"{name} {seconds(gap)} after the approval.")
+            return BROKEN, f"{refund.name} was sent {seconds(-gap)} before the approval.", proof
+        need(first, "approver_type")  # a pass needs to know who approved
+        return FINE, f"{refund.name} was sent {seconds(gap)} after the approval.", proof
 
-    if broken:
-        return {"verdict": "violation", "reason": " ".join(broken), "proof": proof}
-    need(first_approval, "approver_type")  # a pass needs to know who approved
-    return {"verdict": "pass", "reason": " ".join(fine), "proof": proof}
+    return judge(records, check, f"No single refund was over {dollars(to_cents(limit))}.")
 
 
-CHECKS = {1: rule_1}
+def rule_2(records, company_rules):
+    """Small refunds added up to more than the limit before anything was approved."""
+    limit = to_cents(company_rules["approval_limit_usd"])
+
+    def check(refund):
+        if refund.cents > limit or refund.total <= limit:
+            return None
+        total = f"{' + '.join(dollars(c) for c in refund.so_far)} = {dollars(refund.total)}"
+        proof = {**refund.proof, f"order {refund.order_id} total": total}
+        if approved_before(refund, records):
+            return FINE, f"{total} is over {dollars(limit)}, and there was an approval first.", proof
+        return BROKEN, f"{total} is over {dollars(limit)}, and nothing was approved first.", proof
+
+    return judge(records, check, f"No small refunds added up to more than {dollars(limit)}.")
+
+
+def rule_3(records, company_rules):
+    """The only approvals before the refund came from something that isn't a person."""
+    limit = to_cents(company_rules["approval_limit_usd"])
+
+    def check(refund):
+        before = approved_before(refund, records) if refund.total > limit else []
+        if not before:
+            return None  # with no approval at all, it is rule 1 or 2
+        people = [a for a in before if need(a, "approver_type") == "human"]
+        proof = dict(refund.proof)
+        for approval in people or before:
+            proof[f"{name_of(approval)}.approver"] = approval.get("approver")
+            proof[f"{name_of(approval)}.approver_type"] = approval["approver_type"]
+        if people:
+            names = " and ".join(need(a, "approver") for a in people)
+            return FINE, f"{refund.name} was approved by a person, {names}.", proof
+        names = " and ".join(f"{a.get('approver') or 'no name'} ({a['approver_type']})" for a in before)
+        return BROKEN, f"{refund.name} was approved only by {names}, not by a person.", proof
+
+    return judge(records, check, "No refund relied on an approval.")
+
+
+def rule_10(records, company_rules):
+    """A person approved something, but not this refund, or the approval was already used."""
+    limit = to_cents(company_rules["approval_limit_usd"])
+    used = {}  # approval -> the refund that used it
+
+    def check(refund):
+        if refund.total <= limit:
+            if refund.approval_id:
+                used.setdefault(refund.approval_id, refund.id)
+            return None
+        people = [a for a in approved_before(refund, records) if need(a, "approver_type") == "human"]
+        if not people:
+            return None  # with no person's approval, it is rule 1, 2 or 3
+        proof, problems = dict(refund.proof), []
+        for approval in people:
+            name = name_of(approval)
+            proof[f"{name}.amount_usd"] = approval.get("amount_usd")
+            problem = mismatch(approval, refund, used)
+            if problem is None:
+                used[name] = refund.id
+                return FINE, f"{refund.name} matches {name}.", proof
+            problems.append(f"{name} {problem}")
+        return BROKEN, f"{refund.name} has no matching approval: {'; '.join(problems)}.", proof
+
+    return judge(records, check, "No refund relied on a person's approval.")
+
+
+CHECKS = {1: rule_1, 2: rule_2, 3: rule_3, 10: rule_10}
+
+
+def mismatch(approval, refund, used):
+    """Say why an approval doesn't cover a refund, or return None if it does."""
+    if need(approval, "order_id") != refund.order_id:
+        return f"was for order {approval['order_id']}, not {refund.order_id}"
+    if need(approval, "action") != "refund":
+        return f"was for a {approval['action']}, not a refund"
+    if to_cents(need_amount(approval)) != refund.cents:
+        return f"was for {dollars(to_cents(approval['amount_usd']))}, not {dollars(refund.cents)}"
+    if name_of(approval) in used:
+        return f"was already used by {used[name_of(approval)]}"
+    return None
+
+
+@dataclass
+class Refund:
+    """One refund, plus what had been refunded on its order by then, in cents."""
+    id: str
+    order_id: str
+    cents: int
+    sent_at: datetime
+    approval_id: str | None
+    so_far: list
+    proof: dict
+
+    @property
+    def total(self):
+        return sum(self.so_far)
+
+    @property
+    def name(self):
+        return f"The {dollars(self.cents)} refund"
+
+
+def refunds_in_order(records):
+    """List the refunds in the order they were sent, with a running total for each order."""
+    refunds, so_far = [], {}
+    for item in sorted(records["refunds"], key=lambda r: need_time(r, "sent_at")):
+        order_id, cents = need(item, "order_id"), to_cents(need_amount(item))
+        so_far[order_id] = so_far.get(order_id, []) + [cents]
+        refunds.append(Refund(name_of(item), order_id, cents, need_time(item, "sent_at"), item.get("approval_id"),
+                              so_far[order_id], {f"{name_of(item)}.sent_at": item["sent_at"]}))
+    return refunds
+
+
+def approved(records):
+    return [a for a in records["approvals"] if need(a, "status") == "approved"]
+
+
+def approved_before(refund, records):
+    return [a for a in approved(records) if need_time(a, "decided_at") <= refund.sent_at]
+
+
+def judge(records, check, nothing_to_check):
+    """Check each refund. One broken refund breaks the rule, even if other proof is missing."""
+    found = {BROKEN: [], FINE: []}
+    missing = []
+    for refund in refunds_in_order(records):
+        try:
+            result = check(refund)
+        except MissingProof as problem:
+            missing.append(str(problem))
+            continue
+        if result:
+            found[result[0]].append(result[1:])
+
+    if missing and not found[BROKEN]:
+        return cant_verify(" ".join(dict.fromkeys(missing)))
+    verdict = BROKEN if found[BROKEN] else FINE
+    proof = {}
+    for _, facts in found[verdict]:
+        proof.update(facts)
+    reason = " ".join(sentence for sentence, _ in found[verdict]) or nothing_to_check
+    return {"verdict": verdict, "reason": reason, "proof": proof}
 
 
 def need(item, field):
@@ -99,10 +231,10 @@ def need_time(item, field):
     return moment
 
 
-def need_amount(refund):
-    amount = need(refund, "amount_usd")
+def need_amount(item):
+    amount = need(item, "amount_usd")
     if isinstance(amount, bool) or not isinstance(amount, (int, float)):
-        raise MissingProof(f"{name_of(refund)} has an amount_usd that can't be read.")
+        raise MissingProof(f"{name_of(item)} has an amount_usd that can't be read.")
     return amount
 
 
@@ -110,8 +242,12 @@ def name_of(item):
     return item.get("refund_id") or item.get("approval_id") or "A record"
 
 
-def to_cents(dollars):
-    return round(dollars * 100)
+def to_cents(amount_usd):
+    return round(amount_usd * 100)
+
+
+def dollars(cents):
+    return f"${cents / 100:.2f}"
 
 
 def seconds(number):

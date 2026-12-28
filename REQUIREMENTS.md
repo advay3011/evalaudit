@@ -127,7 +127,7 @@ Requirements 7, 11, 16, 22, 24, 28, 30 and 33 cost money.
 
 For 12 to 15, a correct run must never be flagged. Check all 15 correct runs each time.
 
-### [ ] 12. Approval rules: 2, 3 and 10 (step 6)
+### [x] 12. Approval rules: 2, 3 and 10 (step 6)
 
 - **Build:** the running total for each order, who approved, and whether the approval matches the refund.
 - **Test:** S02 breaks rule 2. S04 breaks rule 3. Unit tests: $300 approved but $350 refunded breaks rule 10, and so does using one approval twice. Exactly $200.00 passes. $200.01 with no approval is a violation.

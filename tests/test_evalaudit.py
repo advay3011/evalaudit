@@ -71,7 +71,8 @@ class EvalAudit(unittest.TestCase):
     def test_unfinished_rules_say_not_built_and_the_result_says_partial(self):
         result, _ = self.check("S01-C")
         self.assertEqual([r["rule"] for r in result["rules"]], list(range(1, 12)))
-        self.assertEqual({r["verdict"] for r in result["rules"][1:]}, {"not_built"})
+        not_built = [r["rule"] for r in result["rules"] if r["verdict"] == "not_built"]
+        self.assertEqual(not_built, [4, 5, 6, 7, 8, 9, 11])
         self.assertIs(result["partial"], True)
 
     def test_same_run_gives_the_same_verdict_file_twice(self):
