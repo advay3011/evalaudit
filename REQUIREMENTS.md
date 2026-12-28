@@ -51,7 +51,7 @@ Requirements 7, 11, 16, 22, 24, 28, 30 and 33 cost money.
 - **Test:** the packages install. The fake store's 31 tests pass, and `python3 replay.py` says 29 of 29 rows match.
 - **Verify:** in `fake-store/`, run `python3 replay.py S01`. The refund is at 2:05:10 pm and the approval is at 2:05:14 pm.
 
-### [ ] 2. The golden dataset is safe to use (step 2)
+### [x] 2. The golden dataset is safe to use (step 2)
 
 - **Build:** `scoring/rule_map.json` and a test of the dataset.
 - **Test:** 29 rows. 19 are original (9 violations, 10 correct) and 10 are order-of-steps (5 violations, 5 correct). Each `-C` row has the same `input` as its partner.
