@@ -114,7 +114,7 @@ Requirements 7, 11, 16, 22, 24, 28, 30 and 33 cost money.
 - **Test:** five damaged runs each give `cant_verify`, never pass: no approver type, no refund time, a cut-off file, a missing log, and a log that disagrees with the store.
 - **Verify:** copy the S01-C run folder, delete `approver_type` from the copy, and run EvalAudit on it. It says what is missing.
 
-### [ ] 11. S01 from start to finish (steps 4 to 7) · Costs money: 1 agent run
+### [x] 11. S01 from start to finish (steps 4 to 7) · Costs money: 1 agent run
 
 - **Build:** one command that runs the refund agent on S01, then EvalAudit on that run.
 - **Test:** it works with the scripted model for one good run and one early refund, then once with a real model.

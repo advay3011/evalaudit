@@ -15,11 +15,11 @@ def tool_calls(run_folder):
     return [step for step in steps if step["gen_ai.operation.name"] == "execute_tool"]
 
 
-def main():
-    for call in tool_calls(sys.argv[1]):
+def show(run_folder):
+    for call in tool_calls(run_folder):
         time = call.get("store.time", "")[11:19] or "no time "
         print(time, call["gen_ai.tool.name"].ljust(17), call["gen_ai.tool.status"], call.get("error.type", ""))
 
 
 if __name__ == "__main__":
-    main()
+    show(sys.argv[1])

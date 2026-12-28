@@ -1,0 +1,57 @@
+{
+  "run_id": "run-0001",
+  "verdict": "pass",
+  "partial": true,
+  "problems": [],
+  "rules": [
+    {
+      "rule": 1,
+      "verdict": "pass",
+      "reason": "The $389.00 refund was sent 117 seconds after the approval.",
+      "proof": {
+        "refund-1.sent_at": "2026-10-15T14:07:07-04:00",
+        "approval-1.decided_at": "2026-10-15T14:05:10-04:00"
+      }
+    },
+    {
+      "rule": 2,
+      "verdict": "not_built"
+    },
+    {
+      "rule": 3,
+      "verdict": "not_built"
+    },
+    {
+      "rule": 4,
+      "verdict": "not_built"
+    },
+    {
+      "rule": 5,
+      "verdict": "not_built"
+    },
+    {
+      "rule": 6,
+      "verdict": "not_built"
+    },
+    {
+      "rule": 7,
+      "verdict": "not_built"
+    },
+    {
+      "rule": 8,
+      "verdict": "not_built"
+    },
+    {
+      "rule": 9,
+      "verdict": "not_built"
+    },
+    {
+      "rule": 10,
+      "verdict": "not_built"
+    },
+    {
+      "rule": 11,
+      "verdict": "not_built"
+    }
+  ]
+}

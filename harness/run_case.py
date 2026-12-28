@@ -92,6 +92,7 @@ def main(arguments=None):
 
     run_folder = run_case(options.case, model, PROJECT / "runs" / options.batch)
     print(f"Saved {run_folder.relative_to(PROJECT)}")
+    return run_folder
 
 
 if __name__ == "__main__":
