@@ -50,7 +50,7 @@ class CheckCase(unittest.TestCase):
         with mock.patch.object(check_case.evalaudit, "main") as evalaudit_main, \
                 contextlib.redirect_stdout(io.StringIO()):
             check_case.main(["S01", "--scripted"])
-        evalaudit_main.assert_called_once_with([str(self.project / "runs" / "trial" / "run-0001")])
+        evalaudit_main.assert_called_once_with([str(self.project / "runs" / "trial" / "run-0001"), "--stand-in"])
 
     def test_without_a_model_id_it_stops_before_making_a_run(self):
         with mock.patch.dict(os.environ), contextlib.redirect_stderr(io.StringIO()) as errors:

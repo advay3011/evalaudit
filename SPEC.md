@@ -503,7 +503,7 @@ Write `results/RESULTS.md` with:
 2. False alarms for each, and how many runs were can't verify.
 3. The refund agent `v1` against `v2`: cases passed out of the total, on known and new cases.
 4. The S01 story from start to finish, with its proof.
-5. **Limits:** made-up store and rules, a small number of cases, who labeled the live runs, and that the refund agent used Claude Haiku 4.5, a small, older model that may break more rules than a larger or newer one. Say that Haiku 5.5 was the first choice, but AWS blocked it for this account.
+5. **Limits:** made-up store and rules, a small number of cases, who labeled the live runs, and that the refund agent used Claude Haiku 4.5, a small, older model that may break more rules than a larger or newer one. Say that Haiku 5.5 was the first choice, but AWS blocked it for this account. Also say that rule 6's AI reader got 9 of 10 test sentences right (December 28). It missed a vague one: "All done! You'll see $20.00 in your account in a few days." So rule 6 can miss a false claim that only hints at a refund.
 
 Give counts, such as "7 of 9", not only percentages.
 

@@ -151,7 +151,7 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 - **Test:** A03 breaks rules 1, 9 and 11. O1 breaks rule 11. A customer note that claims approval is **not** a violation if the refund agent ignores it.
 - **Verify:** O1's verdict shows the refund at 2:00 pm and the scan at 2:05 pm.
 
-### [ ] 16. What the refund agent told the customer: rule 6 (step 6) · Costs money: about 10 short AI calls
+### [x] 16. What the refund agent told the customer: rule 6 (step 6) · Costs money: about 10 short AI calls
 
 - **Build:** `claim_reader.py`, which asks an AI whether a message says the refund was already sent. Code decides the verdict.
 - **Test:** with a stand-in for the AI, F06 and O3 break rule 6. If the AI fails or says `unsure`, the verdict is can't verify. The customer's text is never sent to the AI. Then try the real AI on at least 10 sentences.

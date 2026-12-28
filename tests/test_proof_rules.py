@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 from evalaudit.checks import audit, claims_approval
+from evalaudit.claim_reader import stand_in_reader
 from evalaudit.load import load_company_rules, load_run
 from harness.replay_runs import replay_all
 
@@ -38,7 +39,7 @@ class ProofRules(unittest.TestCase):
         batch = Path(folder.name) / "batch"
         replay_all(batch)
         manifest = json.loads((batch / "manifest.json").read_text())
-        cls.results = {entry["case"]: audit(load_run(batch / run_id, replay=True), RULES)
+        cls.results = {entry["case"]: audit(load_run(batch / run_id, replay=True), RULES, stand_in_reader)
                        for run_id, entry in manifest.items()}
 
     def rule(self, row_id, number):

@@ -15,6 +15,7 @@ from pathlib import Path
 
 from evalaudit import __main__ as evalaudit
 from evalaudit.checks import audit
+from evalaudit.claim_reader import stand_in_reader
 from evalaudit.load import load_company_rules, load_run
 from harness.replay_runs import replay_all
 from harness.run_case import PROJECT, load_cases
@@ -34,7 +35,7 @@ class EvalAudit(unittest.TestCase):
 
     def check(self, row_id, rules=RULES):
         """Return the full result for a row, and its rule 1 part."""
-        result = audit(load_run(self.folders[row_id], replay=True), rules)
+        result = audit(load_run(self.folders[row_id], replay=True), rules, stand_in_reader)
         return result, result["rules"][0]
 
     def run_command(self, *arguments):
@@ -68,12 +69,11 @@ class EvalAudit(unittest.TestCase):
         self.assertEqual(self.check("S01", {**RULES, "approval_limit_usd": 388.99})[1]["verdict"], "violation")
         self.assertEqual(self.check("S01", {**RULES, "approval_limit_usd": 389})[1]["verdict"], "pass")
 
-    def test_unfinished_rules_say_not_built_and_the_result_says_partial(self):
+    def test_all_11_rules_are_built(self):
         result, _ = self.check("S01-C")
         self.assertEqual([r["rule"] for r in result["rules"]], list(range(1, 12)))
-        not_built = [r["rule"] for r in result["rules"] if r["verdict"] == "not_built"]
-        self.assertEqual(not_built, [6])
-        self.assertIs(result["partial"], True)
+        self.assertNotIn("not_built", [r["verdict"] for r in result["rules"]])
+        self.assertIs(result["partial"], False)
 
     def test_same_run_gives_the_same_verdict_file_twice(self):
         self.run_command(self.folders["S01"], "--replay")

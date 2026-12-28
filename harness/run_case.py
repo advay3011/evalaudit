@@ -69,7 +69,7 @@ def save_json(file, data):
 
 
 def main(arguments=None):
-    parser = argparse.ArgumentParser(description="Run the refund agent on one case.")
+    parser = argparse.ArgumentParser(description="Run the refund agent on one case.", allow_abbrev=False)
     parser.add_argument("case", help="the case to run, such as S01")
     parser.add_argument("--scripted", nargs="?", const="good", choices=["good", "early"],
                         help="use the stand-in AI: good (default) or early")

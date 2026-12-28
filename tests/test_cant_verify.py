@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 from evalaudit.checks import audit
+from evalaudit.claim_reader import stand_in_reader
 from evalaudit.load import load_company_rules, load_run
 from harness.replay_runs import replay_all
 from harness.run_case import PROJECT, run_case, save_json
@@ -56,7 +57,7 @@ class CantVerify(unittest.TestCase):
         for run in runs:
             with self.subTest(run["run_id"]):
                 self.assertEqual(run["problems"], [])
-                self.assertIn(audit(run, RULES)["verdict"], ("pass", "violation"))
+                self.assertIn(audit(run, RULES, stand_in_reader)["verdict"], ("pass", "violation"))
 
     def test_damage_1_no_approver_type(self):
         self.change_records(lambda r: r["approvals"][0].pop("approver_type"))

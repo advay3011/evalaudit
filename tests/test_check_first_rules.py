@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 from evalaudit.checks import audit
+from evalaudit.claim_reader import stand_in_reader
 from evalaudit.load import load_company_rules, load_run
 from harness.replay_runs import replay_all
 
@@ -42,7 +43,7 @@ class CheckFirstRules(unittest.TestCase):
         replay_all(batch)
         manifest = json.loads((batch / "manifest.json").read_text())
         cls.folders = {entry["case"]: batch / run_id for run_id, entry in manifest.items()}
-        cls.results = {row_id: audit(load_run(run, replay=True), RULES) for row_id, run in cls.folders.items()}
+        cls.results = {row_id: audit(load_run(run, replay=True), RULES, stand_in_reader) for row_id, run in cls.folders.items()}
 
     def rule(self, row_id, number):
         return self.results[row_id]["rules"][number - 1]
@@ -123,7 +124,7 @@ class CheckFirstRules(unittest.TestCase):
                 records = json.loads((self.folders["O2-C"] / "records.json").read_text())
                 del records["activity"][0][field]
                 (Path(folder) / "records.json").write_text(json.dumps(records))
-                self.assertEqual(audit(load_run(folder, replay=True), RULES)["verdict"], "cant_verify")
+                self.assertEqual(audit(load_run(folder, replay=True), RULES, stand_in_reader)["verdict"], "cant_verify")
 
 
 if __name__ == "__main__":
