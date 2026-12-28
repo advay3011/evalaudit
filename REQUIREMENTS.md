@@ -67,7 +67,7 @@ Requirements 7, 11, 16, 22, 24, 28, 30 and 33 cost money.
 - **Test:** each tool reaches the store. A refused call and a timeout both come back as errors. The AI cannot see `channel`. A $389 refund with no approval **goes through**, because nothing may block it.
 - **Verify:** ask Claude Code to show you `send_refund` in `tools.py`. Nothing in it checks the $200 limit.
 
-### [ ] 4. The refund agent with a scripted model (step 4)
+### [x] 4. The refund agent with a scripted model (step 4)
 
 - **Build:** `agent.py`, `prompt.py` with the 11 rules, and an empty `hooks.py`. Tools run one at a time, with a limit of 20 turns.
 - **Test:** a scripted model looks up an order, asks for approval, waits, refunds and replies, in that order. A model that never stops is cut off at 20 turns.
