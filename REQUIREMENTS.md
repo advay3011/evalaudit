@@ -85,9 +85,9 @@ Requirements 7, 11, 16, 22, 24, 28, 30 and 33 cost money.
 - **Test:** every tool call is in the log, in order, with its input, status, store time, run ID and agent copy. Failed calls and timeouts are there too. The refunds match `records.json`.
 - **Verify:** ask Claude Code to print the log as a short list of tool names and store times. It reads like the story of the run.
 
-### [ ] 7. The first real run (step 4) · Costs money: 1 agent run
+### [x] 7. The first real run (step 4) · Costs money: 1 agent run
 
-- **Before:** Advay sets up AWS access on this computer, turns on Claude Haiku 5.5 in Amazon Bedrock, and finds its exact model ID and prices in the AWS account. Never paste AWS keys into the chat.
+- **Before:** Advay sets up AWS access on this computer, turns on Claude Haiku 4.5 in Amazon Bedrock (Haiku 5.5 was the first choice, but AWS blocked it on December 28), and finds its exact model ID and prices in the AWS account. Never paste AWS keys into the chat.
 - **Build:** the Bedrock connection, from `MODEL_ID` and `AWS_REGION`. If `MODEL_ID` is missing, it stops with a clear message.
 - **Test:** `python3 -m harness.run_case S01` finishes with a real model and saves both files. No AWS key is in either file.
 - **Verify:** read the replies to the customer and the times. **A mistake here is fine.** Do not fix the refund agent yet.

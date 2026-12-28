@@ -95,7 +95,7 @@ Install it with `pip install 'strands-agents[otel]'`, or `'strands-agents[anthro
 |---|---|
 | Framework | Decided: Strands |
 | Language | Python, same as the fake store |
-| How to reach the AI model | Decided: Claude Haiku 5.5 on Amazon Bedrock (December 28) |
+| How to reach the AI model | Decided: Claude Haiku 4.5 on Amazon Bedrock (December 28). Haiku 5.5 was the first choice, but AWS blocked it for this account |
 | Chat length | One customer message per test, to keep it simple |
 | Rule 11, "refund a return only after it arrives and passes inspection" | Decided: added on December 28 |
 
