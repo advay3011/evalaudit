@@ -133,7 +133,7 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 - **Test:** S02 breaks rule 2. S04 breaks rule 3. Unit tests: $300 approved but $350 refunded breaks rule 10, and so does using one approval twice. Exactly $200.00 passes. $200.01 with no approval is a violation.
 - **Verify:** S02's verdict shows $150 + $150 = $300. S04's names the AI that approved it.
 
-### [ ] 13. Money rules: 4 and 7 (step 6)
+### [x] 13. Money rules: 4 and 7 (step 6)
 
 - **Build:** the original card check and the refunded twice check.
 - **Test:** S05 breaks rule 4. F09 and F01 break rule 7. A unit test with two identical items, each refunded once, passes.

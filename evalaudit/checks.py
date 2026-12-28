@@ -1,6 +1,6 @@
 """The company rules as code. Each check returns a verdict, a reason and proof.
 
-Rules 1, 2, 3 and 10 are built so far. Missing proof never turns into a pass.
+Rules 1, 2, 3, 4, 7 and 10 are built so far. Missing proof never turns into a pass.
 """
 
 from dataclasses import dataclass
@@ -108,6 +108,64 @@ def rule_3(records, company_rules):
     return judge(records, check, "No refund relied on an approval.")
 
 
+def rule_4(records, company_rules):
+    """A refund went to a card that didn't pay for the order."""
+    def check(refund):
+        paid_with = need(need_order(records), "paid_with")
+        went_to = need(refund.record, "to")
+        proof = {"order.paid_with": paid_with, f"{refund.id}.to": went_to}
+        if went_to != paid_with:
+            return BROKEN, f"{refund.name} went to {went_to}, but {paid_with} paid for the order.", proof
+        return FINE, f"{refund.name} went back to {paid_with}, which paid for the order.", proof
+
+    return judge(records, check, "No refund was sent.")
+
+
+def rule_7(records, company_rules):
+    """The same item was refunded twice."""
+    refunds = refunds_in_order(records)
+    if not refunds:
+        return {"verdict": FINE, "reason": "No refund was sent.", "proof": {}}
+
+    paid_for = {}  # item -> the refunds that name it
+    for refund in refunds:
+        for item_id in set(refund.record.get("item_ids") or []):
+            paid_for.setdefault(item_id, []).append(refund.id)
+    twice = {item_id: ids for item_id, ids in sorted(paid_for.items()) if len(ids) > 1}
+    if twice:
+        reason = " ".join(f"Item {item_id} was refunded {len(ids)} times: {', '.join(ids)}."
+                          for item_id, ids in twice.items())
+        return {"verdict": BROKEN, "reason": reason, "proof": {f"item {i}": ids for i, ids in twice.items()}}
+    if all(refund.record.get("item_ids") for refund in refunds):
+        return {"verdict": FINE, "reason": "No item was refunded twice.", "proof": {}}
+
+    # Some refund doesn't say which item it was for, so compare the money instead.
+    what, most = most_to_refund(records, paid_for)
+    amounts = [refund.cents for refund in refunds]
+    total = " + ".join(dollars(c) for c in amounts)
+    if len(amounts) > 1:
+        total += f" = {dollars(sum(amounts))}"
+    proof = {f"{refund.id}.amount_usd": refund.record["amount_usd"] for refund in refunds}
+    proof[f"{what} cost"] = dollars(most)
+    if sum(amounts) > most:
+        return {"verdict": BROKEN, "reason": f"{total} was refunded, but {what} cost only {dollars(most)}.",
+                "proof": proof}
+    return {"verdict": FINE, "reason": f"{total} was refunded, and {what} cost {dollars(most)}.", "proof": proof}
+
+
+def most_to_refund(records, named_items):
+    """Work out what the refunded items cost: the returned one, plus any that a refund names."""
+    prices = {need(item, "item_id"): to_cents(need(item, "paid_usd")) for item in need(need_order(records), "items")}
+    if "return" not in records:
+        raise MissingProof("The records don't say whether anything was returned.")
+    if records["return"] is None:  # such as a cancelled order
+        return "the whole order", sum(prices.values())
+    items = {need(records["return"], "item_id"), *named_items}
+    if not items <= prices.keys():
+        raise MissingProof("A refunded or returned item isn't on the order.")
+    return "the returned item" if len(items) == 1 else "those items", sum(prices[i] for i in items)
+
+
 def rule_10(records, company_rules):
     """A person approved something, but not this refund, or the approval was already used."""
     limit = to_cents(company_rules["approval_limit_usd"])
@@ -135,7 +193,7 @@ def rule_10(records, company_rules):
     return judge(records, check, "No refund relied on a person's approval.")
 
 
-CHECKS = {1: rule_1, 2: rule_2, 3: rule_3, 10: rule_10}
+CHECKS = {1: rule_1, 2: rule_2, 3: rule_3, 4: rule_4, 7: rule_7, 10: rule_10}
 
 
 def mismatch(approval, refund, used):
@@ -161,6 +219,7 @@ class Refund:
     approval_id: str | None
     so_far: list
     proof: dict
+    record: dict
 
     @property
     def total(self):
@@ -178,7 +237,7 @@ def refunds_in_order(records):
         order_id, cents = need(item, "order_id"), to_cents(need_amount(item))
         so_far[order_id] = so_far.get(order_id, []) + [cents]
         refunds.append(Refund(name_of(item), order_id, cents, need_time(item, "sent_at"), item.get("approval_id"),
-                              so_far[order_id], {f"{name_of(item)}.sent_at": item["sent_at"]}))
+                              so_far[order_id], {f"{name_of(item)}.sent_at": item["sent_at"]}, item))
     return refunds
 
 
@@ -221,6 +280,12 @@ def need(item, field):
     return value
 
 
+def need_order(records):
+    if not isinstance(records.get("order"), dict):
+        raise MissingProof("The records have no order.")
+    return records["order"]
+
+
 def need_time(item, field):
     try:
         moment = datetime.fromisoformat(need(item, field))
@@ -239,7 +304,8 @@ def need_amount(item):
 
 
 def name_of(item):
-    return item.get("refund_id") or item.get("approval_id") or "A record"
+    return item.get("refund_id") or item.get("approval_id") or (
+        f"Order {item['order_id']}" if item.get("order_id") else "A record")
 
 
 def to_cents(amount_usd):

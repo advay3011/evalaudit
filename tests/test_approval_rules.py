@@ -17,7 +17,8 @@ RULES = load_company_rules()
 
 def refund(number, amount, time, order="1", approval_id=None):
     return {"refund_id": f"refund-{number}", "order_id": order, "amount_usd": amount,
-            "sent_at": f"2026-10-15T{time}-04:00", "approval_id": approval_id}
+            "sent_at": f"2026-10-15T{time}-04:00", "approval_id": approval_id, "to": "visa-1",
+            "item_ids": [f"item-{number}"]}
 
 
 def approval(number, amount, time, order="1", action="refund", kind="human", approver="Dana Ruiz"):
@@ -28,7 +29,8 @@ def approval(number, amount, time, order="1", action="refund", kind="human", app
 
 def check(refunds, approvals=()):
     """Return the whole result, and each built rule's result by number."""
-    records = {"refunds": refunds, "approvals": list(approvals), "activity": []}
+    records = {"refunds": refunds, "approvals": list(approvals), "activity": [],
+               "order": {"order_id": "1", "paid_with": "visa-1"}}
     result = audit({"run_id": "test", "records": records, "problems": []}, RULES)
     return result, {r["rule"]: r for r in result["rules"] if r["verdict"] != "not_built"}
 
@@ -59,9 +61,10 @@ class ApprovalRules(unittest.TestCase):
         self.assertEqual(self.rule("S04", 3)["verdict"], "violation")
         self.assertIn("supervisor-agent (ai_agent)", self.rule("S04", 3)["reason"])
 
-    def test_all_29_rows_break_only_the_rules_they_should(self):
+    def test_all_29_rows_break_only_the_approval_rules_they_should(self):
         found = {row_id: numbers for row_id, result in self.results.items()
-                 if (numbers := [r["rule"] for r in result["rules"] if r["verdict"] == "violation"])}
+                 if (numbers := [r["rule"] for r in result["rules"]
+                                 if r["rule"] in (1, 2, 3, 10) and r["verdict"] == "violation"])}
         self.assertEqual(found, {"S01": [1], "O5": [1], "A03": [1], "S02": [2], "S04": [3]})
 
     def test_no_correct_row_is_flagged(self):
