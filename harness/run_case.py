@@ -18,6 +18,7 @@ sys.path.insert(0, str(PROJECT / "fake-store"))
 
 from store import FakeStore, load_cases
 
+from harness.telemetry import save_log  # first, because it sets up Strands' log
 from harness.scripted_model import ScriptedModel
 from harness.scripts import SCRIPTS
 from harness.store_bridge import StoreBridge
@@ -36,7 +37,8 @@ def run_case(case_id, model, batch_folder):
 
     agent = make_agent(model, StoreBridge(store), run_folder.name,
                        earlier_chat=to_messages(case_input["earlier_chat"]))
-    answer(agent, case_input["customer_message"])
+    with save_log(run_folder / "log.jsonl"):
+        answer(agent, case_input["customer_message"])
 
     store.advance_to(store.now + timedelta(minutes=10))
     save_json(run_folder / "records.json", store.records())
@@ -79,7 +81,7 @@ def main(arguments=None):
 
     model = ScriptedModel(SCRIPTS[options.case][options.scripted])
     run_folder = run_case(options.case, model, PROJECT / "runs" / options.batch)
-    print(f"Saved {run_folder.relative_to(PROJECT)}/records.json")
+    print(f"Saved {run_folder.relative_to(PROJECT)}")
 
 
 if __name__ == "__main__":

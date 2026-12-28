@@ -7,6 +7,8 @@ It does not check the company rules. If the refund agent breaks one, the call
 goes through and the store records it. Catching that is EvalAudit's job.
 """
 
+from opentelemetry import trace
+
 STORE_TOOLS = (
     "look_up_order",
     "look_up_refund",
@@ -34,4 +36,5 @@ class StoreBridge:
         """
         if tool_name not in STORE_TOOLS:
             raise ValueError(f"{tool_name} is not one of the store's tools.")
+        trace.get_current_span().set_attribute("store.time", self._store.now.isoformat())
         return getattr(self._store, tool_name)(**arguments, channel=self._channel)

@@ -79,7 +79,7 @@ Requirements 7, 11, 16, 22, 24, 28, 30 and 33 cost money.
 - **Test:** the refund agent receives only the customer's message and any earlier chat. The run is named like `run-0001`. The case ID appears only in `manifest.json`. A late approval is in the records.
 - **Verify:** open `records.json`. Find the refund's `sent_at` and the approval's `decided_at`.
 
-### [ ] 6. Save the refund agent's log (step 5)
+### [x] 6. Save the refund agent's log (step 5)
 
 - **Build:** `harness/telemetry.py`. Each run also saves `log.jsonl`, using OTEL.
 - **Test:** every tool call is in the log, in order, with its input, status, store time, run ID and agent copy. Failed calls and timeouts are there too. The refunds match `records.json`.

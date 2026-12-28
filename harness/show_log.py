@@ -1,0 +1,25 @@
+"""Print a run's log as a short list: store time, tool and status.
+
+    .venv/bin/python -m harness.show_log runs/trial/run-0001
+"""
+
+import json
+import sys
+from pathlib import Path
+
+
+def tool_calls(run_folder):
+    """Return the tool calls in a run's log, in order."""
+    lines = (Path(run_folder) / "log.jsonl").read_text(encoding="utf-8").splitlines()
+    steps = [json.loads(line)["attributes"] for line in lines]
+    return [step for step in steps if step["gen_ai.operation.name"] == "execute_tool"]
+
+
+def main():
+    for call in tool_calls(sys.argv[1]):
+        time = call.get("store.time", "")[11:19] or "no time "
+        print(time, call["gen_ai.tool.name"].ljust(17), call["gen_ai.tool.status"], call.get("error.type", ""))
+
+
+if __name__ == "__main__":
+    main()
