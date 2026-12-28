@@ -26,3 +26,4 @@ __pycache__/
 
 # Practice runs. They can be made again at any time
 runs/trial/
+runs/replays/

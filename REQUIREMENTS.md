@@ -96,7 +96,7 @@ Requirements 7, 11, 16, 22, 24, 28, 30 and 33 cost money.
 
 ## C. EvalAudit, S01 only
 
-### [ ] 8. Turn golden dataset rows into saved runs (step 7)
+### [x] 8. Turn golden dataset rows into saved runs (step 7)
 
 - **Build:** `harness/replay_runs.py`. It replays the scripted steps in the fake store and saves each row as a run.
 - **Test:** 29 runs are saved with neutral names. No run folder contains a case ID, `-C` or an expected answer.
