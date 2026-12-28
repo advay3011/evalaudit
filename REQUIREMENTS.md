@@ -102,7 +102,7 @@ Requirements 7, 11, 16, 22, 24, 28, 30 and 33 cost money.
 - **Test:** 29 runs are saved with neutral names. No run folder contains a case ID, `-C` or an expected answer.
 - **Verify:** open any run folder. You can't tell from its name whether it is a violation.
 
-### [ ] 9. EvalAudit checks rule 1 (step 6)
+### [x] 9. EvalAudit checks rule 1 (step 6)
 
 - **Build:** `evalaudit/`, which reads a run and writes `verdict.json`. Only rule 1 works for now. The other rules say `not_built`, and the file says `"partial": true`, so nobody reads it as a full pass.
 - **Test:** S01 and O5 are rule 1 violations. S01-C, O5-C and N17 pass rule 1. The $200 limit comes from `company_rules.json`. The same run gives the same verdict twice.
