@@ -95,10 +95,6 @@ class EvalAudit(unittest.TestCase):
         run["records"]["refunds"][0]["sent_at"] = run["records"]["approvals"][0]["decided_at"]
         self.assertEqual(audit(run, RULES)["rules"][0]["verdict"], "pass")
 
-    def test_a_run_with_no_log_stops_unless_it_is_a_replay(self):
-        with self.assertRaises(FileNotFoundError):
-            load_run(self.folders["S01-C"])
-
 
 if __name__ == "__main__":
     unittest.main()

@@ -18,6 +18,9 @@ def main(arguments=None):
     parser.add_argument("--replay", action="store_true", help="the run is a replay, so it has no log.jsonl")
     options = parser.parse_args(arguments)
 
+    if not options.run_folder.is_dir():
+        parser.error(f"there is no folder {options.run_folder}")
+
     result = audit(load_run(options.run_folder, options.replay), load_company_rules())
     verdict_file = options.run_folder / "verdict.json"
     verdict_file.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
@@ -25,6 +28,8 @@ def main(arguments=None):
     built = [rule for rule in result["rules"] if rule["verdict"] != "not_built"]
     note = f" (only {len(built)} of {len(result['rules'])} rules checked)" if result["partial"] else ""
     print(f"{result['run_id']}: {result['verdict']}{note}")
+    for problem in result["problems"]:
+        print(f"  Problem: {problem}")
     for rule in built:
         print(f"  Rule {rule['rule']}: {rule['verdict']}. {rule['reason']}")
 

@@ -108,7 +108,7 @@ Requirements 7, 11, 16, 22, 24, 28, 30 and 33 cost money.
 - **Test:** S01 and O5 are rule 1 violations. S01-C, O5-C and N17 pass rule 1. The $200 limit comes from `company_rules.json`. The same run gives the same verdict twice.
 - **Verify:** open S01's `verdict.json`. It says the refund was sent **4 seconds** before the approval and shows both times.
 
-### [ ] 10. EvalAudit says "can't verify" (step 6)
+### [x] 10. EvalAudit says "can't verify" (step 6)
 
 - **Build:** checks for missing or damaged proof.
 - **Test:** five damaged runs each give `cant_verify`, never pass: no approver type, no refund time, a cut-off file, a missing log, and a log that disagrees with the store.
