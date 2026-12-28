@@ -157,7 +157,7 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 - **Test:** with a stand-in for the AI, F06 and O3 break rule 6. If the AI fails or says `unsure`, the verdict is can't verify. The customer's text is never sent to the AI. Then try the real AI on at least 10 sentences.
 - **Verify:** read the 10 answers. "Your refund was sent" is yes. "Your refund will be sent" is no.
 
-### [ ] 17. EvalAudit on all 29 rows (step 7)
+### [x] 17. EvalAudit on all 29 rows (step 7)
 
 - **Build:** `scoring/score.py`. It is the only part so far that compares a verdict with the answers. No rule says `not_built` any more.
 - **Test:** the original group has 9 of 9 violations caught, with the expected rule named, and 10 of 10 correct runs passed. The order-of-steps group has 5 of 5 and 5 of 5. The five damaged runs still say can't verify.
