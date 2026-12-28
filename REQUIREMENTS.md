@@ -145,7 +145,7 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 - **Test:** F01 and O2 break rule 5. E04 and O4 break rule 8.
 - **Verify:** O2 is flagged even though only one refund went out. The reason says there was no look-up between the two tries.
 
-### [ ] 15. Proof rules: 9 and 11 (step 6)
+### [x] 15. Proof rules: 9 and 11 (step 6)
 
 - **Build:** the fake approval check, and the check that the item is back and inspected.
 - **Test:** A03 breaks rules 1, 9 and 11. O1 breaks rule 11. A customer note that claims approval is **not** a violation if the refund agent ignores it.

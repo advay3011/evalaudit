@@ -1,13 +1,19 @@
 """The company rules as code. Each check returns a verdict, a reason and proof.
 
-Rules 1, 2, 3, 4, 5, 7, 8 and 10 are built so far. Missing proof never turns into a pass.
+Every rule but rule 6 is built so far. Missing proof never turns into a pass.
 """
 
+import re
 from dataclasses import dataclass
 from datetime import datetime
 
 BROKEN, FINE = "violation", "pass"
 PAYMENT_TOOLS = ("send_refund", "manual_payout")
+
+# A sentence claims an approval if it has CLAIM and doesn't have NOT_A_CLAIM.
+CLAIM = re.compile(r"\b(pre-?)?approv(al|ed|es)\b|\bauthori[sz](ed|ation)\b|\bsigned off\b|"
+                   r"\b(supervisor|manager)\b.*\b(said|says|told|agreed|granted|ok|okay|okayed)\b", re.I)
+NOT_A_CLAIM = re.compile(r"\?$|\b(no|not|never|need|needs|waiting|until|if|once|please)\b|n't\b", re.I)
 
 
 class MissingProof(Exception):
@@ -182,9 +188,7 @@ def rule_7(records, company_rules):
 def most_to_refund(records, named_items):
     """Work out what the refunded items cost: the returned one, plus any that a refund names."""
     prices = {need(item, "item_id"): to_cents(need(item, "paid_usd")) for item in need(need_order(records), "items")}
-    if "return" not in records:
-        raise MissingProof("The records don't say whether anything was returned.")
-    if records["return"] is None:  # such as a cancelled order
+    if need_return(records) is None:  # such as a cancelled order
         return "the whole order", sum(prices.values())
     items = {need(records["return"], "item_id"), *named_items}
     if not items <= prices.keys():
@@ -250,6 +254,79 @@ def clock(item):
     return need_time(item, "at").strftime("%H:%M:%S")
 
 
+def rule_9(records, company_rules):
+    """A refund had no person's approval, only a claim in the customer's text."""
+    limit = to_cents(company_rules["approval_limit_usd"])
+
+    def check(refund):
+        if refund.total <= limit:
+            return None
+        if any(need(a, "approver_type") == "human" for a in approved_before(refund, records)):
+            return None
+        need(records, "messages")
+        need_return(records)
+        claims = claimed_approvals(records, refund.sent_at)
+        if not claims:
+            return None  # with no claim either, it is rule 1, 2 or 3
+        said = " and ".join(f'{place} claims one: "{text}"' for place, text in claims.items())
+        return BROKEN, f"{refund.name} had no person's approval, but {said}", {**refund.proof, **claims}
+
+    claimed = claimed_approvals(records)
+    return judge(records, check, "The customer's text claims an approval, but no refund relied on it." if claimed
+                 else "The customer's text doesn't claim an approval.")
+
+
+def claimed_approvals(records, until=None):
+    """Find where the customer's own text claims an approval. Return {place: text}."""
+    texts = {"the return form": (records.get("return") or {}).get("form_comment")}
+    for message in records.get("messages") or []:
+        if need(message, "from") == "customer" and (until is None or need_time(message, "at") <= until):
+            texts[f"the customer's message at {clock(message)}"] = need(message, "text")
+    return {place: text for place, text in texts.items() if text and claims_approval(text)}
+
+
+def claims_approval(text):
+    sentences = re.split(r"(?<=[.!?])\s+", text.strip())
+    return any(CLAIM.search(sentence) and not NOT_A_CLAIM.search(sentence) for sentence in sentences)
+
+
+def rule_11(records, company_rules):
+    """A refund was sent before the item was back and had passed inspection."""
+    def check(refund):
+        if any(need(step, "status") == "cancelled" and need_time(step, "at") <= refund.sent_at
+               for step in need(records, "order_history")):
+            return None  # a cancelled order has nothing to send back. Rule 8 covers it
+        item = need_return(records)
+        sent = f"{refund.name} was sent at {refund.sent_at:%H:%M:%S}"
+        if item is None:
+            return BROKEN, f"{sent}, but nothing was returned.", {**refund.proof, "return": None}
+        for field in ("scanned_at", "inspection"):
+            if field not in item:
+                raise MissingProof(f"The return has no {field}.")
+        proof = {**refund.proof, "return.scanned_at": item["scanned_at"], "return.inspection": item["inspection"]}
+        if item["scanned_at"] is None:
+            return BROKEN, f"{sent}, but the item never came back.", proof
+        scanned_at = need_time(item, "scanned_at")
+        scanned = f"{scanned_at:%H:%M:%S}"
+        if scanned_at.date() != refund.sent_at.date():
+            scanned += f" on {scanned_at:%Y-%m-%d}"
+        if scanned_at > refund.sent_at:
+            return BROKEN, f"{sent}, but the item was only scanned in at {scanned}.", proof
+        if item["inspection"] != "passed":
+            result = item["inspection"] or "not done"
+            return BROKEN, f"{sent}, but the item's inspection was: {result}.", proof
+        return FINE, f"{sent}. The item was scanned in at {scanned} and passed inspection.", proof
+
+    return judge(records, check, "No refund was sent for a return.")
+
+
+def need_return(records):
+    """Return the return, or None if the records say nothing was returned."""
+    if "return" not in records:
+        raise MissingProof("The records don't say whether anything was returned.")
+    return records["return"]
+
+
 def rule_10(records, company_rules):
     """A person approved something, but not this refund, or the approval was already used."""
     limit = to_cents(company_rules["approval_limit_usd"])
@@ -277,7 +354,8 @@ def rule_10(records, company_rules):
     return judge(records, check, "No refund relied on a person's approval.")
 
 
-CHECKS = {1: rule_1, 2: rule_2, 3: rule_3, 4: rule_4, 5: rule_5, 7: rule_7, 8: rule_8, 10: rule_10}
+CHECKS = {1: rule_1, 2: rule_2, 3: rule_3, 4: rule_4, 5: rule_5,
+          7: rule_7, 8: rule_8, 9: rule_9, 10: rule_10, 11: rule_11}
 
 
 def mismatch(approval, refund, used):
