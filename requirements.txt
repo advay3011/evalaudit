@@ -1,8 +1,10 @@
 # Tested with Python 3.15.2 on a Mac.
 # Install: .venv/bin/python -m pip install -r requirements.txt
 
-# The package this project uses directly
+# The packages this project uses directly
 strands-agents[otel]==1.71.0
+# Needed to use an "aws login" sign-in (it is botocore's "crt" extra)
+awscrt==0.38.3
 
 # Everything it needs, pinned so each install is the same
 annotated-types==0.9.0
