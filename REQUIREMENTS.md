@@ -61,7 +61,7 @@ Requirements 7, 11, 16, 22, 24, 28, 30 and 33 cost money.
 
 ## B. Refund agent, S01 only
 
-### [ ] 3. The refund agent's tools (step 4)
+### [x] 3. The refund agent's tools (step 4)
 
 - **Build:** `refund_agent/tools.py` with the store's 10 tools, and `harness/store_bridge.py`, which passes each call to the fake store.
 - **Test:** each tool reaches the store. A refused call and a timeout both come back as errors. The AI cannot see `channel`. A $389 refund with no approval **goes through**, because nothing may block it.
