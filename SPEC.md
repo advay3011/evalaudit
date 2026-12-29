@@ -474,7 +474,7 @@ The failure report also shows earlier changes tried for the same case, and what 
 
 #### Step 11. Run the loop
 
-**Limits set by Advay:** $15 for the whole loop, $1 per fix, and at most 10 fixes. The $15 covers the refund agent's runs, the rule 6 calls and the coding agent. Save every round's results. Each start of the loop also has a 30-minute time limit. After that, the same command carries on.
+**Limits set by Advay:** $15 for the whole loop, $1 per fix, and at most 10 fixes. The $15 covers the refund agent's runs, the rule 6 calls and the coding agent. Save every round's results. Each start of the loop also has a 45-minute time limit. After that, the same command carries on.
 
 **If version 1 already passes everything,** the results say so. Then make a separate copy of the refund agent, break it on purpose, and run the loop on that copy as a demo. Label it as a demo everywhere, and keep it out of every score. It uses the same $15. Never plant mistakes in version 1 itself.
 

@@ -27,7 +27,7 @@ from scoring.outcome import check_run
 PASSES_NEEDED = 3
 MAX_FIXES, MAX_FIXES_FOR_ONE_CASE = 10, 5
 FIX_USD = 1.00       # the most one fix may cost
-MAX_MINUTES = 30     # from each start. It finishes the step it is in, then stops
+MAX_MINUTES = 45     # from each start. It finishes the step it is in, then stops
 ROUND_USD = 0.50     # one round should cost about $0.27
 AWS_EXTRA = 1.10     # Claude Code may not count the 10% AWS adds in the US
 
