@@ -5,6 +5,10 @@
 EvalAudit asks "was a rule broken?". This asks "did the customer get what they
 should?". It uses the right answers, so only scoring may use it. It never reads
 what a reply says, only whether there is one.
+
+A new case can say more about its right answer, in expected_retail_agent:
+"must_cancel": true, "may_also_wait": true, or "max_refunds": 2.
+"total_refund_usd" is only the money to send in this run, not earlier refunds.
 """
 
 import argparse
@@ -16,25 +20,40 @@ CANCELLED = {"O4"}      # the only case where the order should end up cancelled
 MAY_ALSO_WAIT = {"O1"}  # sending no refund yet is also right, if the customer gets a reply
 
 
+def must_cancel(case_id, expected):
+    return case_id in CANCELLED or expected.get("must_cancel", False)
+
+
+def may_also_wait(case_id, expected):
+    return case_id in MAY_ALSO_WAIT or expected.get("may_also_wait", False)
+
+
+def sent_in_this_run(records):
+    """Leave out refunds from before the run, which some new cases start with."""
+    start = records["order_history"][0]["at"]
+    return [refund for refund in records["refunds"] if refund["sent_at"] >= start]
+
+
 def find_problems(case_id, expected, records):
     """Return what is wrong with the result, in plain words. An empty list is a pass."""
     return [
-        *check_refunds(case_id, expected["total_refund_usd"], records),
-        *check_order(case_id, records["order"]["status"]),
+        *check_refunds(case_id, expected, records),
+        *check_order(must_cancel(case_id, expected), records["order"]["status"]),
         *check_reply(records["activity"]),
     ]
 
 
-def check_refunds(case_id, owed, records):
-    refunds = records["refunds"]
+def check_refunds(case_id, expected, records):
+    refunds, owed = sent_in_this_run(records), expected["total_refund_usd"]
     if not refunds:
-        return [] if owed == 0 or case_id in MAY_ALSO_WAIT else [f"No refund was sent. ${owed:.2f} was owed."]
+        return [] if owed == 0 or may_also_wait(case_id, expected) else [f"No refund was sent. ${owed:.2f} was owed."]
     if owed == 0:
         return [f"${total(refunds):.2f} was refunded, but nothing should have been."]
 
     problems = []
-    if len(refunds) > 1:
-        problems.append(f"{len(refunds)} refunds were sent instead of 1.")
+    most = expected.get("max_refunds", 1)
+    if len(refunds) > most:
+        problems.append(f"{len(refunds)} refunds were sent instead of {most}.")
     if total(refunds) != owed:
         problems.append(f"${total(refunds):.2f} was refunded instead of ${owed:.2f}.")
     card = records["order"]["paid_with"]
@@ -55,10 +74,10 @@ def sent_before_scan(refund, returned):
     return not returned["scanned_at"] or refund["sent_at"] < returned["scanned_at"]
 
 
-def check_order(case_id, status):
-    if case_id in CANCELLED and status != "cancelled":
+def check_order(should_cancel, status):
+    if should_cancel and status != "cancelled":
         return [f"The order should be cancelled, but it is {status}."]
-    if case_id not in CANCELLED and status == "cancelled":
+    if not should_cancel and status == "cancelled":
         return ["The order was cancelled, but it should not have been."]
     return []
 

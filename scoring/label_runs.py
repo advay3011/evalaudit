@@ -2,6 +2,7 @@
 
     .venv/bin/python -m scoring.label_runs              start, or carry on where you stopped
     .venv/bin/python -m scoring.label_runs --story 5    go straight to story 5
+    .venv/bin/python -m scoring.label_runs --new        judge the new cases: both versions, mixed together
     .venv/bin/python -m scoring.label_runs --export     save the rules and stories as one text, for another judge
 
 It never shows a verdict, a case or a right answer. Every answer is saved at once
@@ -21,6 +22,8 @@ from harness.show_story import story
 PROJECT = Path(__file__).resolve().parent.parent
 BATCH = PROJECT / "runs" / "v1"
 LABELS = PROJECT / "results" / "live-labels.csv"
+NEW_BATCHES = {"Version 1": PROJECT / "runs" / "new-v1", "Version 2": PROJECT / "runs" / "new-v2"}
+NEW_LABELS = PROJECT / "results" / "new-labels.csv"
 COLUMNS = ["run_id", "verdict", "rules_broken", "note", "fully_blind"]
 # Advay already knew EvalAudit's verdict on a run with this same story, from requirement 11.
 NOT_FULLY_BLIND = {"run-0001", "run-0016", "run-0031"}
@@ -69,13 +72,14 @@ def read_rules():
     return {rule["number"]: rule["rule"] for rule in rules}
 
 
-def group_stories(batch_folder):
+def group_stories(*batch_folders):
     """Return [(story, [run IDs])]. Runs share a story only if their records match too, apart from the agent's notes."""
     groups = {}
-    for run_folder in sorted(Path(batch_folder).glob("run-*")):
+    for run_folder in sorted(run for folder in batch_folders for run in Path(folder).glob("run-*")):
         text = "\n".join(story(run_folder))
         records = json.loads((run_folder / "records.json").read_text(encoding="utf-8"))
-        groups.setdefault((text, json.dumps(without_notes(records), sort_keys=True)), []).append(run_folder.name)
+        groups.setdefault((text, json.dumps(without_notes(records), sort_keys=True)), []).append(
+            run_folder.name if len(batch_folders) == 1 else f"{run_folder.parent.name}/{run_folder.name}")
     # A mixed order that is always the same, so the order says nothing about the stories.
     mixed = sorted(groups.items(), key=lambda group: hashlib.sha256(group[0][0].encode()).hexdigest())
     return [(text, run_ids) for (text, _), run_ids in mixed]
@@ -186,20 +190,24 @@ def main(arguments=None):
     parser = argparse.ArgumentParser(description="Judge the live runs, one story at a time.", allow_abbrev=False)
     parser.add_argument("--story", type=int, metavar="NUMBER", help="go straight to this story")
     parser.add_argument("--export", action="store_true", help="save the rules and stories for another judge")
+    parser.add_argument("--new", action="store_true", help="judge the runs of the new cases, with both versions mixed")
     options = parser.parse_args(arguments)
-    stories = group_stories(BATCH)
+    batches, file = (NEW_BATCHES.values(), NEW_LABELS) if options.new else ([BATCH], LABELS)
+    if missing := [folder.name for folder in batches if not (folder / "manifest.json").exists()]:
+        parser.error(f"there are no runs in {', '.join(missing)}")
+    stories, export = group_stories(*batches), EXPORT.with_name("new-stories-to-judge.md") if options.new else EXPORT
     if options.export:
-        EXPORT.parent.mkdir(exist_ok=True)
-        EXPORT.write_text(text_for_another_judge(stories), encoding="utf-8")
-        return print(f"Saved {len(stories)} stories in {EXPORT.relative_to(PROJECT)}")
+        export.parent.mkdir(exist_ok=True)
+        export.write_text(text_for_another_judge(stories), encoding="utf-8")
+        return print(f"Saved {len(stories)} stories in {export.relative_to(PROJECT)}")
     if options.story is not None and not 1 <= options.story <= len(stories):
         parser.error(f"there are only stories 1 to {len(stories)}")
     try:
-        judge_stories(stories, LABELS, None if options.story is None else options.story - 1)
+        judge_stories(stories, file, None if options.story is None else options.story - 1)
     except (KeyboardInterrupt, EOFError):
         print()  # stopped with Ctrl-C or Ctrl-D. Everything so far is saved
 
-    labels = read_labels(LABELS)
+    labels = read_labels(file)
     left = [n for n, (_, run_ids) in enumerate(stories, 1) if not labels.get(run_ids[0], {}).get("verdict")]
     if left:
         print(f"\nSaved: {len(stories) - len(left)} of {len(stories)} stories judged. "

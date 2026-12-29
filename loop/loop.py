@@ -227,12 +227,17 @@ def round_with(model_id, cases=None, script_for=None):
 
 
 def make_copy_of_v1(copy):
-    """The loop starts from version 1: the tag's files, not whatever is in the folder now."""
+    """The loop starts from version 1."""
+    make_copy(copy, "v1")
+
+
+def make_copy(copy, tag):
+    """Copy one version of the refund agent: the tag's files, not whatever is in the folder now."""
     with tempfile.TemporaryDirectory() as folder:
-        for name in git(PROJECT, "ls-tree", "--name-only", "v1", f"{AGENT_FOLDER}/").split():
-            (Path(folder) / Path(name).name).write_text(git(PROJECT, "show", f"v1:{name}"), encoding="utf-8")
+        for name in git(PROJECT, "ls-tree", "--name-only", tag, f"{AGENT_FOLDER}/").split():
+            (Path(folder) / Path(name).name).write_text(git(PROJECT, "show", f"{tag}:{name}"), encoding="utf-8")
         make_work_copy(copy, folder)
-    git(copy, "tag", "v1")
+    git(copy, "tag", tag)
 
 
 def signed_in():

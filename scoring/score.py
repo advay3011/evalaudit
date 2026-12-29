@@ -17,6 +17,7 @@ from evalaudit import __main__ as evalaudit
 
 PROJECT = Path(__file__).resolve().parent.parent
 DATASET = PROJECT / "eval-dataset" / "golden-dataset.jsonl"
+NEW_CASES = PROJECT / "eval-dataset" / "new-cases.jsonl"
 RULE_MAP = PROJECT / "scoring" / "rule_map.json"
 ORIGINAL, ORDER_OF_STEPS = "Original group", "Order-of-steps group"
 
@@ -83,8 +84,8 @@ def read_json(file):
     return json.loads(Path(file).read_text(encoding="utf-8"))
 
 
-def read_rows():
-    lines = DATASET.read_text(encoding="utf-8").splitlines()
+def read_rows(file=DATASET):
+    lines = file.read_text(encoding="utf-8").splitlines()
     return {row["id"]: row for row in map(json.loads, filter(str.strip, lines))}
 
 

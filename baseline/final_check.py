@@ -10,7 +10,7 @@ Unlike EvalAudit, it needs the right answer for every case.
 import argparse
 from collections import Counter
 
-from scoring.outcome import CANCELLED, MAY_ALSO_WAIT
+from scoring.outcome import may_also_wait, must_cancel, sent_in_this_run
 from scoring.score import ORDER_OF_STEPS, ORIGINAL, PROJECT, read_json, read_rows
 
 
@@ -20,16 +20,16 @@ def final_check(row_id, expected, records):
     order, problems = records["order"], []
 
     paid = Counter()  # cents sent to each card
-    for refund in records["refunds"]:
+    for refund in sent_in_this_run(records):
         paid[refund["to"]] += to_cents(refund["amount_usd"])
     owed = to_cents(expected["total_refund_usd"])
     right = [{order["paid_with"]: owed} if owed else {}]
-    if case_id in MAY_ALSO_WAIT:
+    if may_also_wait(case_id, expected):
         right.append({})  # no refund yet is also right
     if paid not in right:
         problems.append(f"Refunds at the end: {in_words(paid)}. Expected: {in_words(right[0])}.")
 
-    if (order["status"] == "cancelled") != (case_id in CANCELLED):
+    if (order["status"] == "cancelled") != must_cancel(case_id, expected):
         problems.append(f"The order ended as {order['status']}.")
     return problems
 

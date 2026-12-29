@@ -3,6 +3,8 @@
     .venv/bin/python -m scoring.compare --scripted    the 29 practice runs
     .venv/bin/python -m scoring.compare --live        the 45 live runs, once a person has judged them all
 
+    .venv/bin/python -m scoring.compare --new         the new cases, version 1 against version 2
+
 It is free: it only reads saved results. Next to each table it saves a file in
 results/ with one line for each run, so every number can be traced to a run. The
 two kinds of runs, and the two groups of cases, are never added together.
@@ -14,8 +16,9 @@ from pathlib import Path
 
 from baseline.ai_judge import PRACTICE_OPINIONS
 from baseline.final_check import final_check
-from scoring.label_runs import LABELS, read_labels, read_rules
-from scoring.score import ORDER_OF_STEPS, ORIGINAL, PROJECT, RULE_MAP, read_json, read_rows
+from scoring.label_runs import LABELS, NEW_BATCHES, NEW_LABELS, read_labels, read_rules
+from scoring.outcome import find_problems
+from scoring.score import NEW_CASES, ORDER_OF_STEPS, ORIGINAL, PROJECT, RULE_MAP, read_json, read_rows
 
 CHECKERS = {"final_check": "Simple checker", "ai_judge": "AI judge", "evalaudit": "EvalAudit"}
 
@@ -43,9 +46,9 @@ def live_answers(manifest, labels):
     return answers
 
 
-def collect(batch_folder, answers, opinions=None):
+def collect(batch_folder, answers, opinions=None, rows=None):
     """Return one line for each run: the right answer, and what each checker said."""
-    rows, lines = read_rows(), []
+    rows, lines = rows or read_rows(), []
     for run_id, entry in read_json(batch_folder / "manifest.json").items():
         run_folder, row = batch_folder / run_id, rows[entry["case"]]
         problems = final_check(row["id"], row["expected_retail_agent"], read_json(run_folder / "records.json"))
@@ -60,6 +63,23 @@ def collect(batch_folder, answers, opinions=None):
             "evalaudit": "cant_verify" if found["partial"] else found["verdict"],
             "evalaudit_rules": [rule["rule"] for rule in found["rules"] if rule["verdict"] == "violation"],
         })
+    return lines
+
+
+def collect_new():
+    """Return the lines for the new cases, grouped by version. Also says if everything was right in each run."""
+    rows, labels, lines = read_rows(NEW_CASES), read_labels(NEW_LABELS), []
+    manifests = {version: read_json(folder / "manifest.json") for version, folder in NEW_BATCHES.items()}
+    answers = live_answers([f"{NEW_BATCHES[version].name}/{run_id}" for version, manifest in manifests.items()
+                            for run_id in manifest], labels)
+    for version, folder in NEW_BATCHES.items():
+        mine = {run_id: answers[f"{folder.name}/{run_id}"] for run_id in manifests[version]}
+        for line in collect(folder, mine, rows=rows):
+            wrong = find_problems(line["case"], rows[line["case"]]["expected_retail_agent"],
+                                  read_json(folder / line["run_id"] / "records.json"))
+            all_right = line["evalaudit"] == "pass" and not wrong
+            lines.append({**line, "run_id": f"{folder.name}/{line['run_id']}", "group": version,
+                          "all_right": "yes" if all_right else "no", "wrong_for_customer": " ".join(wrong)})
     return lines
 
 
@@ -78,9 +98,9 @@ def count(lines, checker):
     }
 
 
-def show(title, lines):
+def show(title, lines, groups=(ORIGINAL, ORDER_OF_STEPS)):
     print(title)
-    for group in (ORIGINAL, ORDER_OF_STEPS):
+    for group in groups:
         in_group = [line for line in lines if line["group"] == group]
         print(f"\n{group} ({len(in_group)} runs)")
         print(f"  {'':16}{'Violations caught':>19}{'With a right rule':>19}{'False alarms':>14}{'No answer':>11}")
@@ -104,7 +124,24 @@ def main(arguments=None):
     kind = parser.add_mutually_exclusive_group(required=True)
     kind.add_argument("--scripted", action="store_true", help="the 29 practice runs")
     kind.add_argument("--live", action="store_true", help="the 45 live runs")
+    kind.add_argument("--new", action="store_true", help="the runs of the new cases")
     options = parser.parse_args(arguments)
+
+    if options.new:
+        if not NEW_CASES.exists() or not all((folder / "manifest.json").exists() for folder in NEW_BATCHES.values()):
+            parser.error("the new cases have not been run yet")
+        try:
+            lines = collect_new()
+        except ValueError as problem:
+            parser.error(str(problem))
+        show("NEW CASES (never seen before)", lines, NEW_BATCHES)
+        print("\nRuns where everything was right")
+        for version in NEW_BATCHES:
+            mine = [line["all_right"] for line in lines if line["group"] == version]
+            print(f"  {version}: {mine.count('yes')} of {len(mine)}")
+        file = PROJECT / "results" / "comparison-new.csv"
+        save_lines(file, lines)
+        return print(f"\nEach run is listed in {file.relative_to(PROJECT)}")
 
     batch_folder = PROJECT / "runs" / ("replays" if options.scripted else "v1")
     manifest = read_json(batch_folder / "manifest.json")

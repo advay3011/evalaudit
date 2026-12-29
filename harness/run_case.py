@@ -23,7 +23,8 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT / "fake-store"))
 
-from store import FakeStore, load_cases
+from store import FakeStore
+from store import load_cases as read_cases
 
 from harness.cost import tokens_used
 from harness.telemetry import save_log  # first, because it sets up Strands' log
@@ -39,7 +40,14 @@ if AGENT_HOME != PROJECT:
     sys.path.insert(0, str(AGENT_HOME))
 from refund_agent.agent import answer, make_agent
 
+# The new cases are in a file of their own. This setting says which file to use.
+CASES_FILE = PROJECT / (os.environ.get("CASES_FILE") or "eval-dataset/golden-dataset.jsonl")
+
 ROLES = {"customer": "user", "agent": "assistant"}
+
+
+def load_cases():
+    return read_cases(CASES_FILE)
 
 
 def run_case(case_id, models, batch_folder):
