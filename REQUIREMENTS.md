@@ -226,7 +226,7 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 
 ## G. Improvement loop
 
-### [ ] 26. The failure report (step 10)
+### [x] 26. The failure report (step 10)
 
 - **Build:** `loop/report.py`. It gives the coding agent the broken rules, the proof, the company rules and what happened in the run.
 - **Test:** make a report for all 14 violations. None contains a case ID or an expected answer. An outcome failure says only its kind, such as "no refund was sent".
