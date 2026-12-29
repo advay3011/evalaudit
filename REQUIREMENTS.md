@@ -238,7 +238,7 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 - **Test:** it rejects a change outside `refund_agent/`, one that mentions an order number or customer name, one that opens a file or uses the network, and one that goes around `store_bridge.py`. It accepts a normal fix.
 - **Verify:** ask for a fix that says "if the order is 1002, ask for approval". The guard rejects it.
 
-### [ ] 28. Try the coding agent by hand (step 10) · Costs money: 1 coding agent run
+### [x] 28. Try the coding agent by hand (step 10) · Costs money: 1 coding agent run
 
 - **Before:** the limit for one fix is $1, and Claude Code is signed in on this computer.
 - **Build:** the headless Claude Code command from step 10 of `SPEC.md`, working in a separate copy of `refund_agent/`.

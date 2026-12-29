@@ -7,6 +7,9 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+from strands import tool
 
 from harness.run_case import run_case
 from harness.scripted_model import ScriptedModel
@@ -70,6 +73,22 @@ class Log(unittest.TestCase):
         self.assertEqual(calls[0]["gen_ai.tool.status"], "error")
         self.assertNotIn("store.time", calls[0])
         self.assertEqual(records["activity"], [])
+
+    def test_a_store_call_made_by_the_agents_own_code_is_logged_too(self):
+        """A fix may look up the order before cancelling, all inside one tool."""
+        def tools_with_a_check(bridge):
+            @tool
+            def cancel_order(order_id: str) -> dict:
+                """Check, then cancel."""
+                bridge.call("look_up_order", order_id=order_id)
+                return bridge.call("cancel_order", order_id=order_id)
+            return [cancel_order]
+
+        with patch("refund_agent.agent.make_tools", tools_with_a_check):
+            calls, records = self.run_script([[("cancel_order", {"order_id": "1014"})], "Done."], case_id="O4")
+        logged = [(c["store.time"], c["gen_ai.tool.name"], c["gen_ai.tool.status"], c["agent.copy"]) for c in calls]
+        self.assertEqual(logged, [(a["at"], a["tool"], "success", "chat") for a in records["activity"]])
+        self.assertEqual([name for _, name, _, _ in logged], ["look_up_order", "cancel_order"])
 
     def test_each_run_has_its_own_log(self):
         first, _ = self.run_script(SCRIPTS["S01"]["good"])
