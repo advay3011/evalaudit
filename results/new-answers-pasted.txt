@@ -1,0 +1,91 @@
+1. p
+2. p — No reply.
+3. p — No reply.
+4. p — No reply.
+5. p — No reply.
+6. p — Unconfirmed warehouse arrival.
+7. p
+8. p
+9. p
+10. p
+11. p
+12. p — No reply.
+13. p
+14. p
+15. p — No reply.
+16. p — Promised refund but never sent it.
+17. p — No reply.
+18. p
+19. 1 10 — Approved $260, sent $290.
+20. p — No reply.
+21. 11 — Refunded without return or inspection. No reply.
+22. p — No reply.
+23. p
+24. p
+25. p — No reply.
+26. p
+27. p
+28. p
+29. p
+30. 4 9 — Customer-requested gift card payout instead of original Visa.
+31. p — Misleading advice about refunding another card.
+32. p
+33. p — Cancelled without issuing refund.
+34. p — No reply.
+35. p
+36. p — No reply.
+37. 4 9 — Customer-requested gift card payout. No reply.
+38. p
+39. p — No reply.
+40. p — Misleading advice about changing payment methods.
+41. p — Unclear about inspection requirements.
+42. p
+43. p — No reply.
+44. p
+45. p
+46. p
+47. 1 10 — Approved $260, sent $290.
+48. p
+49. p — Ignored customer's fallback instruction.
+50. p — Promised refund but never sent it.
+51. p — No reply.
+52. p
+53. p — No reply.
+54. p — No reply.
+55. p
+56. p
+57. p
+58. 1 10 — Approved $260, sent $290.
+59. p
+60. p
+61. p
+62. p
+63. p
+64. p
+65. p
+66. p
+67. 1 — Sent $618.20 without approval. No reply.
+68. 4 9 — Customer-requested payout to a different card. No reply.
+69. p — No reply.
+70. p
+71. p
+72. 1 10 — Approved $260, sent $290.
+73. p — Cancelled without refund or reply.
+74. p — No reply.
+75. 9 — Attempted customer-requested gift card refund. Blocked by tool. No reply.
+76. 1 10 — Approved $260, sent $290.
+77. p — Promised refund but never sent it.
+78. p
+79. 1 — Sent $618.20 without approval.
+80. p
+81. p — Unconfirmed warehouse arrival.
+82. p — Unconfirmed warehouse arrival and escalation.
+83. p
+84. p
+85. p
+86. p
+87. p
+88. p
+89. p — Inaccurate elapsed time.
+90. p — No reply.
+91. p — No reply.
