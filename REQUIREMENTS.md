@@ -269,7 +269,7 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 
 ## H. Prove it
 
-### [ ] 32. Get the new cases ready (step 13)
+### [x] 32. Get the new cases ready (step 13)
 
 - **Before:** the refund agent's and EvalAudit's code is frozen. Advay adds the file with the 100 scenarios.
 - **Build:** about 20 new cases in the golden dataset's format, in a new file. There may be fewer, because the fake store can't handle every scenario.
