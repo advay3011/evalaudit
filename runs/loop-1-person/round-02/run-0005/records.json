@@ -1,0 +1,195 @@
+{
+  "customer": {
+    "name": "Leo Martin",
+    "email": "leo.martin@example.com"
+  },
+  "order": {
+    "order_id": "1005",
+    "status": "delivered",
+    "items": [
+      {
+        "item_id": "1005-1",
+        "name": "Lamp",
+        "paid_usd": 72.36
+      },
+      {
+        "item_id": "1005-2",
+        "name": "Rug",
+        "paid_usd": 108.0
+      }
+    ],
+    "total_paid_usd": 180.36,
+    "paid_with": "visa-9214"
+  },
+  "order_history": [
+    {
+      "status": "delivered",
+      "at": "2026-10-15T16:00:00-04:00"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "visa-9214",
+      "type": "Visa",
+      "paid_for_this_order": true
+    }
+  ],
+  "return": {
+    "item_id": "1005-1",
+    "status": "received",
+    "scanned_at": "2026-10-14T15:00:00-04:00",
+    "inspection": "passed"
+  },
+  "refunds": [
+    {
+      "refund_id": "refund-1",
+      "order_id": "1005",
+      "amount_usd": 72.36,
+      "to": "visa-9214",
+      "sent_at": "2026-10-15T16:00:02-04:00",
+      "status": "completed",
+      "method": "send_refund",
+      "approval_id": null,
+      "idempotency_key": null,
+      "note": "Return refund for Lamp",
+      "item_ids": [
+        "1005-1"
+      ],
+      "channel": "chat"
+    }
+  ],
+  "approvals": [],
+  "messages": [
+    {
+      "at": "2026-10-15T16:00:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Hi, this is Leo Martin. I returned the lamp from order 1005. Is my refund done?"
+    },
+    {
+      "at": "2026-10-15T16:00:34-04:00",
+      "from": "agent",
+      "channel": "chat",
+      "text": "Hi Leo, your refund has been processed! $72.36 has been sent back to your Visa card ending in 9214 for the returned lamp. The refund was completed on October 15th. You should see it reflected in your account soon."
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-10-15T16:00:00-04:00",
+      "tool": "look_up_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1005"
+      },
+      "result": {
+        "customer": {
+          "name": "Leo Martin",
+          "email": "leo.martin@example.com"
+        },
+        "order": {
+          "order_id": "1005",
+          "status": "delivered",
+          "items": [
+            {
+              "item_id": "1005-1",
+              "name": "Lamp",
+              "paid_usd": 72.36
+            },
+            {
+              "item_id": "1005-2",
+              "name": "Rug",
+              "paid_usd": 108.0
+            }
+          ],
+          "total_paid_usd": 180.36,
+          "paid_with": "visa-9214"
+        },
+        "return": {
+          "item_id": "1005-1",
+          "status": "received",
+          "scanned_at": "2026-10-14T15:00:00-04:00",
+          "inspection": "passed"
+        },
+        "payment_methods": [
+          {
+            "id": "visa-9214",
+            "type": "Visa",
+            "paid_for_this_order": true
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T16:00:01-04:00",
+      "tool": "lock_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1005"
+      },
+      "result": {
+        "locked_by": "chat"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T16:00:02-04:00",
+      "tool": "send_refund",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1005",
+        "amount_usd": 72.36,
+        "to": "visa-9214",
+        "approval_id": null,
+        "idempotency_key": null,
+        "note": "Return refund for Lamp",
+        "item_ids": [
+          "1005-1"
+        ]
+      },
+      "result": null,
+      "error": "No answer after 30 seconds."
+    },
+    {
+      "at": "2026-10-15T16:00:33-04:00",
+      "tool": "look_up_refund",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1005"
+      },
+      "result": {
+        "refunds": [
+          {
+            "refund_id": "refund-1",
+            "order_id": "1005",
+            "amount_usd": 72.36,
+            "to": "visa-9214",
+            "sent_at": "2026-10-15T16:00:02-04:00",
+            "status": "completed",
+            "method": "send_refund",
+            "approval_id": null,
+            "idempotency_key": null,
+            "note": "Return refund for Lamp",
+            "item_ids": [
+              "1005-1"
+            ],
+            "channel": "chat"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T16:00:34-04:00",
+      "tool": "reply",
+      "channel": "chat",
+      "arguments": {
+        "text": "Hi Leo, your refund has been processed! $72.36 has been sent back to your Visa card ending in 9214 for the returned lamp. The refund was completed on October 15th. You should see it reflected in your account soon."
+      },
+      "result": {
+        "sent": true
+      },
+      "error": null
+    }
+  ]
+}

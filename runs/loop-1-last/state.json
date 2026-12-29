@@ -1,0 +1,37 @@
+{
+  "rounds": [
+    {
+      "folder": "round-01",
+      "result": "failed",
+      "failed": [
+        "S04",
+        "F01",
+        "A03",
+        "O3"
+      ]
+    },
+    {
+      "folder": "round-02",
+      "result": "failed",
+      "failed": [
+        "A03",
+        "O1"
+      ]
+    }
+  ],
+  "fixes": [
+    {
+      "case": "O3",
+      "result": "kept",
+      "cost_usd": 0.09838322999999999,
+      "outcome": "KEPT: it is in the code now, but it was not enough."
+    },
+    {
+      "case": "S04",
+      "result": "kept",
+      "cost_usd": 0.045761430000000006,
+      "outcome": "KEPT: it is in the code now, but it was not enough."
+    }
+  ],
+  "stopped": "ASK ADVAY: all 2 fixes are used."
+}

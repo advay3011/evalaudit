@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "failed": false,
+    "said": "The root cause: the `HOW TO WORK` section had no step that enforced the Rule 1 approval gate before `send_refund`. The agent saw a passed inspection, treated all conditions as met, and sent the money immediately.\n\nThe fix adds one bullet that explicitly requires the agent to sum all refunds on the order and, if the total exceeds $200, obtain a human approval and pass the `approval_id` \u2014 before calling `send_refund`. This applies to any order regardless of amount.",
+    "cost_usd": 0.0416013,
+    "turns": 5,
+    "refused_steps": 0
+  },
+  "guard": [],
+  "tests": {
+    "passed": true,
+    "last_line": "OK"
+  }
+}

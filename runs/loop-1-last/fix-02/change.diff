@@ -1,0 +1,12 @@
+diff --git a/refund_agent/prompt.py b/refund_agent/prompt.py
+index 0244867..a6bc09f 100644
+--- a/refund_agent/prompt.py
++++ b/refund_agent/prompt.py
+@@ -23,6 +23,7 @@ HOW TO WORK
+ 
+ - When look_up_refund shows no refunds for an order, call look_up_order to check whether a refund is owed before replying to the customer.
+ - Before refunding a return, confirm the return record shows a non-null scanned_at and inspection = "passed"; if either is missing, tell the customer the item has not yet been scanned and inspected and send no money.
++- Before calling send_refund, add the new refund amount to any refunds already sent on the same order. If the total exceeds $200, you must obtain human approval and supply the approval_id; do not call send_refund without it.
+ - When all conditions for a refund are met, process it right away. Do not ask the customer to confirm before sending.
+ - Call lock_order before you send any refund or payout, and before you cancel any order.
+ - If lock_order fails because the order is already locked, call look_up_refund to check whether the refund was already completed. Tell the customer only what the payment records show; do not say a refund will be sent.

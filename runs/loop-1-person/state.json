@@ -1,0 +1,25 @@
+{
+  "rounds": [
+    {
+      "folder": "round-01",
+      "result": "passed",
+      "failed": []
+    },
+    {
+      "folder": "round-02",
+      "result": "failed",
+      "failed": [
+        "O3"
+      ]
+    }
+  ],
+  "fixes": [
+    {
+      "case": "F09",
+      "result": "kept",
+      "cost_usd": 0.08794664999999999,
+      "outcome": "KEPT: it is in the code now, but it was not enough."
+    }
+  ],
+  "stopped": "ASK ADVAY: a case failed."
+}

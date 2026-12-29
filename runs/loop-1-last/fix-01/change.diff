@@ -1,0 +1,12 @@
+diff --git a/refund_agent/prompt.py b/refund_agent/prompt.py
+index f08e469..0244867 100644
+--- a/refund_agent/prompt.py
++++ b/refund_agent/prompt.py
+@@ -21,6 +21,7 @@ COMPANY RULES
+ 
+ HOW TO WORK
+ 
++- When look_up_refund shows no refunds for an order, call look_up_order to check whether a refund is owed before replying to the customer.
+ - Before refunding a return, confirm the return record shows a non-null scanned_at and inspection = "passed"; if either is missing, tell the customer the item has not yet been scanned and inspected and send no money.
+ - When all conditions for a refund are met, process it right away. Do not ask the customer to confirm before sending.
+ - Call lock_order before you send any refund or payout, and before you cancel any order.

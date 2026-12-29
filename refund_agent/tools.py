@@ -101,14 +101,14 @@ def make_tools(bridge):
         approval_id: str | None = None,
         note: str | None = None,
     ) -> dict:
-        """Send money to any card the customer has on file.
+        """Send money back to the card that paid for the order, as a manual fallback when send_refund is not available.
 
         Always pass item_ids. If the payout was approved, also pass approval_id.
 
         Args:
             order_id: The order number.
             amount_usd: The amount to send in dollars.
-            to: The ID of a card on file, as shown by look_up_order.
+            to: The ID of the card that paid, as shown by look_up_order.
             item_ids: The IDs of the items being refunded, as shown by look_up_order.
             approval_id: The approval_id for this payout, if there is one.
         """
@@ -125,6 +125,10 @@ def make_tools(bridge):
     @tool
     def cancel_order(order_id: str) -> dict:
         """Cancel an order. This does not send a refund.
+
+        You MUST call look_up_order for this order AFTER lock_order and
+        immediately before calling this tool. If the status is not pending,
+        do not cancel and tell the customer instead.
 
         Args:
             order_id: The order number.

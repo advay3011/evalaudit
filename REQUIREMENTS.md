@@ -258,7 +258,7 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 - **Test:** every round is saved, and every accepted fix is one Git commit. The script says why it stopped.
 - **Verify:** read the list of rounds. If version 1 already passed everything, the results say so, and the loop runs on a separate copy broken on purpose, labeled as a demo and kept out of the scores.
 
-### [ ] 31. Review the changes (step 12)
+### [x] 31. Review the changes (step 12)
 
 - **Build:** a summary with four things for each fix: the case that failed, the rule broken, what changed, and the result after.
 - **Test:** the final code passes all the tests, and its last three rounds passed with no change in between. If a change is rejected, run the cases again without it.

@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "failed": false,
+    "said": "The added line tells the agent that a failed lock means another copy may already be working on the order \u2014 so it must consult `look_up_refund` before saying anything to the customer. This enforces rule 6 (only confirm a refund when payment records show it) and rule 7 (never refund twice), and applies regardless of which order or amount is involved.",
+    "cost_usd": 0.07995149999999998,
+    "turns": 5,
+    "refused_steps": 0
+  },
+  "guard": [],
+  "tests": {
+    "passed": true,
+    "last_line": "OK"
+  }
+}

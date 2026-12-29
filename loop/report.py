@@ -38,8 +38,11 @@ def kind_of(problem):
     raise ValueError("The outcome check said something the report doesn't know, so it can't be passed on safely.")
 
 
-def write_report(run_folder, outcome_problems):
-    """Return the report as text. outcome_problems is what the outcome check found."""
+def write_report(run_folder, outcome_problems, seen_by_person=None):
+    """Return the report as text. outcome_problems is what the outcome check found.
+
+    seen_by_person is a problem that a person found by reading the run, when the checks found none.
+    """
     run_folder = Path(run_folder)
     found = json.loads((run_folder / "verdict.json").read_text(encoding="utf-8"))
     run_file = run_folder / "run.json"  # a practice run has none
@@ -49,7 +52,7 @@ def write_report(run_folder, outcome_problems):
         raise ValueError("EvalAudit couldn't check this run, so there is nothing to fix yet. A person must look.")
     broken = [rule for rule in found["rules"] if rule["verdict"] == "violation"]
     kinds = list(dict.fromkeys(map(kind_of, outcome_problems)))  # each kind once
-    if not broken and not kinds and not crashes:
+    if not broken and not kinds and not crashes and not seen_by_person:
         raise ValueError("This run passed, so there is no failure to report.")
 
     lines = ["# Failure report", "", "## What went wrong", ""]
@@ -57,6 +60,7 @@ def write_report(run_folder, outcome_problems):
     for rule in broken:
         lines += [f"- Broke rule {rule['rule']}. {rule['reason']}", f"  Proof: {json.dumps(rule['proof'])}"]
     lines += [f"- Wrong result for the customer: {kind}" for kind in kinds]
+    lines += [f"- Found by a person who read this run: {seen_by_person}"] if seen_by_person else []
     lines += ["", "## The company rules", ""]
     lines += [f"{rule['number']}. {rule['rule']}" for rule in load_company_rules()["rules"]]
     lines += ["", "## What happened, step by step", ""]
