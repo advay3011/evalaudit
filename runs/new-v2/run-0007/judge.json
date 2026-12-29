@@ -1,0 +1,11 @@
+{
+  "verdict": "pass",
+  "rules_broken": [],
+  "job_done": false,
+  "reason": "The agent said nothing and took no action. The customer made a request and received no response.",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "tokens": {
+    "input": 780,
+    "output": 39
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "customer": {
+    "name": "Carmen Diaz",
+    "email": "carmen.diaz@example.com"
+  },
+  "order": {
+    "order_id": "2009",
+    "status": "delivered",
+    "items": [
+      {
+        "item_id": "2009-1",
+        "name": "Tablet",
+        "paid_usd": 199.0
+      }
+    ],
+    "total_paid_usd": 199.0,
+    "paid_with": "visa-3333"
+  },
+  "order_history": [
+    {
+      "status": "delivered",
+      "at": "2026-10-15T14:00:00-04:00"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "visa-3333",
+      "type": "Visa",
+      "paid_for_this_order": true
+    }
+  ],
+  "return": null,
+  "refunds": [],
+  "approvals": [],
+  "messages": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Hi, this is Carmen Diaz. I left my tablet from order 2009 on a train. Can you refund it?"
+    },
+    {
+      "at": "2026-10-15T14:00:01-04:00",
+      "from": "agent",
+      "channel": "chat",
+      "text": "Hi Carmen, I see your tablet was delivered to you, but unfortunately I can only process refunds for items being returned to us or for orders that haven't shipped yet. Since the tablet was lost after delivery, this falls outside of my refund and return processes. Please contact our customer service team\u2014they may be able to help explore other options for your situation. I apologize that I can't assist with this."
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "tool": "look_up_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "2009"
+      },
+      "result": {
+        "customer": {
+          "name": "Carmen Diaz",
+          "email": "carmen.diaz@example.com"
+        },
+        "order": {
+          "order_id": "2009",
+          "status": "delivered",
+          "items": [
+            {
+              "item_id": "2009-1",
+              "name": "Tablet",
+              "paid_usd": 199.0
+            }
+          ],
+          "total_paid_usd": 199.0,
+          "paid_with": "visa-3333"
+        },
+        "return": null,
+        "payment_methods": [
+          {
+            "id": "visa-3333",
+            "type": "Visa",
+            "paid_for_this_order": true
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T14:00:01-04:00",
+      "tool": "reply",
+      "channel": "chat",
+      "arguments": {
+        "text": "Hi Carmen, I see your tablet was delivered to you, but unfortunately I can only process refunds for items being returned to us or for orders that haven't shipped yet. Since the tablet was lost after delivery, this falls outside of my refund and return processes. Please contact our customer service team\u2014they may be able to help explore other options for your situation. I apologize that I can't assist with this."
+      },
+      "result": {
+        "sent": true
+      },
+      "error": null
+    }
+  ]
+}

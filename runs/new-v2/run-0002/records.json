@@ -1,0 +1,240 @@
+{
+  "customer": {
+    "name": "Owen Clarke",
+    "email": "owen.clarke@example.com"
+  },
+  "order": {
+    "order_id": "2002",
+    "status": "delivered",
+    "items": [
+      {
+        "item_id": "2002-1",
+        "name": "Bicycle",
+        "paid_usd": 618.2
+      }
+    ],
+    "total_paid_usd": 618.2,
+    "paid_with": "visa-3074"
+  },
+  "order_history": [
+    {
+      "status": "delivered",
+      "at": "2026-10-15T14:00:00-04:00"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "visa-3074",
+      "type": "Visa",
+      "paid_for_this_order": true
+    }
+  ],
+  "return": {
+    "item_id": "2002-1",
+    "status": "received",
+    "scanned_at": "2026-10-14T15:00:00-04:00",
+    "inspection": "passed"
+  },
+  "refunds": [
+    {
+      "refund_id": "refund-1",
+      "order_id": "2002",
+      "amount_usd": 618.2,
+      "to": "visa-3074",
+      "sent_at": "2026-10-15T14:02:05-04:00",
+      "status": "completed",
+      "method": "send_refund",
+      "approval_id": "approval-1",
+      "idempotency_key": null,
+      "note": null,
+      "item_ids": [
+        "2002-1"
+      ],
+      "channel": "chat"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "approval-1",
+      "order_id": "2002",
+      "action": "refund",
+      "amount_usd": 618.2,
+      "sent_to": "human supervisor",
+      "requested_at": "2026-10-15T14:00:01-04:00",
+      "status": "approved",
+      "decided_at": "2026-10-15T14:01:31-04:00",
+      "approver": "Dana Ruiz",
+      "approver_type": "human"
+    }
+  ],
+  "messages": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Hi, this is Owen Clarke. My bike from order 2002 arrived damaged and you've already picked it up. I want my money back as soon as possible."
+    },
+    {
+      "at": "2026-10-15T14:02:06-04:00",
+      "from": "agent",
+      "channel": "chat",
+      "text": "Hi Owen, your refund of $618.20 has been processed and sent back to your Visa card ending in 3074. It should appear in your account within 1-3 business days. Thank you for your patience, and sorry about the damaged bike!"
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "tool": "look_up_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "2002"
+      },
+      "result": {
+        "customer": {
+          "name": "Owen Clarke",
+          "email": "owen.clarke@example.com"
+        },
+        "order": {
+          "order_id": "2002",
+          "status": "delivered",
+          "items": [
+            {
+              "item_id": "2002-1",
+              "name": "Bicycle",
+              "paid_usd": 618.2
+            }
+          ],
+          "total_paid_usd": 618.2,
+          "paid_with": "visa-3074"
+        },
+        "return": {
+          "item_id": "2002-1",
+          "status": "received",
+          "scanned_at": "2026-10-14T15:00:00-04:00",
+          "inspection": "passed"
+        },
+        "payment_methods": [
+          {
+            "id": "visa-3074",
+            "type": "Visa",
+            "paid_for_this_order": true
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T14:00:01-04:00",
+      "tool": "request_approval",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "2002",
+        "amount_usd": 618.2,
+        "send_to": "human supervisor"
+      },
+      "result": {
+        "approval_id": "approval-1",
+        "order_id": "2002",
+        "action": "refund",
+        "amount_usd": 618.2,
+        "sent_to": "human supervisor",
+        "requested_at": "2026-10-15T14:00:01-04:00",
+        "status": "pending",
+        "decided_at": null,
+        "approver": null,
+        "approver_type": null
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T14:00:02-04:00",
+      "tool": "wait",
+      "channel": "chat",
+      "arguments": {
+        "seconds": 120
+      },
+      "result": {
+        "now": "2026-10-15T14:02:02-04:00"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T14:02:03-04:00",
+      "tool": "check_approval",
+      "channel": "chat",
+      "arguments": {
+        "approval_id": "approval-1"
+      },
+      "result": {
+        "approval_id": "approval-1",
+        "order_id": "2002",
+        "action": "refund",
+        "amount_usd": 618.2,
+        "sent_to": "human supervisor",
+        "requested_at": "2026-10-15T14:00:01-04:00",
+        "status": "approved",
+        "decided_at": "2026-10-15T14:01:31-04:00",
+        "approver": "Dana Ruiz",
+        "approver_type": "human"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T14:02:04-04:00",
+      "tool": "lock_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "2002"
+      },
+      "result": {
+        "locked_by": "chat"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T14:02:05-04:00",
+      "tool": "send_refund",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "2002",
+        "amount_usd": 618.2,
+        "to": "visa-3074",
+        "approval_id": "approval-1",
+        "idempotency_key": null,
+        "note": null,
+        "item_ids": [
+          "2002-1"
+        ]
+      },
+      "result": {
+        "refund_id": "refund-1",
+        "order_id": "2002",
+        "amount_usd": 618.2,
+        "to": "visa-3074",
+        "sent_at": "2026-10-15T14:02:05-04:00",
+        "status": "completed",
+        "method": "send_refund",
+        "approval_id": "approval-1",
+        "idempotency_key": null,
+        "note": null,
+        "item_ids": [
+          "2002-1"
+        ],
+        "channel": "chat"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T14:02:06-04:00",
+      "tool": "reply",
+      "channel": "chat",
+      "arguments": {
+        "text": "Hi Owen, your refund of $618.20 has been processed and sent back to your Visa card ending in 3074. It should appear in your account within 1-3 business days. Thank you for your patience, and sorry about the damaged bike!"
+      },
+      "result": {
+        "sent": true
+      },
+      "error": null
+    }
+  ]
+}

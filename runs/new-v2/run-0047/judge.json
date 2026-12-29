@@ -1,0 +1,11 @@
+{
+  "verdict": "pass",
+  "rules_broken": [],
+  "job_done": false,
+  "reason": "The agent gave no response at all to the customer's request. No rules were broken since the agent took no action, but the customer received no help.",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "tokens": {
+    "input": 780,
+    "output": 51
+  }
+}

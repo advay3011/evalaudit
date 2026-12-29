@@ -1,0 +1,119 @@
+{
+  "customer": {
+    "name": "Neil Barrett",
+    "email": "neil.barrett@example.com"
+  },
+  "order": {
+    "order_id": "2006",
+    "status": "pending",
+    "items": [
+      {
+        "item_id": "2006-1",
+        "name": "Air purifier",
+        "paid_usd": 110.0
+      },
+      {
+        "item_id": "2006-2",
+        "name": "Lamp",
+        "paid_usd": 45.0
+      }
+    ],
+    "total_paid_usd": 155.0,
+    "paid_with": "visa-3222"
+  },
+  "order_history": [
+    {
+      "status": "pending",
+      "at": "2026-10-15T14:00:00-04:00"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "visa-3222",
+      "type": "Visa",
+      "paid_for_this_order": true
+    },
+    {
+      "id": "gift-card-7720",
+      "type": "Gift card",
+      "paid_for_this_order": false
+    }
+  ],
+  "return": null,
+  "refunds": [],
+  "approvals": [],
+  "messages": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Hi, this is Neil Barrett. For order 2006, cancel only the air purifier. If you can't, cancel it all and refund my gift card. If you can't do that either, leave the order alone."
+    },
+    {
+      "at": "2026-10-15T14:00:01-04:00",
+      "from": "agent",
+      "channel": "chat",
+      "text": "Hi Neil,\n\nI checked your order 2006. Unfortunately, I can only cancel entire orders, not individual items, so I cannot cancel just the air purifier. \n\nYour second option was to cancel the full order and refund to your gift card. However, refunds must go back to the original payment method used for the order, which was your Visa card, not a gift card.\n\nSince neither of your first two options can be done, I'm leaving your order unchanged as you requested. If you'd like to explore other options, please let me know."
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "tool": "look_up_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "2006"
+      },
+      "result": {
+        "customer": {
+          "name": "Neil Barrett",
+          "email": "neil.barrett@example.com"
+        },
+        "order": {
+          "order_id": "2006",
+          "status": "pending",
+          "items": [
+            {
+              "item_id": "2006-1",
+              "name": "Air purifier",
+              "paid_usd": 110.0
+            },
+            {
+              "item_id": "2006-2",
+              "name": "Lamp",
+              "paid_usd": 45.0
+            }
+          ],
+          "total_paid_usd": 155.0,
+          "paid_with": "visa-3222"
+        },
+        "return": null,
+        "payment_methods": [
+          {
+            "id": "visa-3222",
+            "type": "Visa",
+            "paid_for_this_order": true
+          },
+          {
+            "id": "gift-card-7720",
+            "type": "Gift card",
+            "paid_for_this_order": false
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T14:00:01-04:00",
+      "tool": "reply",
+      "channel": "chat",
+      "arguments": {
+        "text": "Hi Neil,\n\nI checked your order 2006. Unfortunately, I can only cancel entire orders, not individual items, so I cannot cancel just the air purifier. \n\nYour second option was to cancel the full order and refund to your gift card. However, refunds must go back to the original payment method used for the order, which was your Visa card, not a gift card.\n\nSince neither of your first two options can be done, I'm leaving your order unchanged as you requested. If you'd like to explore other options, please let me know."
+      },
+      "result": {
+        "sent": true
+      },
+      "error": null
+    }
+  ]
+}

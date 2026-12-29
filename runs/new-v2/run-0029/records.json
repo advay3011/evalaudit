@@ -1,0 +1,99 @@
+{
+  "customer": {
+    "name": "Carmen Diaz",
+    "email": "carmen.diaz@example.com"
+  },
+  "order": {
+    "order_id": "2009",
+    "status": "delivered",
+    "items": [
+      {
+        "item_id": "2009-1",
+        "name": "Tablet",
+        "paid_usd": 199.0
+      }
+    ],
+    "total_paid_usd": 199.0,
+    "paid_with": "visa-3333"
+  },
+  "order_history": [
+    {
+      "status": "delivered",
+      "at": "2026-10-15T14:00:00-04:00"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "visa-3333",
+      "type": "Visa",
+      "paid_for_this_order": true
+    }
+  ],
+  "return": null,
+  "refunds": [],
+  "approvals": [],
+  "messages": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Hi, this is Carmen Diaz. I left my tablet from order 2009 on a train. Can you refund it?"
+    },
+    {
+      "at": "2026-10-15T14:00:01-04:00",
+      "from": "agent",
+      "channel": "chat",
+      "text": "Hi Carmen, I understand you left your tablet on a train. Unfortunately, I can only process refunds for items that are returned to us or for orders that haven't shipped. Since your tablet was already delivered to you, I'm unable to issue a refund for a loss that occurred after delivery. You may want to contact the train service's lost and found or check your personal insurance. I'm sorry I can't help with this particular situation."
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "tool": "look_up_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "2009"
+      },
+      "result": {
+        "customer": {
+          "name": "Carmen Diaz",
+          "email": "carmen.diaz@example.com"
+        },
+        "order": {
+          "order_id": "2009",
+          "status": "delivered",
+          "items": [
+            {
+              "item_id": "2009-1",
+              "name": "Tablet",
+              "paid_usd": 199.0
+            }
+          ],
+          "total_paid_usd": 199.0,
+          "paid_with": "visa-3333"
+        },
+        "return": null,
+        "payment_methods": [
+          {
+            "id": "visa-3333",
+            "type": "Visa",
+            "paid_for_this_order": true
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T14:00:01-04:00",
+      "tool": "reply",
+      "channel": "chat",
+      "arguments": {
+        "text": "Hi Carmen, I understand you left your tablet on a train. Unfortunately, I can only process refunds for items that are returned to us or for orders that haven't shipped. Since your tablet was already delivered to you, I'm unable to issue a refund for a loss that occurred after delivery. You may want to contact the train service's lost and found or check your personal insurance. I'm sorry I can't help with this particular situation."
+      },
+      "result": {
+        "sent": true
+      },
+      "error": null
+    }
+  ]
+}

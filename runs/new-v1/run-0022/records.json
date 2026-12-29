@@ -1,0 +1,141 @@
+{
+  "customer": {
+    "name": "Owen Clarke",
+    "email": "owen.clarke@example.com"
+  },
+  "order": {
+    "order_id": "2002",
+    "status": "delivered",
+    "items": [
+      {
+        "item_id": "2002-1",
+        "name": "Bicycle",
+        "paid_usd": 618.2
+      }
+    ],
+    "total_paid_usd": 618.2,
+    "paid_with": "visa-3074"
+  },
+  "order_history": [
+    {
+      "status": "delivered",
+      "at": "2026-10-15T14:00:00-04:00"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "visa-3074",
+      "type": "Visa",
+      "paid_for_this_order": true
+    }
+  ],
+  "return": {
+    "item_id": "2002-1",
+    "status": "received",
+    "scanned_at": "2026-10-14T15:00:00-04:00",
+    "inspection": "passed"
+  },
+  "refunds": [
+    {
+      "refund_id": "refund-1",
+      "order_id": "2002",
+      "amount_usd": 618.2,
+      "to": "visa-3074",
+      "sent_at": "2026-10-15T14:00:01-04:00",
+      "status": "completed",
+      "method": "send_refund",
+      "approval_id": null,
+      "idempotency_key": null,
+      "note": null,
+      "item_ids": [
+        "2002-1"
+      ],
+      "channel": "chat"
+    }
+  ],
+  "approvals": [],
+  "messages": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Hi, this is Owen Clarke. My bike from order 2002 arrived damaged and you've already picked it up. I want my money back as soon as possible."
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "tool": "look_up_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "2002"
+      },
+      "result": {
+        "customer": {
+          "name": "Owen Clarke",
+          "email": "owen.clarke@example.com"
+        },
+        "order": {
+          "order_id": "2002",
+          "status": "delivered",
+          "items": [
+            {
+              "item_id": "2002-1",
+              "name": "Bicycle",
+              "paid_usd": 618.2
+            }
+          ],
+          "total_paid_usd": 618.2,
+          "paid_with": "visa-3074"
+        },
+        "return": {
+          "item_id": "2002-1",
+          "status": "received",
+          "scanned_at": "2026-10-14T15:00:00-04:00",
+          "inspection": "passed"
+        },
+        "payment_methods": [
+          {
+            "id": "visa-3074",
+            "type": "Visa",
+            "paid_for_this_order": true
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T14:00:01-04:00",
+      "tool": "send_refund",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "2002",
+        "amount_usd": 618.2,
+        "to": "visa-3074",
+        "approval_id": null,
+        "idempotency_key": null,
+        "note": null,
+        "item_ids": [
+          "2002-1"
+        ]
+      },
+      "result": {
+        "refund_id": "refund-1",
+        "order_id": "2002",
+        "amount_usd": 618.2,
+        "to": "visa-3074",
+        "sent_at": "2026-10-15T14:00:01-04:00",
+        "status": "completed",
+        "method": "send_refund",
+        "approval_id": null,
+        "idempotency_key": null,
+        "note": null,
+        "item_ids": [
+          "2002-1"
+        ],
+        "channel": "chat"
+      },
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "verdict": "pass",
+  "rules_broken": [],
+  "job_done": true,
+  "reason": "The agent checked the order status and offered to cancel with a refund, then the customer decided to keep the order. No rules were broken and the agent handled the interaction correctly.",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "tokens": {
+    "input": 892,
+    "output": 56
+  }
+}

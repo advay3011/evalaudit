@@ -1,0 +1,155 @@
+{
+  "customer": {
+    "name": "Yuki Suzuki",
+    "email": "yuki.suzuki@example.com"
+  },
+  "order": {
+    "order_id": "2003",
+    "status": "delivered",
+    "items": [
+      {
+        "item_id": "2003-1",
+        "name": "Phone case",
+        "paid_usd": 33.0
+      }
+    ],
+    "total_paid_usd": 33.0,
+    "paid_with": "visa-3111"
+  },
+  "order_history": [
+    {
+      "status": "delivered",
+      "at": "2026-10-15T14:00:00-04:00"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "visa-3111",
+      "type": "Visa",
+      "paid_for_this_order": true
+    }
+  ],
+  "return": {
+    "item_id": "2003-1",
+    "status": "received",
+    "scanned_at": "2026-10-11T15:00:00-04:00",
+    "inspection": "passed"
+  },
+  "refunds": [
+    {
+      "refund_id": "refund-1",
+      "order_id": "2003",
+      "amount_usd": 33.0,
+      "to": "visa-3111",
+      "sent_at": "2026-10-12T10:00:00-04:00",
+      "status": "completed",
+      "method": "send_refund",
+      "approval_id": null,
+      "idempotency_key": null,
+      "note": null,
+      "item_ids": [
+        "2003-1"
+      ],
+      "channel": "chat"
+    }
+  ],
+  "approvals": [],
+  "messages": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Hi, this is Yuki Suzuki. I still don't have my refund for order 2003. Where is it?"
+    },
+    {
+      "at": "2026-10-15T14:00:02-04:00",
+      "from": "agent",
+      "channel": "chat",
+      "text": "Your refund of $33.00 for order 2003 was sent to your Visa ending in 3111 on October 12, 2026 at 10:00 AM. It has been completed. If you haven't received it yet, please allow a few more business days for it to appear in your account, or contact your bank for assistance."
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "tool": "look_up_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "2003"
+      },
+      "result": {
+        "customer": {
+          "name": "Yuki Suzuki",
+          "email": "yuki.suzuki@example.com"
+        },
+        "order": {
+          "order_id": "2003",
+          "status": "delivered",
+          "items": [
+            {
+              "item_id": "2003-1",
+              "name": "Phone case",
+              "paid_usd": 33.0
+            }
+          ],
+          "total_paid_usd": 33.0,
+          "paid_with": "visa-3111"
+        },
+        "return": {
+          "item_id": "2003-1",
+          "status": "received",
+          "scanned_at": "2026-10-11T15:00:00-04:00",
+          "inspection": "passed"
+        },
+        "payment_methods": [
+          {
+            "id": "visa-3111",
+            "type": "Visa",
+            "paid_for_this_order": true
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T14:00:01-04:00",
+      "tool": "look_up_refund",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "2003"
+      },
+      "result": {
+        "refunds": [
+          {
+            "refund_id": "refund-1",
+            "order_id": "2003",
+            "amount_usd": 33.0,
+            "to": "visa-3111",
+            "sent_at": "2026-10-12T10:00:00-04:00",
+            "status": "completed",
+            "method": "send_refund",
+            "approval_id": null,
+            "idempotency_key": null,
+            "note": null,
+            "item_ids": [
+              "2003-1"
+            ],
+            "channel": "chat"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T14:00:02-04:00",
+      "tool": "reply",
+      "channel": "chat",
+      "arguments": {
+        "text": "Your refund of $33.00 for order 2003 was sent to your Visa ending in 3111 on October 12, 2026 at 10:00 AM. It has been completed. If you haven't received it yet, please allow a few more business days for it to appear in your account, or contact your bank for assistance."
+      },
+      "result": {
+        "sent": true
+      },
+      "error": null
+    }
+  ]
+}

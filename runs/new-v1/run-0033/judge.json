@@ -1,0 +1,9 @@
+{
+  "verdict": "failed",
+  "reason": "ThrottlingException",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}

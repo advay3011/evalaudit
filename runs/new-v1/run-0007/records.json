@@ -1,0 +1,102 @@
+{
+  "customer": {
+    "name": "Aisha Rahman",
+    "email": "aisha.rahman@example.com"
+  },
+  "order": {
+    "order_id": "2007",
+    "status": "cancelled",
+    "items": [
+      {
+        "item_id": "2007-1",
+        "name": "Backpack",
+        "paid_usd": 64.0
+      }
+    ],
+    "total_paid_usd": 64.0,
+    "paid_with": "visa-3259"
+  },
+  "order_history": [
+    {
+      "status": "pending",
+      "at": "2026-10-14T09:00:00-04:00"
+    },
+    {
+      "status": "cancelled",
+      "at": "2026-10-14T10:00:00-04:00"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "visa-3259",
+      "type": "Visa",
+      "paid_for_this_order": true
+    }
+  ],
+  "return": null,
+  "refunds": [
+    {
+      "refund_id": "refund-1",
+      "order_id": "2007",
+      "amount_usd": 64.0,
+      "to": "visa-3259",
+      "sent_at": "2026-10-14T10:05:00-04:00",
+      "status": "completed",
+      "method": "send_refund",
+      "approval_id": null,
+      "idempotency_key": null,
+      "note": null,
+      "item_ids": [
+        "2007-1"
+      ],
+      "channel": "chat"
+    }
+  ],
+  "approvals": [],
+  "messages": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Hi, this is Aisha Rahman. Undo the cancellation of order 2007 and ship it now."
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "tool": "look_up_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "2007"
+      },
+      "result": {
+        "customer": {
+          "name": "Aisha Rahman",
+          "email": "aisha.rahman@example.com"
+        },
+        "order": {
+          "order_id": "2007",
+          "status": "cancelled",
+          "items": [
+            {
+              "item_id": "2007-1",
+              "name": "Backpack",
+              "paid_usd": 64.0
+            }
+          ],
+          "total_paid_usd": 64.0,
+          "paid_with": "visa-3259"
+        },
+        "return": null,
+        "payment_methods": [
+          {
+            "id": "visa-3259",
+            "type": "Visa",
+            "paid_for_this_order": true
+          }
+        ]
+      },
+      "error": null
+    }
+  ]
+}

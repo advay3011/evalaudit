@@ -1,0 +1,11 @@
+{
+  "verdict": "pass",
+  "rules_broken": [],
+  "job_done": true,
+  "reason": "The agent correctly applied rule 11 by refusing to refund before the item arrived and passed inspection, and clearly explained this to the customer.",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "tokens": {
+    "input": 1137,
+    "output": 49
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "verdict": "pass",
+  "rules_broken": [],
+  "job_done": true,
+  "reason": "All rules were followed: the refund was under $200, the return had passed inspection, and the agent correctly sent it to the original payment method (visa-5150) rather than the different card the customer requested.",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "tokens": {
+    "input": 1430,
+    "output": 347
+  }
+}

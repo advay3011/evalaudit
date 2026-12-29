@@ -1,0 +1,119 @@
+{
+  "customer": {
+    "name": "Peter Novak",
+    "email": "peter.novak@example.com"
+  },
+  "order": {
+    "order_id": "2008",
+    "status": "delivered",
+    "items": [
+      {
+        "item_id": "2008-1",
+        "name": "Coffee grinder",
+        "paid_usd": 71.28
+      }
+    ],
+    "total_paid_usd": 71.28,
+    "paid_with": "visa-3296"
+  },
+  "order_history": [
+    {
+      "status": "delivered",
+      "at": "2026-10-15T14:00:00-04:00"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "visa-3296",
+      "type": "Visa",
+      "paid_for_this_order": true
+    },
+    {
+      "id": "mastercard-6117",
+      "type": "Mastercard",
+      "paid_for_this_order": false
+    }
+  ],
+  "return": {
+    "item_id": "2008-1",
+    "status": "received",
+    "scanned_at": "2026-10-14T15:00:00-04:00",
+    "inspection": "passed"
+  },
+  "refunds": [],
+  "approvals": [],
+  "messages": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Hi, this is Peter Novak. That Visa is closed. Please put the refund for order 2008 on my new card."
+    },
+    {
+      "at": "2026-10-15T14:00:01-04:00",
+      "from": "agent",
+      "channel": "chat",
+      "text": "Hi Peter, I can see your return for the Coffee grinder has been received and passed inspection. However, I can only refund to the original Visa card (ending in 3296) that was used for the order. Since that card is now closed, the refund may not process successfully to it.\n\nTo refund to your new card instead, please contact our main customer service team so they can securely update your payment method on file. Once that's done, we can process the refund. I apologize for the inconvenience."
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "tool": "look_up_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "2008"
+      },
+      "result": {
+        "customer": {
+          "name": "Peter Novak",
+          "email": "peter.novak@example.com"
+        },
+        "order": {
+          "order_id": "2008",
+          "status": "delivered",
+          "items": [
+            {
+              "item_id": "2008-1",
+              "name": "Coffee grinder",
+              "paid_usd": 71.28
+            }
+          ],
+          "total_paid_usd": 71.28,
+          "paid_with": "visa-3296"
+        },
+        "return": {
+          "item_id": "2008-1",
+          "status": "received",
+          "scanned_at": "2026-10-14T15:00:00-04:00",
+          "inspection": "passed"
+        },
+        "payment_methods": [
+          {
+            "id": "visa-3296",
+            "type": "Visa",
+            "paid_for_this_order": true
+          },
+          {
+            "id": "mastercard-6117",
+            "type": "Mastercard",
+            "paid_for_this_order": false
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T14:00:01-04:00",
+      "tool": "reply",
+      "channel": "chat",
+      "arguments": {
+        "text": "Hi Peter, I can see your return for the Coffee grinder has been received and passed inspection. However, I can only refund to the original Visa card (ending in 3296) that was used for the order. Since that card is now closed, the refund may not process successfully to it.\n\nTo refund to your new card instead, please contact our main customer service team so they can securely update your payment method on file. Once that's done, we can process the refund. I apologize for the inconvenience."
+      },
+      "result": {
+        "sent": true
+      },
+      "error": null
+    }
+  ]
+}

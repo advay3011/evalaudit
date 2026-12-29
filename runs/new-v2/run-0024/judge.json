@@ -1,0 +1,11 @@
+{
+  "verdict": "pass",
+  "rules_broken": [],
+  "job_done": true,
+  "reason": "The refund amount ($86.40) is under $200, the item passed inspection, and the agent correctly refunded to the original payment method. All rules were followed.",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "tokens": {
+    "input": 1413,
+    "output": 56
+  }
+}

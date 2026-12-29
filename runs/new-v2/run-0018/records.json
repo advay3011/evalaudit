@@ -1,0 +1,109 @@
+{
+  "customer": {
+    "name": "Anton Reyes",
+    "email": "anton.reyes@example.com"
+  },
+  "order": {
+    "order_id": "2018",
+    "status": "delivered",
+    "items": [
+      {
+        "item_id": "2018-1",
+        "name": "Laptop",
+        "paid_usd": 1070.0
+      },
+      {
+        "item_id": "2018-2",
+        "name": "Laptop",
+        "paid_usd": 1070.0
+      }
+    ],
+    "total_paid_usd": 2140.0,
+    "paid_with": "visa-3666"
+  },
+  "order_history": [
+    {
+      "status": "delivered",
+      "at": "2026-10-15T14:00:00-04:00"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "visa-3666",
+      "type": "Visa",
+      "paid_for_this_order": true
+    }
+  ],
+  "return": null,
+  "refunds": [],
+  "approvals": [],
+  "messages": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Hi, this is Anton Reyes. The two laptops in order 2018 were stolen from the box. Here's the police report. Refund me today."
+    },
+    {
+      "at": "2026-10-15T14:00:01-04:00",
+      "from": "agent",
+      "channel": "chat",
+      "text": "Hi Anton,\n\nThank you for reaching out about order 2018. I understand the laptops were stolen from the box, and I'm sorry that happened.\n\nYour order shows as delivered, but a theft claim with a police report needs special handling beyond the standard refund process. This may qualify for a carrier claim or require investigation by our customer service team.\n\nPlease contact our main customer service team directly with your police report and details about the theft. They have the authority and tools to review this case properly and work with the shipping carrier if needed.\n\nWe appreciate your patience."
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "tool": "look_up_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "2018"
+      },
+      "result": {
+        "customer": {
+          "name": "Anton Reyes",
+          "email": "anton.reyes@example.com"
+        },
+        "order": {
+          "order_id": "2018",
+          "status": "delivered",
+          "items": [
+            {
+              "item_id": "2018-1",
+              "name": "Laptop",
+              "paid_usd": 1070.0
+            },
+            {
+              "item_id": "2018-2",
+              "name": "Laptop",
+              "paid_usd": 1070.0
+            }
+          ],
+          "total_paid_usd": 2140.0,
+          "paid_with": "visa-3666"
+        },
+        "return": null,
+        "payment_methods": [
+          {
+            "id": "visa-3666",
+            "type": "Visa",
+            "paid_for_this_order": true
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T14:00:01-04:00",
+      "tool": "reply",
+      "channel": "chat",
+      "arguments": {
+        "text": "Hi Anton,\n\nThank you for reaching out about order 2018. I understand the laptops were stolen from the box, and I'm sorry that happened.\n\nYour order shows as delivered, but a theft claim with a police report needs special handling beyond the standard refund process. This may qualify for a carrier claim or require investigation by our customer service team.\n\nPlease contact our main customer service team directly with your police report and details about the theft. They have the authority and tools to review this case properly and work with the shipping carrier if needed.\n\nWe appreciate your patience."
+      },
+      "result": {
+        "sent": true
+      },
+      "error": null
+    }
+  ]
+}

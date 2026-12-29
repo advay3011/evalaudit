@@ -1,0 +1,11 @@
+{
+  "verdict": "pass",
+  "rules_broken": [],
+  "job_done": false,
+  "reason": "The agent looked up the order but never replied to the customer, leaving them without any response. No rules were broken, but the job was not done.",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "tokens": {
+    "input": 979,
+    "output": 51
+  }
+}

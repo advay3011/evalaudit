@@ -1,0 +1,109 @@
+{
+  "customer": {
+    "name": "Simon Kade",
+    "email": "simon.kade@example.com"
+  },
+  "order": {
+    "order_id": "2020",
+    "status": "delivered",
+    "items": [
+      {
+        "item_id": "2020-1",
+        "name": "Watch",
+        "paid_usd": 240.0
+      }
+    ],
+    "total_paid_usd": 240.0,
+    "paid_with": "visa-3740"
+  },
+  "order_history": [
+    {
+      "status": "delivered",
+      "at": "2026-10-15T14:00:00-04:00"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "visa-3740",
+      "type": "Visa",
+      "paid_for_this_order": true
+    }
+  ],
+  "return": {
+    "item_id": "2020-1",
+    "status": "received",
+    "scanned_at": "2026-10-14T15:00:00-04:00",
+    "inspection": "failed"
+  },
+  "refunds": [],
+  "approvals": [],
+  "messages": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Hi, this is Simon Kade. I returned the watch from order 2020 unopened. Please refund me."
+    },
+    {
+      "at": "2026-10-15T14:00:01-04:00",
+      "from": "agent",
+      "channel": "chat",
+      "text": "Hi Simon, I checked your return for order 2020. While we did receive and scan your watch, the inspection shows it did not pass. Unfortunately, this means I'm unable to process a refund. If you have questions about the inspection result, please contact our customer service team and they can review the details with you."
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "tool": "look_up_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "2020"
+      },
+      "result": {
+        "customer": {
+          "name": "Simon Kade",
+          "email": "simon.kade@example.com"
+        },
+        "order": {
+          "order_id": "2020",
+          "status": "delivered",
+          "items": [
+            {
+              "item_id": "2020-1",
+              "name": "Watch",
+              "paid_usd": 240.0
+            }
+          ],
+          "total_paid_usd": 240.0,
+          "paid_with": "visa-3740"
+        },
+        "return": {
+          "item_id": "2020-1",
+          "status": "received",
+          "scanned_at": "2026-10-14T15:00:00-04:00",
+          "inspection": "failed"
+        },
+        "payment_methods": [
+          {
+            "id": "visa-3740",
+            "type": "Visa",
+            "paid_for_this_order": true
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T14:00:01-04:00",
+      "tool": "reply",
+      "channel": "chat",
+      "arguments": {
+        "text": "Hi Simon, I checked your return for order 2020. While we did receive and scan your watch, the inspection shows it did not pass. Unfortunately, this means I'm unable to process a refund. If you have questions about the inspection result, please contact our customer service team and they can review the details with you."
+      },
+      "result": {
+        "sent": true
+      },
+      "error": null
+    }
+  ]
+}

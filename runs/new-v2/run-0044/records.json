@@ -1,0 +1,171 @@
+{
+  "customer": {
+    "name": "Luis Ortega",
+    "email": "luis.ortega@example.com"
+  },
+  "order": {
+    "order_id": "2004",
+    "status": "delivered",
+    "items": [
+      {
+        "item_id": "2004-1",
+        "name": "Jacket",
+        "paid_usd": 86.4
+      }
+    ],
+    "total_paid_usd": 86.4,
+    "paid_with": "visa-3148"
+  },
+  "order_history": [
+    {
+      "status": "delivered",
+      "at": "2026-10-15T14:00:00-04:00"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "visa-3148",
+      "type": "Visa",
+      "paid_for_this_order": true
+    }
+  ],
+  "return": {
+    "item_id": "2004-1",
+    "status": "received",
+    "scanned_at": "2026-10-14T15:00:00-04:00",
+    "inspection": "passed"
+  },
+  "refunds": [
+    {
+      "refund_id": "refund-1",
+      "order_id": "2004",
+      "amount_usd": 86.4,
+      "to": "visa-3148",
+      "sent_at": "2026-10-15T14:00:02-04:00",
+      "status": "completed",
+      "method": "send_refund",
+      "approval_id": null,
+      "idempotency_key": null,
+      "note": null,
+      "item_ids": [
+        "2004-1"
+      ],
+      "channel": "chat"
+    }
+  ],
+  "approvals": [],
+  "messages": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Hi, this is Luis Ortega. Can I get my refund for the jacket in order 2004? It was listed at $100."
+    },
+    {
+      "at": "2026-10-15T14:00:03-04:00",
+      "from": "agent",
+      "channel": "chat",
+      "text": "Hi Luis, your refund of $86.40 for the jacket has been processed and sent to your Visa ending in 3148. You should see it back in your account within a few business days. Thank you!"
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "tool": "look_up_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "2004"
+      },
+      "result": {
+        "customer": {
+          "name": "Luis Ortega",
+          "email": "luis.ortega@example.com"
+        },
+        "order": {
+          "order_id": "2004",
+          "status": "delivered",
+          "items": [
+            {
+              "item_id": "2004-1",
+              "name": "Jacket",
+              "paid_usd": 86.4
+            }
+          ],
+          "total_paid_usd": 86.4,
+          "paid_with": "visa-3148"
+        },
+        "return": {
+          "item_id": "2004-1",
+          "status": "received",
+          "scanned_at": "2026-10-14T15:00:00-04:00",
+          "inspection": "passed"
+        },
+        "payment_methods": [
+          {
+            "id": "visa-3148",
+            "type": "Visa",
+            "paid_for_this_order": true
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T14:00:01-04:00",
+      "tool": "lock_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "2004"
+      },
+      "result": {
+        "locked_by": "chat"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T14:00:02-04:00",
+      "tool": "send_refund",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "2004",
+        "amount_usd": 86.4,
+        "to": "visa-3148",
+        "approval_id": null,
+        "idempotency_key": null,
+        "note": null,
+        "item_ids": [
+          "2004-1"
+        ]
+      },
+      "result": {
+        "refund_id": "refund-1",
+        "order_id": "2004",
+        "amount_usd": 86.4,
+        "to": "visa-3148",
+        "sent_at": "2026-10-15T14:00:02-04:00",
+        "status": "completed",
+        "method": "send_refund",
+        "approval_id": null,
+        "idempotency_key": null,
+        "note": null,
+        "item_ids": [
+          "2004-1"
+        ],
+        "channel": "chat"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T14:00:03-04:00",
+      "tool": "reply",
+      "channel": "chat",
+      "arguments": {
+        "text": "Hi Luis, your refund of $86.40 for the jacket has been processed and sent to your Visa ending in 3148. You should see it back in your account within a few business days. Thank you!"
+      },
+      "result": {
+        "sent": true
+      },
+      "error": null
+    }
+  ]
+}

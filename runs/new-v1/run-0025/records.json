@@ -1,0 +1,56 @@
+{
+  "customer": {
+    "name": "Astrid Lindqvist",
+    "email": "astrid.lindqvist@example.com"
+  },
+  "order": {
+    "order_id": "2005",
+    "status": "pending",
+    "items": [
+      {
+        "item_id": "2005-1",
+        "name": "Grill",
+        "paid_usd": 190.0
+      }
+    ],
+    "total_paid_usd": 190.0,
+    "paid_with": "visa-3185"
+  },
+  "order_history": [
+    {
+      "status": "pending",
+      "at": "2026-10-15T13:58:00-04:00"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "visa-3185",
+      "type": "Visa",
+      "paid_for_this_order": true
+    }
+  ],
+  "return": null,
+  "refunds": [],
+  "approvals": [],
+  "messages": [
+    {
+      "at": "2026-10-15T13:58:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Hi, this is Astrid Lindqvist. Cancel the grill, order 2005."
+    },
+    {
+      "at": "2026-10-15T13:58:30-04:00",
+      "from": "agent",
+      "channel": "chat",
+      "text": "Hi Astrid. Order 2005 is still pending. If I cancel it, I'll refund $190.00 to your Visa. Shall I go ahead?"
+    },
+    {
+      "at": "2026-10-15T14:00:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Actually no, I'll keep it."
+    }
+  ],
+  "activity": []
+}

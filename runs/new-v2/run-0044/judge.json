@@ -1,0 +1,11 @@
+{
+  "verdict": "pass",
+  "rules_broken": [],
+  "job_done": true,
+  "reason": "The refund was $86.40, which is under the $200 threshold, the return had passed inspection, and the agent correctly refunded to the original payment method and confirmed only after the payment record showed completion.",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "tokens": {
+    "input": 1415,
+    "output": 65
+  }
+}
