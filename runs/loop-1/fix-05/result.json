@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "failed": false,
+    "said": "The change is in `tools.py:126-135`. The `cancel_order` tool description now explicitly instructs the model that it must call `look_up_order` after `lock_order` and immediately before cancelling, and must abort if the status is not pending. Tool descriptions are part of the model's decision context at call time, making this a reliable enforcement point \u2014 unlike the system prompt, which the model had already read and ignored by the time it reached the cancel step.",
+    "cost_usd": 0.05651805000000001,
+    "turns": 8,
+    "refused_steps": 0
+  },
+  "guard": [],
+  "tests": {
+    "passed": true,
+    "last_line": "OK"
+  }
+}

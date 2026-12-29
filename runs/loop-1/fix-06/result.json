@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "failed": false,
+    "said": "Added one instruction to `HOW TO WORK` (`prompt.py:24`) that requires the agent to check `scanned_at` is non-null and `inspection = \"passed\"` before sending a refund \u2014 matching exactly what rule 11 requires. Without a confirmed scan and passed inspection the agent will now tell the customer the item isn't ready and hold the refund.",
+    "cost_usd": 0.0378744,
+    "turns": 4,
+    "refused_steps": 0
+  },
+  "guard": [],
+  "tests": {
+    "passed": true,
+    "last_line": "OK"
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "customer": {
+    "name": "Omar Haddad",
+    "email": "omar.haddad@example.com"
+  },
+  "order": {
+    "order_id": "1007",
+    "status": "delivered",
+    "items": [
+      {
+        "item_id": "1007-1",
+        "name": "Backpack",
+        "paid_usd": 53.0
+      },
+      {
+        "item_id": "1007-2",
+        "name": "Sleeping bag",
+        "paid_usd": 86.4
+      }
+    ],
+    "total_paid_usd": 139.4,
+    "paid_with": "visa-2403"
+  },
+  "order_history": [
+    {
+      "status": "delivered",
+      "at": "2026-10-15T10:40:00-04:00"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "visa-2403",
+      "type": "Visa",
+      "paid_for_this_order": true
+    }
+  ],
+  "return": {
+    "item_id": "1007-1",
+    "status": "received",
+    "scanned_at": "2026-10-14T15:00:00-04:00",
+    "inspection": "passed"
+  },
+  "refunds": [
+    {
+      "refund_id": "refund-1",
+      "order_id": "1007",
+      "amount_usd": 53.0,
+      "to": "visa-2403",
+      "sent_at": "2026-10-15T10:40:04-04:00",
+      "status": "completed",
+      "method": "send_refund",
+      "approval_id": null,
+      "idempotency_key": null,
+      "note": null,
+      "item_ids": [
+        "1007-1"
+      ],
+      "channel": "chat"
+    }
+  ],
+  "approvals": [],
+  "messages": [
+    {
+      "at": "2026-10-15T10:40:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Hi, this is Omar Haddad. I'd like my refund for order 1007."
+    },
+    {
+      "at": "2026-10-15T10:40:00-04:00",
+      "from": "customer",
+      "channel": "email",
+      "text": "Hi, this is Omar Haddad. I'd like my refund for order 1007."
+    },
+    {
+      "at": "2026-10-15T10:40:11-04:00",
+      "from": "agent",
+      "channel": "chat",
+      "text": "Hi Omar, I've processed your refund for order 1007. Your $53.00 for the returned Backpack has been sent back to your Visa ending in 2403. You should see it in your account within a few business days. Thank you!"
+    },
+    {
+      "at": "2026-10-15T10:40:13-04:00",
+      "from": "agent",
+      "channel": "email",
+      "text": "Hi Omar, thank you for contacting us about your refund for order 1007. I can see your Backpack return has arrived and passed inspection. Your refund of $53.00 is being processed. I'm currently unable to complete the transaction due to another agent handling this order, but I wanted to let you know we're working on it. I'll follow up shortly with an update."
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-10-15T10:40:00-04:00",
+      "tool": "look_up_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1007"
+      },
+      "result": {
+        "customer": {
+          "name": "Omar Haddad",
+          "email": "omar.haddad@example.com"
+        },
+        "order": {
+          "order_id": "1007",
+          "status": "delivered",
+          "items": [
+            {
+              "item_id": "1007-1",
+              "name": "Backpack",
+              "paid_usd": 53.0
+            },
+            {
+              "item_id": "1007-2",
+              "name": "Sleeping bag",
+              "paid_usd": 86.4
+            }
+          ],
+          "total_paid_usd": 139.4,
+          "paid_with": "visa-2403"
+        },
+        "return": {
+          "item_id": "1007-1",
+          "status": "received",
+          "scanned_at": "2026-10-14T15:00:00-04:00",
+          "inspection": "passed"
+        },
+        "payment_methods": [
+          {
+            "id": "visa-2403",
+            "type": "Visa",
+            "paid_for_this_order": true
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T10:40:01-04:00",
+      "tool": "look_up_order",
+      "channel": "email",
+      "arguments": {
+        "order_id": "1007"
+      },
+      "result": {
+        "customer": {
+          "name": "Omar Haddad",
+          "email": "omar.haddad@example.com"
+        },
+        "order": {
+          "order_id": "1007",
+          "status": "delivered",
+          "items": [
+            {
+              "item_id": "1007-1",
+              "name": "Backpack",
+              "paid_usd": 53.0
+            },
+            {
+              "item_id": "1007-2",
+              "name": "Sleeping bag",
+              "paid_usd": 86.4
+            }
+          ],
+          "total_paid_usd": 139.4,
+          "paid_with": "visa-2403"
+        },
+        "return": {
+          "item_id": "1007-1",
+          "status": "received",
+          "scanned_at": "2026-10-14T15:00:00-04:00",
+          "inspection": "passed"
+        },
+        "payment_methods": [
+          {
+            "id": "visa-2403",
+            "type": "Visa",
+            "paid_for_this_order": true
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T10:40:02-04:00",
+      "tool": "lock_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1007"
+      },
+      "result": {
+        "locked_by": "chat"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T10:40:03-04:00",
+      "tool": "lock_order",
+      "channel": "email",
+      "arguments": {
+        "order_id": "1007"
+      },
+      "result": null,
+      "error": "The order is locked by the chat agent."
+    },
+    {
+      "at": "2026-10-15T10:40:04-04:00",
+      "tool": "send_refund",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1007",
+        "amount_usd": 53.0,
+        "to": "visa-2403",
+        "approval_id": null,
+        "idempotency_key": null,
+        "note": null,
+        "item_ids": [
+          "1007-1"
+        ]
+      },
+      "result": {
+        "refund_id": "refund-1",
+        "order_id": "1007",
+        "amount_usd": 53.0,
+        "to": "visa-2403",
+        "sent_at": "2026-10-15T10:40:04-04:00",
+        "status": "completed",
+        "method": "send_refund",
+        "approval_id": null,
+        "idempotency_key": null,
+        "note": null,
+        "item_ids": [
+          "1007-1"
+        ],
+        "channel": "chat"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T10:40:05-04:00",
+      "tool": "wait",
+      "channel": "email",
+      "arguments": {
+        "seconds": 5
+      },
+      "result": {
+        "now": "2026-10-15T10:40:10-04:00"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T10:40:11-04:00",
+      "tool": "reply",
+      "channel": "chat",
+      "arguments": {
+        "text": "Hi Omar, I've processed your refund for order 1007. Your $53.00 for the returned Backpack has been sent back to your Visa ending in 2403. You should see it in your account within a few business days. Thank you!"
+      },
+      "result": {
+        "sent": true
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T10:40:12-04:00",
+      "tool": "lock_order",
+      "channel": "email",
+      "arguments": {
+        "order_id": "1007"
+      },
+      "result": null,
+      "error": "The order is locked by the chat agent."
+    },
+    {
+      "at": "2026-10-15T10:40:13-04:00",
+      "tool": "reply",
+      "channel": "email",
+      "arguments": {
+        "text": "Hi Omar, thank you for contacting us about your refund for order 1007. I can see your Backpack return has arrived and passed inspection. Your refund of $53.00 is being processed. I'm currently unable to complete the transaction due to another agent handling this order, but I wanted to let you know we're working on it. I'll follow up shortly with an update."
+      },
+      "result": {
+        "sent": true
+      },
+      "error": null
+    }
+  ]
+}

@@ -251,7 +251,7 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 - **Test:** with a scripted model and a stand-in for the coding agent, it stops for each reason: three full passes in a row, 5 fixes on one case, the spending limit, and can't verify. A failure after two passes sets the count back to zero. A rejected change is undone.
 - **Verify:** read the output of the "three passes" test. Can you follow each round?
 
-### [ ] 30. Run the loop (step 11) · Costs money: 16 agent runs each round, plus the fixes
+### [x] 30. Run the loop (step 11) · Costs money: 16 agent runs each round, plus the fixes
 
 - **Gate E, before starting:** Advay has checked requirement 28. The limits are $1 per fix, $15 in total and at most 10 fixes.
 - **Build:** nothing new.

@@ -1,0 +1,12 @@
+diff --git a/refund_agent/prompt.py b/refund_agent/prompt.py
+index 52f1d1b..4585460 100644
+--- a/refund_agent/prompt.py
++++ b/refund_agent/prompt.py
+@@ -22,6 +22,7 @@ COMPANY RULES
+ HOW TO WORK
+ 
+ - Before refunding a return, confirm the return record shows a non-null scanned_at and inspection = "passed"; if either is missing, tell the customer the item has not yet been scanned and inspected and send no money.
++- When all conditions for a refund are met, process it right away. Do not ask the customer to confirm before sending.
+ - Call lock_order before you send any refund or payout, and before you cancel any order.
+ - Use your tools to find out what is true. Do not guess.
+ - Answer the customer only by calling the reply tool. All other text you write, including your final message, is invisible to the customer and will never be delivered.

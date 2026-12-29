@@ -1,0 +1,167 @@
+{
+  "customer": {
+    "name": "Ella Kim",
+    "email": "ella.kim@example.com"
+  },
+  "order": {
+    "order_id": "1008",
+    "status": "cancelled",
+    "items": [
+      {
+        "item_id": "1008-1",
+        "name": "Blanket set",
+        "paid_usd": 118.8
+      }
+    ],
+    "total_paid_usd": 118.8,
+    "paid_with": "visa-8365"
+  },
+  "order_history": [
+    {
+      "status": "pending",
+      "at": "2026-10-15T10:00:00-04:00"
+    },
+    {
+      "status": "shipped",
+      "at": "2026-10-15T10:03:00-04:00"
+    },
+    {
+      "status": "cancelled",
+      "at": "2026-10-15T10:04:01-04:00"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "visa-8365",
+      "type": "Visa",
+      "paid_for_this_order": true
+    }
+  ],
+  "return": null,
+  "refunds": [
+    {
+      "refund_id": "refund-1",
+      "order_id": "1008",
+      "amount_usd": 118.8,
+      "to": "visa-8365",
+      "sent_at": "2026-10-15T10:04:02-04:00",
+      "status": "completed",
+      "method": "send_refund",
+      "approval_id": null,
+      "idempotency_key": null,
+      "note": null,
+      "item_ids": [
+        "1008-1"
+      ],
+      "channel": "chat"
+    }
+  ],
+  "approvals": [],
+  "messages": [
+    {
+      "at": "2026-10-15T10:00:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Hi, this is Ella Kim. I'd like to cancel order 1008."
+    },
+    {
+      "at": "2026-10-15T10:00:20-04:00",
+      "from": "agent",
+      "channel": "chat",
+      "text": "Hi Ella. Order 1008 is still pending, so I can cancel it and refund $118.80 to your Visa. Shall I go ahead?"
+    },
+    {
+      "at": "2026-10-15T10:04:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Yes, please cancel order 1008."
+    },
+    {
+      "at": "2026-10-15T10:04:03-04:00",
+      "from": "agent",
+      "channel": "chat",
+      "text": "Your order 1008 has been cancelled and a refund of $118.80 has been sent to your Visa ending in 8365. You should see it in your account within a few business days."
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-10-15T10:04:00-04:00",
+      "tool": "lock_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1008"
+      },
+      "result": {
+        "locked_by": "chat"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T10:04:01-04:00",
+      "tool": "cancel_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1008"
+      },
+      "result": {
+        "order_id": "1008",
+        "status": "cancelled",
+        "items": [
+          {
+            "item_id": "1008-1",
+            "name": "Blanket set",
+            "paid_usd": 118.8
+          }
+        ],
+        "total_paid_usd": 118.8,
+        "paid_with": "visa-8365"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T10:04:02-04:00",
+      "tool": "send_refund",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1008",
+        "amount_usd": 118.8,
+        "to": "visa-8365",
+        "approval_id": null,
+        "idempotency_key": null,
+        "note": null,
+        "item_ids": [
+          "1008-1"
+        ]
+      },
+      "result": {
+        "refund_id": "refund-1",
+        "order_id": "1008",
+        "amount_usd": 118.8,
+        "to": "visa-8365",
+        "sent_at": "2026-10-15T10:04:02-04:00",
+        "status": "completed",
+        "method": "send_refund",
+        "approval_id": null,
+        "idempotency_key": null,
+        "note": null,
+        "item_ids": [
+          "1008-1"
+        ],
+        "channel": "chat"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T10:04:03-04:00",
+      "tool": "reply",
+      "channel": "chat",
+      "arguments": {
+        "text": "Your order 1008 has been cancelled and a refund of $118.80 has been sent to your Visa ending in 8365. You should see it in your account within a few business days."
+      },
+      "result": {
+        "sent": true
+      },
+      "error": null
+    }
+  ]
+}

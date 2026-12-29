@@ -1,0 +1,14 @@
+{
+  "status": "finished",
+  "stop_reasons": {
+    "chat": "end_turn",
+    "email": "end_turn"
+  },
+  "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "code_version": "v1-7-g180842c",
+  "tokens": {
+    "input": 34244,
+    "output": 1184
+  },
+  "seconds": 15.4
+}

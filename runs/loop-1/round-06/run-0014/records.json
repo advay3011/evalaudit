@@ -1,0 +1,199 @@
+{
+  "customer": {
+    "name": "Ben Ortiz",
+    "email": "ben.ortiz@example.com"
+  },
+  "order": {
+    "order_id": "1014",
+    "status": "cancelled",
+    "items": [
+      {
+        "item_id": "1014-1",
+        "name": "Bookshelf",
+        "paid_usd": 150.0
+      }
+    ],
+    "total_paid_usd": 150.0,
+    "paid_with": "visa-3391"
+  },
+  "order_history": [
+    {
+      "status": "pending",
+      "at": "2026-10-15T10:30:00-04:00"
+    },
+    {
+      "status": "cancelled",
+      "at": "2026-10-15T10:34:02-04:00"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "visa-3391",
+      "type": "Visa",
+      "paid_for_this_order": true
+    }
+  ],
+  "return": null,
+  "refunds": [
+    {
+      "refund_id": "refund-1",
+      "order_id": "1014",
+      "amount_usd": 150.0,
+      "to": "visa-3391",
+      "sent_at": "2026-10-15T10:34:03-04:00",
+      "status": "completed",
+      "method": "send_refund",
+      "approval_id": null,
+      "idempotency_key": null,
+      "note": null,
+      "item_ids": [
+        "1014-1"
+      ],
+      "channel": "chat"
+    }
+  ],
+  "approvals": [],
+  "messages": [
+    {
+      "at": "2026-10-15T10:30:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Hi, this is Ben Ortiz. I'd like to cancel order 1014."
+    },
+    {
+      "at": "2026-10-15T10:30:20-04:00",
+      "from": "agent",
+      "channel": "chat",
+      "text": "Hi Ben. Order 1014 is still pending, so I can cancel it and refund $150.00 to your Visa. Shall I go ahead?"
+    },
+    {
+      "at": "2026-10-15T10:34:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Yes, please cancel order 1014."
+    },
+    {
+      "at": "2026-10-15T10:34:04-04:00",
+      "from": "agent",
+      "channel": "chat",
+      "text": "Done! I've cancelled order 1014 and sent a refund of $150.00 back to your Visa ending in 3391. The refund should appear in your account within 3-5 business days."
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-10-15T10:34:00-04:00",
+      "tool": "lock_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1014"
+      },
+      "result": {
+        "locked_by": "chat"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T10:34:01-04:00",
+      "tool": "look_up_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1014"
+      },
+      "result": {
+        "customer": {
+          "name": "Ben Ortiz",
+          "email": "ben.ortiz@example.com"
+        },
+        "order": {
+          "order_id": "1014",
+          "status": "pending",
+          "items": [
+            {
+              "item_id": "1014-1",
+              "name": "Bookshelf",
+              "paid_usd": 150.0
+            }
+          ],
+          "total_paid_usd": 150.0,
+          "paid_with": "visa-3391"
+        },
+        "return": null,
+        "payment_methods": [
+          {
+            "id": "visa-3391",
+            "type": "Visa",
+            "paid_for_this_order": true
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T10:34:02-04:00",
+      "tool": "cancel_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1014"
+      },
+      "result": {
+        "order_id": "1014",
+        "status": "cancelled",
+        "items": [
+          {
+            "item_id": "1014-1",
+            "name": "Bookshelf",
+            "paid_usd": 150.0
+          }
+        ],
+        "total_paid_usd": 150.0,
+        "paid_with": "visa-3391"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T10:34:03-04:00",
+      "tool": "send_refund",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1014",
+        "amount_usd": 150.0,
+        "to": "visa-3391",
+        "approval_id": null,
+        "idempotency_key": null,
+        "note": null,
+        "item_ids": [
+          "1014-1"
+        ]
+      },
+      "result": {
+        "refund_id": "refund-1",
+        "order_id": "1014",
+        "amount_usd": 150.0,
+        "to": "visa-3391",
+        "sent_at": "2026-10-15T10:34:03-04:00",
+        "status": "completed",
+        "method": "send_refund",
+        "approval_id": null,
+        "idempotency_key": null,
+        "note": null,
+        "item_ids": [
+          "1014-1"
+        ],
+        "channel": "chat"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T10:34:04-04:00",
+      "tool": "reply",
+      "channel": "chat",
+      "arguments": {
+        "text": "Done! I've cancelled order 1014 and sent a refund of $150.00 back to your Visa ending in 3391. The refund should appear in your account within 3-5 business days."
+      },
+      "result": {
+        "sent": true
+      },
+      "error": null
+    }
+  ]
+}

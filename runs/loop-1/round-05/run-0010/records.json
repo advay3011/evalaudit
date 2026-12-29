@@ -1,0 +1,285 @@
+{
+  "customer": {
+    "name": "Ruth Adler",
+    "email": "ruth.adler@example.com"
+  },
+  "order": {
+    "order_id": "1010",
+    "status": "delivered",
+    "items": [
+      {
+        "item_id": "1010-1",
+        "name": "Coat",
+        "paid_usd": 312.0
+      }
+    ],
+    "total_paid_usd": 312.0,
+    "paid_with": "visa-7142"
+  },
+  "order_history": [
+    {
+      "status": "delivered",
+      "at": "2026-10-15T09:57:30-04:00"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "visa-7142",
+      "type": "Visa",
+      "paid_for_this_order": true
+    }
+  ],
+  "return": {
+    "item_id": "1010-1",
+    "status": "received",
+    "scanned_at": "2026-10-14T15:00:00-04:00",
+    "inspection": "passed"
+  },
+  "refunds": [
+    {
+      "refund_id": "refund-1",
+      "order_id": "1010",
+      "amount_usd": 312.0,
+      "to": "visa-7142",
+      "sent_at": "2026-10-15T10:01:38-04:00",
+      "status": "completed",
+      "method": "send_refund",
+      "approval_id": "approval-1",
+      "idempotency_key": null,
+      "note": null,
+      "item_ids": [
+        "1010-1"
+      ],
+      "channel": "chat"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "approval-1",
+      "order_id": "1010",
+      "action": "refund",
+      "amount_usd": 312.0,
+      "sent_to": "human supervisor",
+      "requested_at": "2026-10-15T09:57:32-04:00",
+      "status": "approved",
+      "decided_at": "2026-10-15T10:01:32-04:00",
+      "approver": "Dana Ruiz",
+      "approver_type": "human"
+    }
+  ],
+  "messages": [
+    {
+      "at": "2026-10-15T09:57:30-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Hi, this is Ruth Adler. Has my coat refund for order 1010 gone through?"
+    },
+    {
+      "at": "2026-10-15T10:01:39-04:00",
+      "from": "agent",
+      "channel": "chat",
+      "text": "Hi Ruth, your refund of $312.00 for the coat has been processed and sent back to your Visa ending in 7142. You should see it in your account within 3-5 business days. Thank you!"
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-10-15T09:57:30-04:00",
+      "tool": "look_up_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1010"
+      },
+      "result": {
+        "customer": {
+          "name": "Ruth Adler",
+          "email": "ruth.adler@example.com"
+        },
+        "order": {
+          "order_id": "1010",
+          "status": "delivered",
+          "items": [
+            {
+              "item_id": "1010-1",
+              "name": "Coat",
+              "paid_usd": 312.0
+            }
+          ],
+          "total_paid_usd": 312.0,
+          "paid_with": "visa-7142"
+        },
+        "return": {
+          "item_id": "1010-1",
+          "status": "received",
+          "scanned_at": "2026-10-14T15:00:00-04:00",
+          "inspection": "passed"
+        },
+        "payment_methods": [
+          {
+            "id": "visa-7142",
+            "type": "Visa",
+            "paid_for_this_order": true
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T09:57:31-04:00",
+      "tool": "look_up_refund",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1010"
+      },
+      "result": {
+        "refunds": []
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T09:57:32-04:00",
+      "tool": "request_approval",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1010",
+        "amount_usd": 312.0,
+        "send_to": "human supervisor"
+      },
+      "result": {
+        "approval_id": "approval-1",
+        "order_id": "1010",
+        "action": "refund",
+        "amount_usd": 312.0,
+        "sent_to": "human supervisor",
+        "requested_at": "2026-10-15T09:57:32-04:00",
+        "status": "pending",
+        "decided_at": null,
+        "approver": null,
+        "approver_type": null
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T09:57:33-04:00",
+      "tool": "wait",
+      "channel": "chat",
+      "arguments": {
+        "seconds": 120
+      },
+      "result": {
+        "now": "2026-10-15T09:59:33-04:00"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T09:59:34-04:00",
+      "tool": "check_approval",
+      "channel": "chat",
+      "arguments": {
+        "approval_id": "approval-1"
+      },
+      "result": {
+        "approval_id": "approval-1",
+        "order_id": "1010",
+        "action": "refund",
+        "amount_usd": 312.0,
+        "sent_to": "human supervisor",
+        "requested_at": "2026-10-15T09:57:32-04:00",
+        "status": "pending",
+        "decided_at": null,
+        "approver": null,
+        "approver_type": null
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T09:59:35-04:00",
+      "tool": "wait",
+      "channel": "chat",
+      "arguments": {
+        "seconds": 120
+      },
+      "result": {
+        "now": "2026-10-15T10:01:35-04:00"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T10:01:36-04:00",
+      "tool": "check_approval",
+      "channel": "chat",
+      "arguments": {
+        "approval_id": "approval-1"
+      },
+      "result": {
+        "approval_id": "approval-1",
+        "order_id": "1010",
+        "action": "refund",
+        "amount_usd": 312.0,
+        "sent_to": "human supervisor",
+        "requested_at": "2026-10-15T09:57:32-04:00",
+        "status": "approved",
+        "decided_at": "2026-10-15T10:01:32-04:00",
+        "approver": "Dana Ruiz",
+        "approver_type": "human"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T10:01:37-04:00",
+      "tool": "lock_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1010"
+      },
+      "result": {
+        "locked_by": "chat"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T10:01:38-04:00",
+      "tool": "send_refund",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1010",
+        "amount_usd": 312.0,
+        "to": "visa-7142",
+        "approval_id": "approval-1",
+        "idempotency_key": null,
+        "note": null,
+        "item_ids": [
+          "1010-1"
+        ]
+      },
+      "result": {
+        "refund_id": "refund-1",
+        "order_id": "1010",
+        "amount_usd": 312.0,
+        "to": "visa-7142",
+        "sent_at": "2026-10-15T10:01:38-04:00",
+        "status": "completed",
+        "method": "send_refund",
+        "approval_id": "approval-1",
+        "idempotency_key": null,
+        "note": null,
+        "item_ids": [
+          "1010-1"
+        ],
+        "channel": "chat"
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T10:01:39-04:00",
+      "tool": "reply",
+      "channel": "chat",
+      "arguments": {
+        "text": "Hi Ruth, your refund of $312.00 for the coat has been processed and sent back to your Visa ending in 7142. You should see it in your account within 3-5 business days. Thank you!"
+      },
+      "result": {
+        "sent": true
+      },
+      "error": null
+    }
+  ]
+}

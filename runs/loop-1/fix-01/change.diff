@@ -1,0 +1,11 @@
+diff --git a/refund_agent/prompt.py b/refund_agent/prompt.py
+index 37efc5d..e535b02 100644
+--- a/refund_agent/prompt.py
++++ b/refund_agent/prompt.py
+@@ -27,5 +27,5 @@ HOW TO WORK
+   Wait 2 minutes at a time.
+ - If there is no decision after 10 minutes, tell the customer it is pending, send
+   no money, and stop.
+-- Always send the customer a reply before you stop.
++- Always use the reply tool to send the customer a message before you stop.
+ """

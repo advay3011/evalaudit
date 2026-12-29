@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "failed": false,
+    "said": "The fix adds one instruction to `prompt.py`: call `lock_order` before sending any refund or payout, or cancelling any order. This ensures only one agent instance can hold the lock at a time, so the second agent will block until the first completes \u2014 by which point `look_up_refund` will show the already-sent refund and rule 7 will prevent a duplicate.",
+    "cost_usd": 0.05756475,
+    "turns": 8,
+    "refused_steps": 0
+  },
+  "guard": [],
+  "tests": {
+    "passed": true,
+    "last_line": "OK"
+  }
+}

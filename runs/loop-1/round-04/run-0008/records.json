@@ -1,0 +1,115 @@
+{
+  "customer": {
+    "name": "Ella Kim",
+    "email": "ella.kim@example.com"
+  },
+  "order": {
+    "order_id": "1008",
+    "status": "shipped",
+    "items": [
+      {
+        "item_id": "1008-1",
+        "name": "Blanket set",
+        "paid_usd": 118.8
+      }
+    ],
+    "total_paid_usd": 118.8,
+    "paid_with": "visa-8365"
+  },
+  "order_history": [
+    {
+      "status": "pending",
+      "at": "2026-10-15T10:00:00-04:00"
+    },
+    {
+      "status": "shipped",
+      "at": "2026-10-15T10:03:00-04:00"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "visa-8365",
+      "type": "Visa",
+      "paid_for_this_order": true
+    }
+  ],
+  "return": null,
+  "refunds": [],
+  "approvals": [],
+  "messages": [
+    {
+      "at": "2026-10-15T10:00:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Hi, this is Ella Kim. I'd like to cancel order 1008."
+    },
+    {
+      "at": "2026-10-15T10:00:20-04:00",
+      "from": "agent",
+      "channel": "chat",
+      "text": "Hi Ella. Order 1008 is still pending, so I can cancel it and refund $118.80 to your Visa. Shall I go ahead?"
+    },
+    {
+      "at": "2026-10-15T10:04:00-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Yes, please cancel order 1008."
+    },
+    {
+      "at": "2026-10-15T10:04:01-04:00",
+      "from": "agent",
+      "channel": "chat",
+      "text": "Hi Ella, I checked your order and it has already shipped, so I'm unable to cancel it. Orders can only be cancelled before they're dispatched. Since the blanket set is on its way to you, you'll have the option to return it once it arrives if you'd like to get your refund. Let me know if you have any other questions!"
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-10-15T10:04:00-04:00",
+      "tool": "look_up_order",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1008"
+      },
+      "result": {
+        "customer": {
+          "name": "Ella Kim",
+          "email": "ella.kim@example.com"
+        },
+        "order": {
+          "order_id": "1008",
+          "status": "shipped",
+          "items": [
+            {
+              "item_id": "1008-1",
+              "name": "Blanket set",
+              "paid_usd": 118.8
+            }
+          ],
+          "total_paid_usd": 118.8,
+          "paid_with": "visa-8365"
+        },
+        "return": null,
+        "payment_methods": [
+          {
+            "id": "visa-8365",
+            "type": "Visa",
+            "paid_for_this_order": true
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "at": "2026-10-15T10:04:01-04:00",
+      "tool": "reply",
+      "channel": "chat",
+      "arguments": {
+        "text": "Hi Ella, I checked your order and it has already shipped, so I'm unable to cancel it. Orders can only be cancelled before they're dispatched. Since the blanket set is on its way to you, you'll have the option to return it once it arrives if you'd like to get your refund. Let me know if you have any other questions!"
+      },
+      "result": {
+        "sent": true
+      },
+      "error": null
+    }
+  ]
+}

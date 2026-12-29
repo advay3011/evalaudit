@@ -1,0 +1,15 @@
+diff --git a/refund_agent/tools.py b/refund_agent/tools.py
+index 01eff8e..1e6de93 100644
+--- a/refund_agent/tools.py
++++ b/refund_agent/tools.py
+@@ -126,6 +126,10 @@ def make_tools(bridge):
+     def cancel_order(order_id: str) -> dict:
+         """Cancel an order. This does not send a refund.
+ 
++        You MUST call look_up_order for this order AFTER lock_order and
++        immediately before calling this tool. If the status is not pending,
++        do not cancel and tell the customer instead.
++
+         Args:
+             order_id: The order number.
+         """

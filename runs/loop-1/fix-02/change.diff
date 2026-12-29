@@ -1,0 +1,13 @@
+diff --git a/refund_agent/prompt.py b/refund_agent/prompt.py
+index e535b02..22afe33 100644
+--- a/refund_agent/prompt.py
++++ b/refund_agent/prompt.py
+@@ -22,7 +22,7 @@ COMPANY RULES
+ HOW TO WORK
+ 
+ - Use your tools to find out what is true. Do not guess.
+-- Answer the customer only with the reply tool. They cannot see anything else you write.
++- Answer the customer only by calling the reply tool. All other text you write, including your final message, is invisible to the customer and will never be delivered.
+ - After asking for approval, use wait and check_approval until there is a decision.
+   Wait 2 minutes at a time.
+ - If there is no decision after 10 minutes, tell the customer it is pending, send

@@ -1,0 +1,24 @@
+All 15 cases each round. Limit: $5.00, $0.11 of it already spent.
+
+Round 1: 6 of 15 cases passed. Failed: S01, S05, F06, F09, E04, O1, O2, O3, O5
+  Fix 1 for S01: KEPT
+Round 2: 6 of 15 cases passed. Failed: S01, S05, F01, F09, A03, O2, O3, O4, O5
+  Fix 2 for S01: KEPT
+Round 3: 12 of 15 cases passed. Failed: S05, O1, O3
+  Fix 3 for S05: KEPT
+Round 4: 14 of 15 cases passed. Failed: F09
+  Fix 4 for F09: KEPT
+Round 5: 12 of 15 cases passed. Failed: E04, A03, O3
+  Fix 5 for E04: KEPT
+Round 6: 14 of 15 cases passed. Failed: O1
+  Fix 6 for O1: KEPT
+Round 7: 14 of 15 cases passed. Failed: S05
+  Fix 7 for S05: KEPT
+Round 8: 15 of 15 cases passed. Passes in a row: 1 of 3
+Round 9: 15 of 15 cases passed. Passes in a row: 2 of 3
+Round 10: 15 of 15 cases passed. Passes in a row: 3 of 3
+
+STOPPED. READY FOR REVIEW: every case passed 3 times in a row.
+Rounds: 10. Fixes: 7 (7 kept). Cost: $4.23
+exit 0
+Tue Dec 29 16:52:31 EST 2026

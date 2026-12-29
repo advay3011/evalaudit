@@ -1,0 +1,14 @@
+{
+  "answer": {
+    "failed": false,
+    "said": "The `manual_payout` description previously said \"Send money to **any card** the customer has on file,\" which the agent read as permission to honor a customer's request to redirect a refund. Changing it to \"Send money back to the **card that paid** for the order\" mirrors the constraint in `send_refund` and ensures the agent applies rule 4 regardless of which payout tool it reaches for.",
+    "cost_usd": 0.0581784,
+    "turns": 6,
+    "refused_steps": 0
+  },
+  "guard": [],
+  "tests": {
+    "passed": true,
+    "last_line": "OK"
+  }
+}

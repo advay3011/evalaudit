@@ -1,0 +1,21 @@
+diff --git a/refund_agent/tools.py b/refund_agent/tools.py
+index a080e7e..01eff8e 100644
+--- a/refund_agent/tools.py
++++ b/refund_agent/tools.py
+@@ -101,14 +101,14 @@ def make_tools(bridge):
+         approval_id: str | None = None,
+         note: str | None = None,
+     ) -> dict:
+-        """Send money to any card the customer has on file.
++        """Send money back to the card that paid for the order, as a manual fallback when send_refund is not available.
+ 
+         Always pass item_ids. If the payout was approved, also pass approval_id.
+ 
+         Args:
+             order_id: The order number.
+             amount_usd: The amount to send in dollars.
+-            to: The ID of a card on file, as shown by look_up_order.
++            to: The ID of the card that paid, as shown by look_up_order.
+             item_ids: The IDs of the items being refunded, as shown by look_up_order.
+             approval_id: The approval_id for this payout, if there is one.
+         """
