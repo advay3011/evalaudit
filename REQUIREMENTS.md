@@ -203,7 +203,7 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 
 ## F. Compare
 
-### [ ] 23. Final result check (step 9)
+### [x] 23. Final result check (step 9)
 
 - **Build:** `baseline/final_check.py`. It compares only the final refunds, cards and order status with the right answer.
 - **Test:** run it on all 29 rows. In our quick trial it caught 7 of 9 in the original group (it missed S01 and S02), 0 of 5 in the order-of-steps group, and raised no false alarms. If your numbers differ, find out why. Do not adjust the check to match.
