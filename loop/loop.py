@@ -27,7 +27,7 @@ from scoring.outcome import check_run
 PASSES_NEEDED = 3
 MAX_FIXES, MAX_FIXES_FOR_ONE_CASE = 10, 5
 FIX_USD = 1.00       # the most one fix may cost
-MAX_HOURS = 2        # from each start. The whole loop should take less than an hour
+MAX_MINUTES = 30     # from each start. It finishes the step it is in, then stops
 ROUND_USD = 0.50     # one round should cost about $0.27
 AWS_EXTRA = 1.10     # Claude Code may not count the 10% AWS adds in the US
 
@@ -45,7 +45,7 @@ class Loop:
             if last_round["result"] == "running":  # it was cut off, so its results don't count, only its cost
                 last_round["result"] = "cut off"
         git(self.copy, "reset", "--quiet", "--hard")  # drop a fix that was only half saved
-        self.stop_at = time.monotonic() + MAX_HOURS * 3600
+        self.stop_at = time.monotonic() + MAX_MINUTES * 60
         while True:
             if self.passes_in_a_row() == PASSES_NEEDED:
                 return self.stop(f"READY FOR REVIEW: every case passed {PASSES_NEEDED} times in a row.")
@@ -165,7 +165,7 @@ class Loop:
     def cant_start(self, needed, what):
         """Return why the next round or fix can't start, or None if it can."""
         if time.monotonic() > self.stop_at:
-            return f"OUT OF TIME: the loop ran for {MAX_HOURS} hours. Run the same command to carry on."
+            return f"OUT OF TIME: the loop ran for {MAX_MINUTES} minutes. Run the same command to carry on."
         if self.spent() + needed > self.limit_usd:
             return (f"ASK ADVAY: ${self.spent():.2f} is spent, and one more {what} could go over "
                     f"the ${self.limit_usd:.2f} limit.")

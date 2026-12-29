@@ -157,7 +157,7 @@ class LoopTest(unittest.TestCase):
         self.assertIn("broke something", loop.in_plain_words({"answer": FINE, "guard": [], "tests": {"passed": False}}))
 
     def test_it_stops_when_time_is_up_and_can_carry_on(self):
-        with patch.object(loop, "MAX_HOURS", -1):
+        with patch.object(loop, "MAX_MINUTES", -1):
             self.assertIn("OUT OF TIME", self.run_loop([]))
         self.assertEqual(self.results(), [])
         self.assertIn("READY FOR REVIEW", self.run_loop([]))
