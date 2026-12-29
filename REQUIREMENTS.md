@@ -168,7 +168,7 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 
 ## E. All 15 cases
 
-### [ ] 18. Cases with an earlier chat (step 4)
+### [x] 18. Cases with an earlier chat (step 4)
 
 - **Build:** load the earlier chat into the refund agent before the new message.
 - **Test:** with a scripted model, E04 and O4 start with their earlier chat. The other 13 cases start with none.
