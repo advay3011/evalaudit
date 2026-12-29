@@ -23,7 +23,7 @@ from store import FakeStore, load_cases
 from harness.telemetry import save_log  # first, because it sets up Strands' log
 from harness.real_model import MissingSetting, real_model
 from harness.scripted_model import ScriptedModel
-from harness.scripts import SCRIPTS
+from harness.scripts import DO_NOTHING, SCRIPTS
 from harness.store_bridge import StoreBridge
 from harness.turn_gate import TurnGate
 from refund_agent.agent import answer, make_agent
@@ -94,19 +94,19 @@ def save_json(file, data):
 def main(arguments=None):
     parser = argparse.ArgumentParser(description="Run the refund agent on one case.", allow_abbrev=False)
     parser.add_argument("case", help="the case to run, such as S01")
-    parser.add_argument("--scripted", nargs="?", const="good", choices=["good", "early"],
-                        help="use the stand-in AI: good (default) or early")
+    parser.add_argument("--scripted", nargs="?", const="good", choices=["good", "early", "nothing"],
+                        help="use the stand-in AI: good (default), early, or nothing (it stops at once)")
     parser.add_argument("--batch", default="trial", help="folder name inside runs/")
     options = parser.parse_args(arguments)
 
     if options.case not in load_cases():
         parser.error(f"there is no case {options.case}")
-    if options.scripted and options.case not in SCRIPTS:
+    if options.scripted in ("good", "early") and options.case not in SCRIPTS:
         parser.error(f"there is no script for {options.case} yet")
 
     channels = load_cases()[options.case]["input"]["channels"]
     if options.scripted:
-        script = SCRIPTS[options.case][options.scripted]
+        script = DO_NOTHING if options.scripted == "nothing" else SCRIPTS[options.case][options.scripted]
         models = {channel: ScriptedModel(script[channel] if isinstance(script, dict) else script)
                   for channel in channels}
     else:

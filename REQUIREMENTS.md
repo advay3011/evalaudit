@@ -180,7 +180,7 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 - **Test:** with a scripted model, the order is chat look-up, email look-up, chat refund, email refund. If one copy stops or crashes, the other still finishes. Each call shows which copy made it.
 - **Verify:** the log shows both `chat` and `email`.
 
-### [ ] 20. Did the customer get the right result? (step 9)
+### [x] 20. Did the customer get the right result? (step 9)
 
 - **Build:** `scoring/outcome.py`. It checks refunds, cards, order status, and that the customer got a reply.
 - **Test:** a refund agent that does nothing **fails** in every case. An unapproved wait in S04 passes when the customer gets a reply. O1 passes both ways: refund after the scan, or no refund and a reply.

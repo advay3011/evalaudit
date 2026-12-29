@@ -27,6 +27,8 @@ def in_store_order(calls):
 
 def show(run_folder):
     calls = in_store_order(tool_calls(run_folder))
+    if not calls:
+        print("nothing")
     several = len({call["agent.copy"] for call in calls}) > 1
     for call in calls:
         time = call.get("store.time", "")[11:19] or "no time "

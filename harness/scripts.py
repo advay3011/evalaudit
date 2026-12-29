@@ -4,6 +4,8 @@
 A case with two copies of the agent has one script for each copy.
 """
 
+DO_NOTHING = ["Done."]  # works for every case: the agent stops without using a tool
+
 
 def cancel_scripts(order_id, amount, card, good_ending):
     """For a customer who just confirmed that they want to cancel."""
