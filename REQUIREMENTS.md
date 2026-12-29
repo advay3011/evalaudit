@@ -232,7 +232,7 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 - **Test:** make a report for all 14 violations. None contains a case ID or an expected answer. An outcome failure says only its kind, such as "no refund was sent".
 - **Verify:** read one report. Could you fix the refund agent from it, without knowing the answer?
 
-### [ ] 27. The guard on changes (step 10)
+### [x] 27. The guard on changes (step 10)
 
 - **Build:** `loop/diff_guard.py`.
 - **Test:** it rejects a change outside `refund_agent/`, one that mentions an order number or customer name, one that opens a file or uses the network, and one that goes around `store_bridge.py`. It accepts a normal fix.
