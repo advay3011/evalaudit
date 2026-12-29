@@ -30,6 +30,26 @@ class JudgeNew(unittest.TestCase):
             self.assertIn(fact, everything)
         self.assertIsNone(re.search(r"new-v|run-\d|verdict|\b(N12|E08|S03|S16)\b", everything))
 
+    def test_answers_are_read_from_the_file_and_from_a_list(self):
+        story = "### Story {}\n\n```\nAgent replies: \"My answer: 1\"\n```\n\nMy answer: {}\n\nNote: {}\n"
+        text = story.format(1, "p", "no reply") + "\n---\n\n**You can stop here.**\n\n---\n" + story.format(2, "1, 3", "") \
+            + story.format(3, "", "")
+        self.assertEqual(judge_new.answers_in_file(text), {1: ("p", "no reply"), 2: ("1, 3", ""), 3: ("", "")})
+        found, unclear = judge_new.answers_in_list("1 p, 2 p, 3 1 9 note: slow, and rude, 4: pass\n5 | ?\nhello")
+        self.assertEqual(found, {1: ("p", ""), 2: ("p", ""), 3: ("1 9", "slow, and rude"), 4: ("pass", ""), 5: ("?", "")})
+        self.assertEqual(unclear, ["hello"])
+
+    def test_only_clear_answers_are_saved(self):
+        stories = [("a", ["new-v1/run-0001", "new-v2/run-0001"]), ("b", ["new-v1/run-0002"]), ("c", ["new-v2/run-0002"])]
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "labels.csv"
+            missing, unclear = judge_new.save_answers(
+                stories, {1: ("P", "no reply"), 2: ("1 12", ""), 3: ("?", ""), 9: ("p", "")}, file)
+            labels = judge_new.read_labels(file)
+        self.assertEqual((missing, len(unclear)), ([2, 3], 3))
+        self.assertEqual([labels[run]["verdict"] for run in stories[0][1]], ["pass", "pass"])
+        self.assertEqual(labels["new-v2/run-0001"]["note"], "no reply")
+
 
 if __name__ == "__main__":
     unittest.main()
