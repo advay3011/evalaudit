@@ -50,6 +50,15 @@ class JudgeNew(unittest.TestCase):
         self.assertEqual([labels[run]["verdict"] for run in stories[0][1]], ["pass", "pass"])
         self.assertEqual(labels["new-v2/run-0001"]["note"], "no reply")
 
+    def test_a_changed_story_is_found_and_older_copies_stay(self):
+        stories = [("one", ["new-v1/run-0001"]), ("two", ["new-v1/run-0002"])]
+        text = "### Story 1\n\n```\none\n```\n\nMy answer: p\n\n### Story 2\n\n```\ntwo\n```\n"
+        self.assertEqual(judge_new.changed_stories(text, stories), [])
+        self.assertEqual(judge_new.changed_stories(text.replace("two", "2 two"), stories), [2])
+        with tempfile.TemporaryDirectory() as folder:
+            names = [judge_new.keep_copy(words, Path(folder)).name for words in ("a", "a", "b")]
+        self.assertEqual(names, ["new-stories-judged-1.md", "new-stories-judged-1.md", "new-stories-judged-2.md"])
+
 
 if __name__ == "__main__":
     unittest.main()

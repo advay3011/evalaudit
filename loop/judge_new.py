@@ -4,6 +4,7 @@
     .venv/bin/python -m loop.judge_new --story 5    go straight to story 5
     .venv/bin/python -m loop.judge_new --export     save all the stories in one file, to answer there
     .venv/bin/python -m loop.judge_new --read       read the answers from that file
+    .venv/bin/python -m loop.judge_new --read ~/Desktop/new-stories-to-judge.md     or from a copy of it
     .venv/bin/python -m loop.judge_new --paste      read answers typed as a list: 1 p, 2 p, 3 1 9 note: no reply
 
 The first try of each case comes first, so stopping at the line between the two
@@ -103,6 +104,21 @@ def answers_in_file(text):
     return found
 
 
+def changed_stories(text, stories):
+    """Return the numbers of the stories whose text is missing or is not the text we wrote."""
+    return [number for number, (story, _) in enumerate(stories, 1)
+            if text.count(f"### Story {number}\n\n```\n{story}\n```\n") != 1]
+
+
+def keep_copy(text, folder=STORIES.parent):
+    """Keep the filled-in file in the project. An older copy with other answers stays."""
+    number = 1
+    while (file := folder / f"new-stories-judged-{number}.md").exists() and file.read_text(encoding="utf-8") != text:
+        number += 1
+    file.write_text(text, encoding="utf-8")
+    return file
+
+
 def answers_in_list(text):
     """Return the same from a pasted list. A comma only ends an answer if a new one starts after it."""
     found, unclear = {}, []
@@ -158,7 +174,8 @@ def main(arguments=None):
     parser = argparse.ArgumentParser(description="Judge the runs of the new cases.", allow_abbrev=False)
     parser.add_argument("--story", type=int, metavar="NUMBER", help="go straight to this story")
     parser.add_argument("--export", action="store_true", help="save all the stories as one text")
-    parser.add_argument("--read", action="store_true", help="read the answers from the file with the stories")
+    parser.add_argument("--read", nargs="?", const=STORIES, type=Path, metavar="FILE",
+                        help="read the answers from the file with the stories, or from a copy of it")
     parser.add_argument("--paste", action="store_true", help="read a list of answers: 1 p, 2 p, 3 1 9 note: no reply")
     options = parser.parse_args(arguments)
     stories = stories_with_facts(list(NEW_BATCHES.values()))
@@ -176,8 +193,16 @@ def main(arguments=None):
         STORIES.write_text(text, encoding="utf-8")
         return print(f"Saved {len(stories)} stories in {STORIES.relative_to(PROJECT)}")
     if options.read or options.paste:
-        answers, odd = answers_in_list(sys.stdin.read()) if options.paste else (
-            answers_in_file(STORIES.read_text(encoding="utf-8")), [])
+        if options.paste:
+            answers, odd = answers_in_list(sys.stdin.read())
+        else:
+            text = options.read.read_text(encoding="utf-8")
+            if options.read.resolve() != STORIES.resolve():
+                print(f"Kept a copy in {keep_copy(text).relative_to(PROJECT)}")
+            changed = changed_stories(text, stories)
+            if changed:
+                return print(f"Nothing saved. The text of these stories is different: {', '.join(map(str, changed))}")
+            answers, odd = answers_in_file(text), []
         missing, unclear = save_answers(stories, answers)
         first = sum(map(has_first_try, stories))
         print(f"Saved. Judged: {len(stories) - len(missing)} of {len(stories)}.")
