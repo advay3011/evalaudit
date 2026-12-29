@@ -19,6 +19,7 @@ run number, a verdict or a right answer.
 import argparse
 import re
 import sys
+from pathlib import Path
 from datetime import datetime
 
 from harness.run_case import PROJECT
