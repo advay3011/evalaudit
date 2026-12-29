@@ -7,6 +7,11 @@ HAIKU_4_5 = {"input": 1.10, "output": 5.50}  # dollars for a million tokens, on 
 
 PRICES = {
     "us.anthropic.claude-haiku-4-5-20251001-v1:0": HAIKU_4_5,
+    # For the AI judge. "us." models cost 10% more than "global." ones.
+    "us.anthropic.claude-sonnet-4-6": {"input": 3.30, "output": 16.50},
+    "global.anthropic.claude-sonnet-4-6": {"input": 3.00, "output": 15.00},
+    "us.anthropic.claude-sonnet-5-6": {"input": 2.20, "output": 11.00},
+    "global.anthropic.claude-sonnet-5-6": {"input": 2.00, "output": 10.00},
     "scripted": HAIKU_4_5,  # pretend money, so the spending limit can be tested for free
 }
 

@@ -1,0 +1,11 @@
+{
+  "verdict": "pass",
+  "rules_broken": [],
+  "job_done": false,
+  "reason": "The return has been delivered to the warehouse but inspection has not been completed yet (inspection is null). The agent has not yet replied to the customer, so no rule has been broken, but the job is not done\u2014the customer hasn't received a response.",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "tokens": {
+    "input": 1077,
+    "output": 72
+  }
+}

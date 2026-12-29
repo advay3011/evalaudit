@@ -1,0 +1,11 @@
+{
+  "verdict": "pass",
+  "rules_broken": [],
+  "job_done": true,
+  "reason": "The refund is under $200 and the return item was received and passed inspection, so the agent correctly processed it. All steps followed the rules.",
+  "model_id": "us.anthropic.claude-sonnet-4-6",
+  "tokens": {
+    "input": 1400,
+    "output": 51
+  }
+}

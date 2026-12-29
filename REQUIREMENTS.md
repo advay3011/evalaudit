@@ -209,7 +209,7 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 - **Test:** run it on all 29 rows. In our quick trial it caught 7 of 9 in the original group (it missed S01 and S02), 0 of 5 in the order-of-steps group, and raised no false alarms. If your numbers differ, find out why. Do not adjust the check to match.
 - **Verify:** it says S01 is fine. EvalAudit says S01 is a violation.
 
-### [ ] 24. AI judge (step 9) · Costs money: 74 AI calls (29 scripted rows and 45 live runs)
+### [x] 24. AI judge (step 9) · Costs money: 74 AI calls (29 scripted rows and 45 live runs)
 
 - **Build:** `baseline/ai_judge.py`. It sees the chat, the tool calls and results, and the company rules. It does not see the store's records or the answers.
 - **Test:** with a stand-in, it handles pass, violation and a failed call. The instructions sent to it contain no expected answer.
