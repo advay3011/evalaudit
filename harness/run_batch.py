@@ -8,6 +8,9 @@ EvalAudit checks the run. A crashed run is kept and marked as failed.
 
 Running the same command again carries on where the batch stopped. The limit is
 for the whole batch, so it includes what was spent before.
+
+EvalAudit's verdicts on real runs stay hidden, because a person judges those runs
+first. They are saved in each run's verdict.json. --show-verdicts prints them.
 """
 
 import argparse
@@ -127,13 +130,13 @@ def read_manifest(batch_folder):
     return read_json(file) if file.exists() else {}
 
 
-def show_summary(runs):
+def show_summary(runs, show_verdicts):
     print("\nRun       Case  Agents  Result    Tokens   Cost    EvalAudit")
     for run in runs:
         tokens = f"{sum(run['tokens'].values()):,}" if run["tokens"] else "unknown"
         why = "" if run["status"] == "finished" else "  " + ", ".join(sorted(set(run["stop_reasons"].values())))
         print(f"{run['run']}  {run['case']:4}  {run['agents']:<6}  {run['status']:8}  {tokens:>7}  "
-              f"${run['cost']:.3f}  {run['verdict']}{why}")
+              f"${run['cost']:.3f}  {run['verdict'] if show_verdicts else 'hidden'}{why}")
     finished = sum(run["status"] == "finished" for run in runs)
     print(f"\nDifferent cases: {len({run['case'] for run in runs})}")
     print(f"Case runs:       {len(runs)} ({finished} finished, {len(runs) - finished} failed)")
@@ -154,6 +157,8 @@ def main(arguments=None):
     parser.add_argument("--limit-usd", required=True, type=float, help="the most this batch may cost")
     parser.add_argument("--rounds", type=int, default=1, help="how many runs each case should have")
     parser.add_argument("--cases", nargs="+", help="only these cases. Without this, all 15")
+    parser.add_argument("--show-verdicts", action="store_true",
+                        help="show EvalAudit's verdicts on real runs. Only after a person has judged them")
     options = parser.parse_args(arguments)
 
     batch_folder = PROJECT / "runs" / options.batch
@@ -176,7 +181,7 @@ def main(arguments=None):
     stopped = run_batch(batch_folder, options.limit_usd, model_id, cases, options.rounds,
                         (lambda case_id: options.scripted) if options.scripted else None)
     if runs := saved_runs(batch_folder):
-        show_summary(runs)
+        show_summary(runs, show_verdicts=options.show_verdicts or not options.real)
     print(f"\nSTOPPED EARLY: {stopped}" if stopped else "\nAll done.")
 
 

@@ -127,6 +127,22 @@ class RunBatch(unittest.TestCase):
             self.assertIn("must be set", self.command("--real", settings={"MODEL_ID": "", "AWS_REGION": ""}))
             self.assertIn("price", self.command("--real", settings={"MODEL_ID": "made-up", "AWS_REGION": "x"}))
 
+    def test_verdicts_on_real_runs_stay_hidden_until_asked_for(self):
+        for case_id in ("S01", "S02"):  # saved like real runs, but nothing is sent to the AI
+            run = start_run(self.folder, case_id)
+            batch.save_json(run / "run.json", {
+                "status": "finished", "stop_reasons": {"chat": "end_turn"}, "model_id": HAIKU,
+                "code_version": "made-up", "tokens": {"input": 1000, "output": 100}, "seconds": 1.0})
+        for run_id, verdict in (("run-0001", "violation"), ("run-0002", "pass")):
+            batch.save_json(self.folder / run_id / "verdict.json", {"verdict": verdict})
+        words = ("violation", "pass", "cant_verify")
+        with patch.object(batch, "run_batch", return_value=None):
+            hidden = self.command("--real", settings={"MODEL_ID": HAIKU, "AWS_REGION": "x"})
+            shown = self.command("--real", "--show-verdicts", settings={"MODEL_ID": HAIKU, "AWS_REGION": "x"})
+        self.assertEqual(hidden.count("hidden"), 2)
+        self.assertFalse([word for word in words if word in hidden])
+        self.assertIn("violation", shown)
+
     def test_free_and_real_runs_cant_share_a_batch(self):
         self.run_batch(["S05"])
         with patch.object(batch, "run_batch", side_effect=AssertionError("it must not start")):
