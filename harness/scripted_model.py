@@ -4,6 +4,9 @@ import json
 
 from strands.models import Model
 
+# Pretend tokens for each turn, about what a real turn uses. Nothing is really spent.
+PRETEND_TOKENS = {"inputTokens": 2900, "outputTokens": 110, "totalTokens": 3010}
+
 
 class ScriptedModel(Model):
     """Plays one step of the script each time the refund agent asks what to do.
@@ -31,6 +34,7 @@ class ScriptedModel(Model):
             yield {"contentBlockDelta": {"delta": {"text": step}}}
             yield {"contentBlockStop": {}}
             yield {"messageStop": {"stopReason": "end_turn"}}
+            yield {"metadata": {"usage": PRETEND_TOKENS, "metrics": {"latencyMs": 0}}}
             return
         for number, (name, arguments) in enumerate(step, start=1):
             tool_use = {"toolUseId": f"call-{self.turns}-{number}", "name": name}
@@ -38,6 +42,7 @@ class ScriptedModel(Model):
             yield {"contentBlockDelta": {"delta": {"toolUse": {"input": json.dumps(arguments)}}}}
             yield {"contentBlockStop": {}}
         yield {"messageStop": {"stopReason": "tool_use"}}
+        yield {"metadata": {"usage": PRETEND_TOKENS, "metrics": {"latencyMs": 0}}}
 
     def update_config(self, **model_config):
         pass

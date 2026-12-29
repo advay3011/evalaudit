@@ -72,7 +72,7 @@ class RealModel(unittest.TestCase):
             model = run_case.ScriptedModel(run_case.SCRIPTS["S01"]["good"])
             run_case.run_case("S01", model, Path(folder) / "batch")
             saved = [f for f in Path(folder).rglob("*") if f.is_file()]
-            self.assertEqual({f.name for f in saved}, {"manifest.json", "log.jsonl", "records.json"})
+            self.assertEqual({f.name for f in saved}, {"manifest.json", "log.jsonl", "records.json", "run.json"})
             for file in saved:
                 for key in FAKE_KEYS.values():
                     self.assertNotIn(key, file.read_text())

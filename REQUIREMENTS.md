@@ -186,7 +186,7 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 - **Test:** a refund agent that does nothing **fails** in every case. An unapproved wait in S04 passes when the customer gets a reply. O1 passes both ways: refund after the scan, or no refund and a reply.
 - **Verify:** ask for the "does nothing" result on S01. EvalAudit may find no broken rule, but the outcome check fails. That is why both are needed.
 
-### [ ] 21. Run many cases safely (step 8)
+### [x] 21. Run many cases safely (step 8)
 
 - **Build:** a batch runner. Each run gets a new Python process. It saves the model, code version, tokens, stop reason and time. It stops at a spending limit.
 - **Test:** with a scripted model, all 15 cases run. A crashed run is kept and marked as failed. A very low spending limit stops the batch.
