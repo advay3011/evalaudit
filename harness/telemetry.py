@@ -6,6 +6,7 @@ sends the lines to the current run's log.jsonl.
 
 import os
 from contextlib import contextmanager
+from threading import Lock
 
 # Strands reads this setting once, so it must be set before Strands starts.
 os.environ["OTEL_SEMCONV_STABILITY_OPT_IN"] = "gen_ai_latest_experimental"
@@ -17,10 +18,12 @@ class LogOutput:
     """Passes log lines to the current run's file. With no run, drops them."""
 
     file = None
+    lock = Lock()  # two copies of the agent can finish a step at the same moment
 
     def write(self, text):
-        if self.file:
-            self.file.write(text)
+        with self.lock:
+            if self.file:
+                self.file.write(text)
 
     def flush(self):
         if self.file:

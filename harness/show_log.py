@@ -15,9 +15,23 @@ def tool_calls(run_folder):
     return [step for step in steps if step["gen_ai.operation.name"] == "execute_tool"]
 
 
+def in_store_order(calls):
+    """Sort by store time. A call that never reached the store stays after its copy's last one."""
+    latest, times = {}, []
+    for call in calls:
+        copy = call["agent.copy"]
+        latest[copy] = call.get("store.time") or latest.get(copy, "")
+        times.append(latest[copy])
+    return [call for _, call in sorted(zip(times, calls), key=lambda pair: pair[0])]
+
+
 def show(run_folder):
-    for call in tool_calls(run_folder):
+    calls = in_store_order(tool_calls(run_folder))
+    several = len({call["agent.copy"] for call in calls}) > 1
+    for call in calls:
         time = call.get("store.time", "")[11:19] or "no time "
+        if several:
+            time += " " + call["agent.copy"].ljust(5)
         print(time, call["gen_ai.tool.name"].ljust(17), call["gen_ai.tool.status"], call.get("error.type", ""))
 
 

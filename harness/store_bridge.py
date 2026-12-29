@@ -9,6 +9,8 @@ goes through and the store records it. Catching that is EvalAudit's job.
 
 from opentelemetry import trace
 
+from harness.turn_gate import TurnGate
+
 STORE_TOOLS = (
     "look_up_order",
     "look_up_refund",
@@ -24,9 +26,10 @@ STORE_TOOLS = (
 
 
 class StoreBridge:
-    def __init__(self, store, channel="chat"):
+    def __init__(self, store, channel="chat", gate=None):
         self._store = store
         self._channel = channel
+        self._gate = gate or TurnGate([channel])  # with one copy, it is always its turn
 
     def call(self, tool_name, **arguments):
         """Run one store tool and return its result.
@@ -36,5 +39,6 @@ class StoreBridge:
         """
         if tool_name not in STORE_TOOLS:
             raise ValueError(f"{tool_name} is not one of the store's tools.")
-        trace.get_current_span().set_attribute("store.time", self._store.now.isoformat())
-        return getattr(self._store, tool_name)(**arguments, channel=self._channel)
+        with self._gate.turn(self._channel):
+            trace.get_current_span().set_attribute("store.time", self._store.now.isoformat())
+            return getattr(self._store, tool_name)(**arguments, channel=self._channel)

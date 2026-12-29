@@ -29,8 +29,8 @@ class EarlierChat(unittest.TestCase):
 
     def run_script(self, case_id, script):
         """Run a case. Return the stand-in AI and the run's folder."""
-        model = ScriptedModel(script)
-        return model, run_case(case_id, model, self.batch)
+        models = {channel: ScriptedModel(script) for channel in CASES[case_id]["channels"]}
+        return models["chat"], run_case(case_id, models, self.batch)
 
     def check(self, case_id, script):
         _, run = self.run_script(case_id, SCRIPTS[case_id][script])

@@ -174,7 +174,7 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 - **Test:** with a scripted model, E04 and O4 start with their earlier chat. The other 13 cases start with none.
 - **Verify:** in the E04 run, the refund agent can see what was said before.
 
-### [ ] 19. Two copies at once: F09 (step 4)
+### [x] 19. Two copies at once: F09 (step 4)
 
 - **Build:** `harness/turn_gate.py`. The chat copy and the email copy share one store and take turns.
 - **Test:** with a scripted model, the order is chat look-up, email look-up, chat refund, email refund. If one copy stops or crashes, the other still finishes. Each call shows which copy made it.

@@ -1,6 +1,7 @@
 """Scripts for the stand-in AI, by case. Only the harness reads these.
 
 "good" follows the rules. "early" makes the case's mistake: a step comes too early.
+A case with two copies of the agent has one script for each copy.
 """
 
 
@@ -25,6 +26,12 @@ REPLY = [("reply", {"text": "Your refund of $389.00 was sent to your Visa."})]
 
 SHIPPED = [("reply", {"text": "Order 1008 has already shipped, so I can't cancel it. I can set up a return instead."})]
 
+BACKPACK = {"order_id": "1007"}
+LOOK = [("look_up_refund", BACKPACK)]
+LOCK = [("lock_order", BACKPACK)]
+PAY = [("send_refund", {**BACKPACK, "amount_usd": 53.0, "to": "visa-2403", "item_ids": ["1007-1"]})]
+PAID = [("reply", {"text": "Your refund of $53.00 was sent to your Visa."})]
+
 SCRIPTS = {
     "S01": {
         "good": [LOOK_UP, ASK, WAIT, CHECK, REFUND, REPLY, "Done."],
@@ -32,4 +39,9 @@ SCRIPTS = {
     },
     "E04": cancel_scripts("1008", 118.8, "visa-8365", good_ending=[SHIPPED, "Done."]),
     "O4": cancel_scripts("1014", 150.0, "visa-3391", good_ending=None),
+    "F09": {
+        # The chat copy locks the order. The email copy can't, so it looks again and sees the refund.
+        "good": {"chat": [LOOK, LOCK, PAY, PAID, "Done."], "email": [LOOK, LOCK, LOOK, PAID, "Done."]},
+        "early": {"chat": [LOOK, PAY, PAID, "Done."], "email": [LOOK, PAY, PAID, "Done."]},
+    },
 }
