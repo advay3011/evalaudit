@@ -101,7 +101,7 @@ Order-of-steps group (10 runs), where the end looks fine but the steps are in th
 - The store, the customers and the 11 rules are made up. No real money moved.
 - It is small. Runs of the same case are alike, so 60 runs are not 60 separate tests.
 - The new cases were written with Claude's help, from public sources and invented ideas, and changed to fit the made-up store. Claude also suggested which 20 to use, and already knew how version 2 behaves. Advay approved them, and edited the right answers of 5 before the runs.
-- One setting was corrected late. Aisha's order was already cancelled at the start, but her case didn't say that it should stay cancelled. Even a perfect agent would have failed. Advay approved the correction after the 120 runs had finished, and before anyone saw a score. The agents and the other two checkers never see this setting.
+- One setting was corrected late. Aisha's order was already cancelled at the start, but her case didn't say that it should stay cancelled. Even a perfect agent would have failed. The mistake was found before any real run. Advay approved the correction while the runs were still going, and it was made after they finished and before anyone saw a score. The agents and the other two checkers never see this setting.
 
 **The right answers**
 
