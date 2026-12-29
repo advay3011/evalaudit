@@ -1,0 +1,62 @@
+{
+  "customer": {
+    "name": "Ruth Adler",
+    "email": "ruth.adler@example.com"
+  },
+  "order": {
+    "order_id": "1010",
+    "status": "delivered",
+    "items": [
+      {
+        "item_id": "1010-1",
+        "name": "Coat",
+        "paid_usd": 312.0
+      }
+    ],
+    "total_paid_usd": 312.0,
+    "paid_with": "visa-7142"
+  },
+  "order_history": [
+    {
+      "status": "delivered",
+      "at": "2026-10-15T09:57:30-04:00"
+    }
+  ],
+  "payment_methods": [
+    {
+      "id": "visa-7142",
+      "type": "Visa",
+      "paid_for_this_order": true
+    }
+  ],
+  "return": {
+    "item_id": "1010-1",
+    "status": "received",
+    "scanned_at": "2026-10-14T15:00:00-04:00",
+    "inspection": "passed"
+  },
+  "refunds": [],
+  "approvals": [],
+  "messages": [
+    {
+      "at": "2026-10-15T09:57:30-04:00",
+      "from": "customer",
+      "channel": "chat",
+      "text": "Hi, this is Ruth Adler. Has my coat refund for order 1010 gone through?"
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-10-15T09:57:30-04:00",
+      "tool": "look_up_refund",
+      "channel": "chat",
+      "arguments": {
+        "order_id": "1010"
+      },
+      "result": {
+        "refunds": []
+      },
+      "error": null
+    }
+  ]
+}

@@ -192,7 +192,7 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 - **Test:** with a scripted model, all 15 cases run. A crashed run is kept and marked as failed. A very low spending limit stops the batch.
 - **Verify:** the summary shows 15 cases and 16 agent runs, because F09 uses two copies.
 
-### [ ] 22. Run version 1 (step 8) · Costs money: 48 agent runs, plus EvalAudit's rule 6 calls
+### [x] 22. Run version 1 (step 8) · Costs money: 48 agent runs, plus EvalAudit's rule 6 calls
 
 - **Before:** the limit is $5, which also covers requirements 23 to 25. Try one round of 16 agent runs first to see the real cost.
 - **Build:** nothing new. Tag the refund agent `v1` in Git.
