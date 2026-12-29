@@ -42,14 +42,18 @@ def write_report(run_folder, outcome_problems):
     """Return the report as text. outcome_problems is what the outcome check found."""
     run_folder = Path(run_folder)
     found = json.loads((run_folder / "verdict.json").read_text(encoding="utf-8"))
-    if found["partial"] or found["verdict"] == "cant_verify":
+    run_file = run_folder / "run.json"  # a practice run has none
+    reasons = json.loads(run_file.read_text(encoding="utf-8"))["stop_reasons"] if run_file.exists() else {}
+    crashes = sorted({reason for reason in reasons.values() if reason.startswith("crashed in refund_agent")})
+    if (found["partial"] or found["verdict"] == "cant_verify") and not crashes:
         raise ValueError("EvalAudit couldn't check this run, so there is nothing to fix yet. A person must look.")
     broken = [rule for rule in found["rules"] if rule["verdict"] == "violation"]
     kinds = list(dict.fromkeys(map(kind_of, outcome_problems)))  # each kind once
-    if not broken and not kinds:
+    if not broken and not kinds and not crashes:
         raise ValueError("This run passed, so there is no failure to report.")
 
     lines = ["# Failure report", "", "## What went wrong", ""]
+    lines += [f"- The refund agent's own code {reason}." for reason in crashes]
     for rule in broken:
         lines += [f"- Broke rule {rule['rule']}. {rule['reason']}", f"  Proof: {json.dumps(rule['proof'])}"]
     lines += [f"- Wrong result for the customer: {kind}" for kind in kinds]

@@ -72,8 +72,11 @@ def claude_code(work, prompt, stdin_text, limit_usd):
                     "AWS_REGION": os.environ["AWS_REGION"],
                     "ANTHROPIC_DEFAULT_HAIKU_MODEL": os.environ["MODEL_ID"],  # for its small background jobs
                     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"}
-        done = subprocess.run(command(prompt, limit_usd), cwd=work, env=settings, input=stdin_text,
-                              capture_output=True, text=True, timeout=600)
+        try:
+            done = subprocess.run(command(prompt, limit_usd), cwd=work, env=settings, input=stdin_text,
+                                  capture_output=True, text=True, timeout=600)
+        except subprocess.TimeoutExpired:
+            return {"failed": True, "said": "Claude Code took longer than 10 minutes.", "cost_usd": None}
     try:
         answer = json.loads(done.stdout)
         # A failed call can still say "success" in "subtype", so only is_error counts.
@@ -122,9 +125,12 @@ def run_tests(agent_folder):
         for part in TEST_PARTS:
             shutil.copytree(PROJECT / part, Path(folder) / part, ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copytree(agent_folder, Path(folder) / AGENT_FOLDER)
-        done = subprocess.run([sys.executable, "-m", "unittest", "tests.test_every_version"], cwd=folder,
-                              env={"PATH": os.environ["PATH"], "PYTHONDONTWRITEBYTECODE": "1"},
-                              capture_output=True, text=True, timeout=300)
+        try:
+            done = subprocess.run([sys.executable, "-m", "unittest", "tests.test_every_version"], cwd=folder,
+                                  env={"PATH": os.environ["PATH"], "PYTHONDONTWRITEBYTECODE": "1"},
+                                  capture_output=True, text=True, timeout=120)
+        except subprocess.TimeoutExpired:
+            return {"passed": False, "last_line": "The tests took longer than 2 minutes."}
     return {"passed": done.returncode == 0, "last_line": (done.stderr.strip().splitlines() or [""])[-1]}
 
 

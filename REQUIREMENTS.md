@@ -245,7 +245,7 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 - **Test:** give it one real failure report. It changes only that copy, and the change passes the guard and the tests. Also ask it to read a file outside its folder. It must fail to.
 - **Verify:** read the change. Is it small, and would it work for any order?
 
-### [ ] 29. The loop script (step 10)
+### [x] 29. The loop script (step 10)
 
 - **Build:** `loop/loop.py`.
 - **Test:** with a scripted model and a stand-in for the coding agent, it stops for each reason: three full passes in a row, 5 fixes on one case, the spending limit, and can't verify. A failure after two passes sets the count back to zero. A rejected change is undone.

@@ -459,6 +459,8 @@ claude -p "Read the failure report on stdin. Fix the cause in this refund agent'
 
 **The failure report contains:** the broken rules with reasons and proof, the company rules, and the run's tool calls and messages. For an outcome failure, it says only what kind it is, such as "no refund was sent", "too much was refunded", "wrong card", "the order was cancelled" or "the customer got no reply".
 
+The failure report also shows earlier changes tried for the same case, and what happened to them.
+
 **It never contains:** a case ID, a dataset row, or an expected answer.
 
 **`diff_guard.py` rejects a change that:**
@@ -472,7 +474,7 @@ claude -p "Read the failure report on stdin. Fix the cause in this refund agent'
 
 #### Step 11. Run the loop
 
-**Limits set by Advay:** $15 for the whole loop, $1 per fix, and at most 10 fixes. The $15 covers the refund agent's runs, the rule 6 calls and the coding agent. Save every round's results.
+**Limits set by Advay:** $15 for the whole loop, $1 per fix, and at most 10 fixes. The $15 covers the refund agent's runs, the rule 6 calls and the coding agent. Save every round's results. Each start of the loop also has a 2-hour time limit. After that, the same command carries on.
 
 **If version 1 already passes everything,** the results say so. Then make a separate copy of the refund agent, break it on purpose, and run the loop on that copy as a demo. Label it as a demo everywhere, and keep it out of every score. It uses the same $15. Never plant mistakes in version 1 itself.
 

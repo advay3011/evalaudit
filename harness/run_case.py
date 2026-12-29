@@ -10,9 +10,11 @@ case it was, so nothing that reads a run can guess the right answer.
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
+import traceback
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from functools import cache
@@ -30,6 +32,11 @@ from harness.scripted_model import ScriptedModel
 from harness.scripts import CRASH, DO_NOTHING, SCRIPTS
 from harness.store_bridge import StoreBridge
 from harness.turn_gate import TurnGate
+
+# The loop improves its own copy of the refund agent. This setting says where that copy is.
+AGENT_HOME = Path(os.environ.get("REFUND_AGENT_COPY") or PROJECT).resolve()
+if AGENT_HOME != PROJECT:
+    sys.path.insert(0, str(AGENT_HOME))
 from refund_agent.agent import answer, make_agent
 
 ROLES = {"customer": "user", "agent": "assistant"}
@@ -70,7 +77,7 @@ def run_case(case_id, models, batch_folder):
 def code_version():
     """The Git tag or commit in use. "-dirty" means there were changes not saved in Git yet."""
     command = ["git", "describe", "--tags", "--always", "--dirty"]
-    return subprocess.run(command, cwd=PROJECT, capture_output=True, text=True).stdout.strip() or "unknown"
+    return subprocess.run(command, cwd=AGENT_HOME, capture_output=True, text=True).stdout.strip() or "unknown"
 
 
 def run_copies(case_input, models, store, run_id, stop_reasons):
@@ -88,7 +95,8 @@ def run_copies(case_input, models, store, run_id, stop_reasons):
             stop_reasons[channel] = answer(agent, case_input["customer_message"]).stop_reason
         except BaseException as error:
             cause = getattr(error, "original_exception", error)  # Strands wraps the real error in its own
-            stop_reasons[channel] = f"crashed: {type(cause).__name__}"  # no details, since AWS errors can show the account
+            # Only the error's name is saved, because AWS errors can show the account.
+            stop_reasons[channel] = f"crashed{where(cause)}: {type(cause).__name__}"
             raise
         finally:
             gate.leave(channel)  # even after a crash, so the other copy can finish
@@ -97,6 +105,13 @@ def run_copies(case_input, models, store, run_id, stop_reasons):
         copies = [pool.submit(run_copy, channel) for channel in channels]
     for copy in copies:
         copy.result()  # every copy has stopped. If one crashed, say so now
+
+
+def where(error):
+    """Say if the crash was in the refund agent's own code. The loop can only fix those."""
+    frames = traceback.extract_tb(error.__traceback__)
+    in_agent = frames and Path(frames[-1].filename).resolve().parent == AGENT_HOME / "refund_agent"
+    return " in refund_agent" if in_agent else ""
 
 
 def start_run(batch_folder, case_id):

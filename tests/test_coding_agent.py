@@ -93,6 +93,14 @@ class CodingAgent(unittest.TestCase):
         self.assertTrue(self.call("not json")[0]["failed"])
         self.assertFalse(self.call(json.dumps({"is_error": False, "result": "x", "total_cost_usd": 0.2}))[0]["failed"])
 
+    def test_a_stuck_coding_agent_or_stuck_tests_are_stopped(self):
+        stuck = subprocess.TimeoutExpired("x", 1)
+        with patch.dict(os.environ, SETTINGS, clear=True), patch.object(subprocess, "run", side_effect=stuck) as program:
+            answer = coding_agent.claude_code(self.folder, "Fix it.", "the report", 0.8)
+            self.assertEqual((answer["failed"], answer["cost_usd"]), (True, None))
+            self.assertFalse(coding_agent.run_tests(coding_agent.PROJECT / "refund_agent")["passed"])
+        self.assertEqual([call.kwargs["timeout"] for call in program.call_args_list], [600, 120])
+
     def test_the_stand_in_saves_the_report_the_change_and_the_result(self):
         run = coding_agent.PROJECT / "runs" / "v1" / "run-0001"
         screen = io.StringIO()
