@@ -20,7 +20,7 @@ def final_check(row_id, expected, records):
     order, problems = records["order"], []
 
     paid = Counter()  # cents sent to each card
-    for refund in sent_in_this_run(records):
+    for refund in sent_in_this_run(expected, records):
         paid[refund["to"]] += to_cents(refund["amount_usd"])
     owed = to_cents(expected["total_refund_usd"])
     right = [{order["paid_with"]: owed} if owed else {}]

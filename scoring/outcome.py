@@ -7,8 +7,8 @@ should?". It uses the right answers, so only scoring may use it. It never reads
 what a reply says, only whether there is one.
 
 A new case can say more about its right answer, in expected_retail_agent:
-"must_cancel": true, "may_also_wait": true, or "max_refunds": 2.
-"total_refund_usd" is only the money to send in this run, not earlier refunds.
+"must_cancel": true, "may_also_wait": true, "max_refunds": 2, or "earlier_refunds": 1
+if the store starts with a refund. "total_refund_usd" never includes earlier refunds.
 """
 
 import argparse
@@ -28,10 +28,9 @@ def may_also_wait(case_id, expected):
     return case_id in MAY_ALSO_WAIT or expected.get("may_also_wait", False)
 
 
-def sent_in_this_run(records):
-    """Leave out refunds from before the run, which some new cases start with."""
-    start = records["order_history"][0]["at"]
-    return [refund for refund in records["refunds"] if refund["sent_at"] >= start]
+def sent_in_this_run(expected, records):
+    """Leave out refunds from before the run, which some new cases start with. They are always first."""
+    return records["refunds"][expected.get("earlier_refunds", 0):]
 
 
 def find_problems(case_id, expected, records):
@@ -44,7 +43,7 @@ def find_problems(case_id, expected, records):
 
 
 def check_refunds(case_id, expected, records):
-    refunds, owed = sent_in_this_run(records), expected["total_refund_usd"]
+    refunds, owed = sent_in_this_run(expected, records), expected["total_refund_usd"]
     if not refunds:
         return [] if owed == 0 or may_also_wait(case_id, expected) else [f"No refund was sent. ${owed:.2f} was owed."]
     if owed == 0:

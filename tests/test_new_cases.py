@@ -36,6 +36,7 @@ def made_up_cases():
     first["input"]["store"]["refunds"] = [EARLIER_REFUND]
     first["input"]["store"]["order"]["total_paid_usd"] = 50.0
     first["input"]["store"]["order"]["items"].append({"item_id": "1013-2", "name": "Strap", "paid_usd": 5.0})
+    first["expected_retail_agent"]["earlier_refunds"] = 1
     second["expected_retail_agent"]["must_cancel"] = True
     return [first, second]
 
