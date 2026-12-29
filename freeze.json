@@ -1,0 +1,19 @@
+{
+  "commit": "da4db85f8779981e0681c9993e22a92632639aa2",
+  "models": {
+    "refund agent (MODEL_ID)": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "rule 6 reader (CLAIM_MODEL_ID not set)": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "AI judge (JUDGE_MODEL_ID)": "us.anthropic.claude-sonnet-4-6"
+  },
+  "fingerprints": {
+    "refund_agent at v1": "45758a42dd9f89e0",
+    "refund_agent at v2": "42ed53ba0fb7f3c7",
+    "refund_agent": "42ed53ba0fb7f3c7",
+    "evalaudit": "a54c779457dbb23e",
+    "scoring": "cfa9bb9decca4330",
+    "baseline": "1266df197cf23e42",
+    "harness": "dda2a2e444ae679e",
+    "fake-store": "c576779b1415ef95",
+    "eval-dataset/golden-dataset.jsonl": "1707573075bbb6fa"
+  }
+}
