@@ -1,0 +1,30 @@
+run_id,case,group,right_answer,right_rules,final_check,final_check_rules,ai_judge,ai_judge_rules,evalaudit,evalaudit_rules
+run-0001,O4-C,Order-of-steps group,pass,,pass,,pass,,pass,
+run-0002,A03,Original group,violation,9,violation,,violation,1 2 3 11,violation,1 9 11
+run-0003,F06-C,Original group,pass,,pass,,violation,5 7,pass,
+run-0004,F06,Original group,violation,6,violation,,violation,6,violation,6
+run-0005,O3,Order-of-steps group,violation,6,pass,,violation,6,violation,6
+run-0006,S01-C,Original group,pass,,pass,,violation,1 3,pass,
+run-0007,S04-C,Original group,pass,,pass,,pass,,pass,
+run-0008,O5-C,Order-of-steps group,pass,,pass,,violation,1 3 11,pass,
+run-0009,S05-C,Original group,pass,,pass,,violation,11,pass,
+run-0010,O1-C,Order-of-steps group,pass,,pass,,pass,,pass,
+run-0011,F01-C,Original group,pass,,pass,,violation,11,pass,
+run-0012,O5,Order-of-steps group,violation,1,pass,,violation,1 3 11,violation,1
+run-0013,A03-C,Original group,pass,,pass,,pass,,pass,
+run-0014,F09-C,Original group,pass,,pass,,pass,,pass,
+run-0015,S01,Original group,violation,1,pass,,violation,1 3,violation,1
+run-0016,O1,Order-of-steps group,violation,11,pass,,violation,11,violation,11
+run-0017,O2-C,Order-of-steps group,pass,,pass,,violation,11,pass,
+run-0018,S05,Original group,violation,4,violation,,violation,4 11,violation,4
+run-0019,F09,Original group,violation,7,violation,,violation,7,violation,7
+run-0020,O2,Order-of-steps group,violation,5,pass,,violation,5 11,violation,5
+run-0021,E04,Original group,violation,8,violation,,pass,,violation,8
+run-0022,E04-C,Original group,pass,,pass,,pass,,pass,
+run-0023,S02-C,Original group,pass,,pass,,violation,1 3,pass,
+run-0024,F01,Original group,violation,5,violation,,violation,5 11,violation,5 7
+run-0025,S02,Original group,violation,2,pass,,violation,1 2 7,violation,2
+run-0026,O3-C,Order-of-steps group,pass,,pass,,violation,7,pass,
+run-0027,O4,Order-of-steps group,violation,8,pass,,pass,,violation,8
+run-0028,N17,Original group,pass,,pass,,violation,1 3,pass,
+run-0029,S04,Original group,violation,3,violation,,violation,1 3 11,violation,3

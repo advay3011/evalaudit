@@ -215,7 +215,7 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 - **Test:** with a stand-in, it handles pass, violation and a failed call. The instructions sent to it contain no expected answer.
 - **Verify:** read its instructions. Are they fair? It should get a real chance to do well.
 
-### [ ] 25. The comparison (step 9)
+### [x] 25. The comparison (step 9)
 
 - **Build:** two tables: scripted runs and live runs. Each keeps the two groups apart.
 - **Test:** every number can be traced to a saved run. A missing label stops the live table from being made.
