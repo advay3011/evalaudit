@@ -1,0 +1,2 @@
+# GitHub skips folders named demo/ when it counts languages. Count the website's code too.
+demo/** -linguist-documentation
