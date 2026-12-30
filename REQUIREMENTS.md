@@ -277,14 +277,14 @@ For 12 to 15, a correct run must never be flagged. Check all 15 correct runs eac
 - **Verify:** Advay reads and approves each case and its right answer.
 - **Gate G:** stop here until every case is approved.
 
-### [ ] 33. Run both versions on the new cases (step 13) · Costs money: about 120 agent runs for 20 cases
+### [x] 33. Run both versions on the new cases (step 13) · Costs money: about 120 agent runs for 20 cases
 
 - **Before:** the limit is $5.
 - **Build:** nothing new. Run `v1` and `v2`, 3 times on each case, then all three checkers. The AI judge and rule 6 add more AI calls.
 - **Test:** the code is the same as when it was frozen. Every run is saved.
 - **Verify:** label these runs yourself, as in requirement 25. **Fix nothing based on what you see.**
 
-### [ ] 34. The results (step 14)
+### [x] 34. The results (step 14)
 
 - **Build:** `results/RESULTS.md` with violations caught, false alarms, version 1 against version 2, the S01 story, and the limits.
 - **Test:** every number matches a saved run. The original and order-of-steps groups are never added together. Counts such as "7 of 9" are shown.

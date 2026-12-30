@@ -1,6 +1,6 @@
 # EvalAudit: results
 
-**DRAFT. Not yet approved by Advay.**
+**Round 1, December 30, 2026.** Approved by Advay.
 
 An AI agent handles refunds for a made-up online store with 11 company rules. **EvalAudit is code that reads what the agent did, step by step, and says if it broke a rule, with proof.**
 

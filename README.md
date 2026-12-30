@@ -16,7 +16,7 @@ A refund of $389 needs a person's approval first.
 
 At the end there is a correct refund and an approval, so a check of the final result says it is fine. EvalAudit compares the two times and says that rule 1 was broken. We wrote these steps ourselves, to test the checkers.
 
-## Results (draft)
+## Results (round 1)
 
 These are from 20 new cases with 3 real AI runs each, for two versions of the refund agent. A person, Advay, judged every run without knowing the version. The full results, with the limits, are in [results/RESULTS.md](results/RESULTS.md).
 
