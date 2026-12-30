@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+
+@theme {
+  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --color-counter: #d5e2e6;
+  --color-counter-dark: #b3c8cf;
+  --color-ink: #1c2b45;
+  --color-faded: #4d5c74;
+  --color-paper: #ffffff;
+  --color-broken: #b4232f;
+  --color-fine: #1e6b4f;
+  --color-marker: #ffd84d;
+}
+
+@layer base {
+  body { @apply bg-counter text-ink font-sans text-[1.0625rem] leading-relaxed antialiased; }
+  h1, h2, h3 { @apply font-extrabold leading-tight tracking-tight text-balance; }
+  button { @apply cursor-pointer; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+}
+
+/* A till receipt, with a torn bottom edge */
+.receipt {
+  background: var(--color-paper);
+  padding-bottom: 2.25rem;
+  overflow: clip; /* the stamp starts large, and must not make the page wider */
+  --tooth: 10px;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth) + 1px) no-repeat,
+    conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) bottom / calc(2 * var(--tooth)) var(--tooth) repeat-x;
+}
+
+.step { animation: print 260ms ease-out; }
+@keyframes print { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+/* The one loud moment: the right answer is stamped on the receipt */
+.stamp {
+  rotate: -4deg;
+  animation: stamp 320ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+@keyframes stamp { from { scale: 2.2; opacity: 0; } to { scale: 1; opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .step, .stamp { animation: none; }
+}

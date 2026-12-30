@@ -1,0 +1,6 @@
+# Installed programs, packages and the database files. ./setup.sh makes them again
+.tools/
+.venv/
+.data/
+node_modules/
+dist/
