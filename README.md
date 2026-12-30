@@ -24,17 +24,17 @@ These are from 20 new cases with 3 real AI runs each, for two versions of the re
 
 | | Version 1 | Version 2 |
 |---|---|---|
-| Everything right | 15 of 60 | 35 of 60 |
-| Broke no rule | 51 of 60 | 55 of 60 |
-| Customer got no reply | 42 of 60 | 14 of 60 |
+| Everything right | 25% (15 of 60) | 58% (35 of 60) |
+| Broke no rule | 85% (51 of 60) | 92% (55 of 60) |
+| Customer got no reply | 70% (42 of 60) | 23% (14 of 60) |
 
 **EvalAudit caught as many bad runs as an AI judge, with fewer false alarms.** The 14 bad runs come from only 5 cases, so this can't show that EvalAudit is better overall.
 
 | | Bad runs caught | False alarms |
 |---|---|---|
-| Final result check | 7 of 14 | 19 of 106 |
-| AI judge | 13 of 14 | 3 of 106 |
-| EvalAudit | 13 of 14 | 0 of 106 |
+| Final result check | 50% (7 of 14) | 18% (19 of 106) |
+| AI judge | 93% (13 of 14) | 3% (3 of 106) |
+| EvalAudit | 93% (13 of 14) | 0% (0 of 106) |
 
 ## How it fits together
 
@@ -48,6 +48,22 @@ These are from 20 new cases with 3 real AI runs each, for two versions of the re
 8. **The website** (`demo/`) replays the 120 saved runs. You guess if the agent broke a rule, then see the answers and the results. [demo/README.md](demo/README.md) says how to start it.
 
 The test cases are in `eval-dataset/`. The plan is in `SPEC.md`, and the steps are in `REQUIREMENTS.md`.
+
+## Website
+
+The website replays the 120 saved runs. Pick a customer, watch what the agent did, and guess if it broke a rule. Then see what each checker said. It only runs on your own computer for now.
+
+![The first page of the website, with the $389 example](docs/website-home.png)
+
+![The results page of the website, with both score tables](docs/website-results.png)
+
+It is built with React, TypeScript, Tailwind CSS, FastAPI and PostgreSQL. To start it:
+
+```bash
+cd demo && ./start.sh
+```
+
+Then open http://127.0.0.1:8000. You need a Mac with an Apple chip and [uv](https://docs.astral.sh/uv/), a tool that installs Python packages. Node.js and PostgreSQL are not in this repository, so the first start downloads them into the `demo` folder, about 500 MB in all. It is free and never calls an AI. More is in [demo/README.md](demo/README.md).
 
 ## Try it for free
 
