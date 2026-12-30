@@ -30,7 +30,8 @@ runs/ and results/  ->  PostgreSQL  ->  FastAPI  ->  React pages
 | `frontend/src/Home.tsx` | The list of customers |
 | `frontend/src/Replay.tsx` | The steps, the guess and the answers |
 | `frontend/src/order.ts` | Which customer comes first, and which one is next |
-| `frontend/src/Compare.tsx` | Version 1 next to version 2, and the totals |
+| `frontend/src/Compare.tsx` | Version 1 next to version 2, for one customer |
+| `frontend/src/Results.tsx` | The results of all 120 runs, and their limits |
 
 The steps and the answers have separate addresses, and the page only asks for the answers after the guess.
 

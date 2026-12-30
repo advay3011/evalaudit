@@ -1,13 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { type Answers, type Judge, type Rule, type Run, type RunName, type Step, type Verdict, rulesBroken, useApi } from './api'
-import { nextRun } from './order'
+import { guesses, nextRun } from './order'
 import { MainButton, Mark, Problem } from './parts'
 
 const SECONDS_PER_STEP = 1.2
 const WHO = { customer: 'Customer', agent: 'Agent', store: 'Store' }
-
-// Guesses are kept until the page is reloaded, so that coming back doesn't ask again
-const guesses = new Map<string, Verdict>()
 
 export function Replay({ id }: { id: string }) {
   const { data: run, error } = useApi<Run>(`/runs/${id}`)
@@ -51,7 +48,7 @@ export function Replay({ id }: { id: string }) {
           <h2 className="text-lg">What the store knew before the chat</h2>
           <ul className="mt-1 text-faded">{run.before_chat.map((line) => <li key={line}>{line}</li>)}</ul>
           <ol className="mt-5 border-t border-dashed border-counter-dark">
-            {steps.map((step, index) => <StepLine key={index} step={step} />)}
+            {steps.map((step, index) => <StepLine key={index} step={step} earlier={index < newest} />)}
           </ol>
           {finished && !replied && <p className="mt-4 font-bold">The recording ends here. The customer never got a reply.</p>}
           {finished && replied && <p className="mt-4 text-faded">The recording ends here.</p>}
@@ -100,13 +97,13 @@ function PickRun({ runs, current }: { runs: RunName[]; current: string }) {
   )
 }
 
-function StepLine({ step }: { step: Step }) {
+function StepLine({ step, earlier }: { step: Step; earlier: boolean }) {
   const quote = step.kind === 'message'
   return (
     <li className="step grid grid-cols-[4.75rem_1fr] gap-x-3 border-b border-dashed border-counter-dark py-3">
       <time className="pt-px text-faded tabular-nums">{step.clock}</time>
       <div>
-        <span className="font-bold">{WHO[step.who]}</span>{' '}
+        <span className="font-bold">{WHO[step.who]}</span>{earlier && ', earlier'}{' '}
         {quote ? <span className="block whitespace-pre-line">“{step.text}”</span>
           : <span className={step.kind === 'money' ? 'bg-marker px-1 font-bold box-decoration-clone' : ''}>{lowerFirst(step.text, step.who)}</span>}
         {step.result && <span className="block text-faded">{step.result}</span>}
@@ -141,7 +138,7 @@ function Reveal({ guess, answers, customer }: { guess: Verdict; answers: Answers
         {right.verdict === 'violation' ? 'The agent broke a rule.' : 'The agent broke no rule.'}
       </h2>
       <p className="mt-2 text-faded">
-        A person, Advay, gave the right answer by hand, before seeing what any checker said.
+        The project owner gave the right answer by hand, before seeing what any checker said.
       </p>
       {answers.went_wrong && <p className="mt-3"><strong>What went wrong for the customer:</strong> {answers.went_wrong}</p>}
       <p className="mt-3"><strong>What it should have done:</strong> {answers.should_have}</p>
@@ -159,10 +156,8 @@ function Reveal({ guess, answers, customer }: { guess: Verdict; answers: Answers
             <li key={check.rule} className="border-b border-counter-dark py-2">
               <Mark bad={check.verdict === 'violation'}>Rule {check.rule}: {check.verdict === 'violation' ? 'broken' : check.verdict === 'pass' ? 'fine' : 'can’t tell'}.</Mark>{' '}
               {check.reason}
-              {Object.entries(check.proof).map(([record, value]) => (
-                <span key={record} className="block text-sm break-words text-faded">
-                  {record}: {typeof value === 'object' ? JSON.stringify(value) : String(value)}
-                </span>
+              {proofLines(check.proof).map((line) => (
+                <span key={line} className="block text-sm break-words text-faded">{line}</span>
               ))}
             </li>
           ))}
@@ -173,6 +168,7 @@ function Reveal({ guess, answers, customer }: { guess: Verdict; answers: Answers
           Next customer
         </a>
         <a href={`#/compare/${customer}`} className="underline underline-offset-4">Compare version 1 with version 2</a>
+        {guesses.size >= 3 && <a href="#/results" className="underline underline-offset-4">See the results</a>}
       </div>
     </>
   )
@@ -181,7 +177,9 @@ function Reveal({ guess, answers, customer }: { guess: Verdict; answers: Answers
 function Checker({ name, about, judge, answers }: { name: string; about: string; judge: Judge; answers: Answers }) {
   const said = answers.answers[judge]
   const bad = said.verdict === 'violation'
-  const agrees = said.verdict === answers.answers.person.verdict
+  const person = answers.answers.person
+  const agrees = said.verdict === person.verdict
+  const otherRules = agrees && bad && judge !== 'final_check' && said.rules.join() !== person.rules.join()
   // The final result check can't name a rule. It only says that the end looks wrong
   const words = judge === 'final_check' ? (bad ? 'The end looks wrong' : 'The end looks fine')
     : bad ? rulesBroken(said.rules) : said.verdict === 'pass' ? 'No rule broken' : 'Can’t tell'
@@ -194,6 +192,11 @@ function Checker({ name, about, judge, answers }: { name: string; about: string;
       <dd>
         <p className="text-faded">{about}</p>
         {said.reason && <p className="mt-1">{said.reason}</p>}
+        {otherRules && (
+          <p className="mt-1 font-bold">
+            It caught this run, but the project owner named {person.rules.length === 1 ? 'rule' : 'rules'} {person.rules.join(' and ')}.
+          </p>
+        )}
         {!agrees && (
           <p className="mt-1 font-bold">
             {right(answers) === 'violation' ? 'It missed the broken rule.' : judge === 'final_check'
@@ -203,6 +206,15 @@ function Checker({ name, about, judge, answers }: { name: string; about: string;
       </dd>
     </div>
   )
+}
+
+/** Proof is "record: value". Some values hold more values, and a time is easier to read without its time zone. */
+function proofLines(proof: Record<string, unknown>): string[] {
+  const plain = (value: unknown) => String(value).replace(/^(\d{4}-\d\d-\d\d)T(\d\d:\d\d:\d\d).*$/, '$1 $2')
+  return Object.entries(proof).flatMap(([record, value]) =>
+    value && typeof value === 'object'
+      ? [`${record}:`, ...Object.entries(value).map(([name, part]) => `${name}: ${plain(part)}`)]
+      : [`${record}: ${plain(value)}`])
 }
 
 const right = (answers: Answers) => answers.answers.person.verdict

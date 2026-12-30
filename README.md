@@ -45,6 +45,7 @@ These are from 20 new cases with 3 real AI runs each, for two versions of the re
 5. **Two other checkers** (`baseline/`) are there to compare with: a final result check and an AI judge.
 6. **The scoring** (`scoring/`) compares all three checkers with the right answers.
 7. **The improvement loop** (`loop/`) lets a coding agent fix the refund agent, one failure at a time.
+8. **The website** (`demo/`) replays the 120 saved runs. You guess if the agent broke a rule, then see the answers and the results. [demo/README.md](demo/README.md) says how to start it.
 
 The test cases are in `eval-dataset/`. The plan is in `SPEC.md`, and the steps are in `REQUIREMENTS.md`.
 

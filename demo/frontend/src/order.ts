@@ -1,3 +1,5 @@
+import type { Verdict } from './api'
+
 // Picked by hand, because each one shows something different. The page doesn't say what
 export const START_WITH: [customer: string, run: string][] = [
   ['N10', 'new-v2/run-0022'],
@@ -10,6 +12,9 @@ export const START_WITH: [customer: string, run: string][] = [
 // Any other customer opens at version 2, first try
 const ORDER = ['N01', 'N10', 'N12', 'N13', 'E01', 'E05', 'E08', 'E09', 'E16', 'F05', 'F08', 'F17', 'S03', 'S07', 'S16', 'S17', 'A01', 'A11', 'A14', 'A16']
 export const firstRun = (id: string) => `new-v2/run-${String(ORDER.indexOf(id) + 1).padStart(4, '0')}`
+
+// Guesses are kept until the page is reloaded, so that coming back doesn't ask again
+export const guesses = new Map<string, Verdict>()
 
 /** The recording to watch after this customer. After the last one, it starts again. */
 export function nextRun(id: string) {

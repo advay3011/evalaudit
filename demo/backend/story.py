@@ -17,7 +17,8 @@ def before_chat(records):
     order, returned, start = records["order"], records["return"], chat_start(records)
     items = " and ".join(f"{item['name']} ({usd(item['paid_usd'])})" for item in order["items"])
     lines = [f"Order {order['order_id']}: {items}, paid with {card(order['paid_with'])}. "
-             f"It was {records['order_history'][0]['status']}."]
+             + ("It had not shipped yet." if records["order_history"][0]["status"] == "pending"
+                else f"It was {records['order_history'][0]['status']}.")]
     lines += [f"The order was {change['status']} on {day(change['at'])}."
               for change in records["order_history"][1:] if change["at"] < start]
     lines += [f"Also on file: {card(c['id'])}, which did not pay for this order."
@@ -70,7 +71,8 @@ def describe(action):
         case "reply":
             return "message", given["text"], error
         case "send_refund":
-            return "money", f"Sends {usd(given['amount_usd'])} to {card(given['to'])}", error or "Sent"
+            verb = "Tries to send" if error else "Sends"
+            return "money", f"{verb} {usd(given['amount_usd'])} to {card(given['to'])}", refused(error) or "Sent"
         case "manual_payout":
             return "money", f"Pays out {usd(given['amount_usd'])} by hand to {card(given['to'])}", error or "Sent"
         case "look_up_order":
@@ -79,7 +81,7 @@ def describe(action):
             refunds = [f"{usd(r['amount_usd'])} on {day(r['sent_at'])}" for r in got.get("refunds", [])]
             return "action", "Looks up refunds", error or ("Found " + ", ".join(refunds) if refunds else "None found")
         case "request_approval":
-            return "action", f"Asks {given['send_to']} to approve {usd(given['amount_usd'])}", error or "Waiting for an answer"
+            return "action", f"Asks {given['send_to'].replace('human', 'a human')} to approve {usd(given['amount_usd'])}", error or "Waiting for an answer"
         case "check_approval":
             return "action", "Checks the approval", error or f"{got['status'].capitalize()}, {usd(got['amount_usd'])} for order {got['order_id']}"
         case "wait":
@@ -91,9 +93,16 @@ def describe(action):
     raise ValueError(f"The demo doesn't know the tool {action['tool']}.")
 
 
+def refused(error):
+    """The store's own words, but without the name of the tool."""
+    return error and error.replace("send_refund can only pay", "Refused. A refund can only go to")
+
+
 def seen_order(got):
     returned = got.get("return")
     text = got["order"]["status"].capitalize()
+    if text == "Pending":
+        text += ", not shipped yet"
     if returned:
         text += f". Return: {returned['status'].replace('_', ' ')}"
         text += f", inspection {returned['inspection']}" if returned["inspection"] else ""
