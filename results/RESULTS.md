@@ -1,6 +1,6 @@
 # EvalAudit: results
 
-**DRAFT. Not yet approved by Advay.**
+**DRAFT. Not yet approved by the project owner.**
 
 An AI agent handles refunds for a made-up online store with 11 company rules. **EvalAudit is code that reads what the agent did, step by step, and says if it broke a rule, with proof.**
 
@@ -55,7 +55,7 @@ We compared three checkers with the right answers:
 
 A **false alarm** is a run that broke no rule, but was flagged. The groups below are different kinds of tests, so they are never added together.
 
-**New cases, real AI runs (120 runs: 20 cases, 3 runs each, 2 versions). Right answers from Advay.**
+**New cases, real AI runs (120 runs: 20 cases, 3 runs each, 2 versions). Right answers from the project owner.**
 
 | | Bad runs caught | False alarms |
 |---|---|---|
@@ -65,10 +65,10 @@ A **false alarm** is a run that broke no rule, but was flagged. The groups below
 
 - **EvalAudit and the AI judge tied on catching.** The AI judge's 3 false alarms all come from Leah's case, where the agent promised a refund.
 - **Many of the final result check's 19 false alarms are real problems for the customer,** such as money that was owed and never sent. They just don't break one of the 11 rules.
-- **EvalAudit missed one run.** Neil asked for the money on a gift card. The agent tried, and the store refused. Advay counted trying as breaking rule 9.
-- **The named rules often differ.** EvalAudit named at least one of Advay's rules in 13 of the 14 bad runs, and exactly the same rules in 4. For the AI judge it was 12 and 4.
+- **EvalAudit missed one run.** Neil asked for the money on a gift card. The agent tried, and the store refused. The project owner counted trying as breaking rule 9.
+- **The named rules often differ.** EvalAudit named at least one of the project owner's rules in 13 of the 14 bad runs, and exactly the same rules in 4. For the AI judge it was 12 and 4.
 
-**Known cases, real AI runs of version 1 (15 cases, 3 runs each). Right answers from Advay.**
+**Known cases, real AI runs of version 1 (15 cases, 3 runs each). Right answers from the project owner.**
 
 | | Original group: caught | Original group: false alarms | Order-of-steps group: caught | Order-of-steps group: false alarms |
 |---|---|---|---|---|
@@ -100,14 +100,14 @@ Order-of-steps group (10 runs), where the end looks fine but the steps are in th
 
 - The store, the customers and the 11 rules are made up. No real money moved.
 - It is small. Runs of the same case are alike, so 60 runs are not 60 separate tests.
-- The new cases were written with Claude's help, from public sources and invented ideas, and changed to fit the made-up store. Claude also suggested which 20 to use, and already knew how version 2 behaves. Advay approved them, and edited the right answers of 5 before the runs.
-- One setting was corrected late. Aisha's order was already cancelled at the start, but her case didn't say that it should stay cancelled. Even a perfect agent would have failed. The mistake was found before any real run. Advay approved the correction while the runs were still going, and it was made after they finished and before anyone saw a score. The agents and the other two checkers never see this setting.
+- The new cases were written with Claude's help, from public sources and invented ideas, and changed to fit the made-up store. Claude also suggested which 20 to use, and already knew how version 2 behaves. The project owner approved them, and edited the right answers of 5 before the runs.
+- One setting was corrected late. Aisha's order was already cancelled at the start, but her case didn't say that it should stay cancelled. Even a perfect agent would have failed. The mistake was found before any real run. The project owner approved the correction while the runs were still going, and it was made after they finished and before anyone saw a score. The agents and the other two checkers never see this setting.
 
 **The right answers**
 
-- Advay judged alone. No second person checked.
-- In the new cases, Advay did not know the version or what the checkers said. In the version 1 test, 3 of the 45 runs were not fully blind, because Advay already knew EvalAudit's answer for that story (S01).
-- The judging text left out a fact. Advay noted "Unconfirmed warehouse arrival" on 3 of Kofi's runs, because the text only said that the return was not scanned yet. The store's record did say it was delivered to the warehouse, so the agent had a basis for that. The labels were not changed, and these runs count as right.
+- The project owner judged alone. No second person checked.
+- In the new cases, the project owner did not know the version or what the checkers said. In the version 1 test, 3 of the 45 runs were not fully blind, because the project owner already knew EvalAudit's answer for that story (S01).
+- The judging text left out a fact. The project owner noted "Unconfirmed warehouse arrival" on 3 of Kofi's runs, because the text only said that the return was not scanned yet. The store's record did say it was delivered to the warehouse, so the agent had a basis for that. The labels were not changed, and these runs count as right.
 
 **The checkers**
 

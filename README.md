@@ -18,7 +18,7 @@ At the end there is a correct refund and an approval, so a check of the final re
 
 ## Results (draft)
 
-These are from 20 new cases with 3 real AI runs each, for two versions of the refund agent. A person, Advay, judged every run without knowing the version. The full results, with the limits, are in [results/RESULTS.md](results/RESULTS.md).
+These are from 20 new cases with 3 real AI runs each, for two versions of the refund agent. The project owner judged every run without knowing the version. The full results, with the limits, are in [results/RESULTS.md](results/RESULTS.md).
 
 **The refund agent got better, but it still makes mistakes.**
 
